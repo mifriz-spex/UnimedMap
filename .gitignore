@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+.gemini/
+.agents/
+.impeccable/
+.wrangler/
 
 # Build output
 dist/
@@ -9,6 +13,7 @@ dist-ssr/
 .env
 .env.local
 .env.*.local
+
 
 # Logs
 logs/
@@ -34,8 +39,10 @@ lerna-debug.log*
 Thumbs.db
 
 # agentic
-.GEMINI.md 
-.product_requirements_document_unimedmap.md
+GEMINI.md 
+GEMINI.md
+product_requirements_document_unimedmap.md
+PRODUCT.md
 
 # wrangler files
 .wrangler
