@@ -4,6 +4,7 @@ node_modules/
 .agents/
 .impeccable/
 .wrangler/
+.agent/
 
 # Build output
 dist/
