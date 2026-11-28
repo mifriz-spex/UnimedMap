@@ -1,58 +1,60 @@
 /**
  * ============================================================================
- * DATA RUANGAN DAN GEDUNG UNIVERSITAS NEGERI MEDAN (UNIMED)
- * Sumber Data:
- * - FMIPA.js (12 Gedung FMIPA)
- * - Ruangan Unimed.xlsx (FT, FIKK, FBS, FIS, FEB, FIP)
+ * DATA RUANGAN GEDUNG UNIMED (FMIPA & PTB)
+ * File Sumber: DATA RUANGAN GEDUNG FMIPA (Copy).xlsx & Ruangan Unimed - Updated PTB (1).xlsx
  * ============================================================================
- * Ringkasan Dataset Kampus:
- * - Total Fakultas : 7 Fakultas (FMIPA, FT, FIKK, FBS, FIS, FEB, FIP)
- * - Total Gedung   : 30 Gedung
- * - Total Ruangan  : 1.337 Ruangan / Fasilitas
+ * Ringkasan Data:
+ * - Total Gedung : 31 Gedung
+ * - Total Ruangan: 1403 Ruangan / Fasilitas
  *
- * Rincian Total Ruangan per Fakultas:
- * - FMIPA : 672 Ruangan (12 Gedung: 001 - 012)
- * - FEB   : 132 Ruangan (2 Gedung: 035, 036)
- * - FIP   : 126 Ruangan (4 Gedung: 037, 038, 039, 190)
- * - FBS   : 124 Ruangan (3 Gedung: 020, 021, 022)
- * - FIKK  : 112 Ruangan (3 Gedung: 031, 032, 033)
- * - FIS   : 97 Ruangan  (3 Gedung: 026, 027, 028)
- * - FT    : 74 Ruangan  (3 Gedung: 017, 076, 077)
+ * Daftar 31 Gedung:
+ * 1   [001] Gedung Syawal (4 Lantai, 38 Ruangan)
+ * 2   [002] Gedung Matematika (8 Lantai, 98 Ruangan)
+ * 3   [003] Gedung Kimia (10 Lantai, 113 Ruangan)
+ * 4   [004] Gedung Fisika (8 Lantai, 96 Ruangan)
+ * 5   [005] Gedung Biologi (10 Lantai, 99 Ruangan)
+ * 6   [006] Gedung Bilingual (2 Lantai, 21 Ruangan)
+ * 7   [007] Gedung Lab Kimia (3 Lantai, 34 Ruangan)
+ * 8   [008] Gedung Lab Fisika (4 Lantai, 46 Ruangan)
+ * 9   [009] Gedung Lab Komputer (3 Lantai, 25 Ruangan)
+ * 10  [010] Gedung Lab Biologi (3 Lantai, 24 Ruangan)
+ * 11  [011] Gedung Lab Bio (4 Lantai, 47 Ruangan)
+ * 12  [012] Gedung Bersama 12 (2 Lantai, 31 Ruangan)
+ * 13  [017] Gedung Gizi (2 Lantai, 20 Ruangan)
+ * 14  [019] Gedung Pendidikan Teknik Bangunan (5 Lantai, 66 Ruangan)
+ * 15  [020] FBS Bagian Seni (3 Lantai, 56 Ruangan)
+ * 16  [021] FBS Gedung S2 (3 Lantai, 21 Ruangan)
+ * 17  [022] FBS Bagian Bahasa (3 Lantai, 47 Ruangan)
+ * 18  [026] Gedung PPKn, Sejarah, Antropologi dan Geo (3 Lantai, 45 Ruangan)
+ * 19  [027] Gedung FIS (027) (2 Lantai, 27 Ruangan)
+ * 20  [028] Gedung FIS (028) (2 Lantai, 25 Ruangan)
+ * 21  [031] Kantor Dekan dan Tata Usaha (3 Lantai, 49 Ruangan)
+ * 22  [032] Laboratorium (3 Lantai, 39 Ruangan)
+ * 23  [033] Gedung 33 (1 Lantai, 24 Ruangan)
+ * 24  [035] Gedung 35 (3 Lantai, 54 Ruangan)
+ * 25  [036] Gedung 36 (3 Lantai, 78 Ruangan)
+ * 26  [037] Gedung 37 (3 Lantai, 28 Ruangan)
+ * 27  [038] Gedung 38 (3 Lantai, 51 Ruangan)
+ * 28  [039] Gedung 39 (3 Lantai, 37 Ruangan)
+ * 29  [076] Praktikum Teknik Mesin (1 Lantai, 14 Ruangan)
+ * 30  [077] Gedung Elektro (3 Lantai, 40 Ruangan)
+ * 31  [190] Gedung Kuliah Bersama H. Anif (1 Lantai, 10 Ruangan)
  *
- * Struktur Data Objek Ruangan:
- * @typedef {Object} Ruangan
- * @property {number} id - ID unik sekuensial (1 - 1337)
- * @property {string} fakultas - Singkatan Fakultas (FMIPA, FT, FIKK, FBS, FIS, FEB, FIP)
- * @property {string} kodeGedung - Kode gedung 3 digit (contoh: '001', '017', '190')
- * @property {string} namaGedung - Nama lengkap gedung
- * @property {number} lantai - Lantai keberadaan ruangan (integer: 1, 2, 3, dst.)
- * @property {number|string|null} ruangan - Nomor ruangan (angka/string untuk sub-ruang, null untuk area umum)
- * @property {string} kodeRuangan - Kode baku ruangan (contoh: '001.1.01', '026.1', '031.1.05.1')
- * @property {string} namaRuangan - Nama/kegunaan ruangan
- * @property {Object|Array|null} koordinat - Nilai koordinat geo-spasial (default: null)
+ * Panduan Penggunaan di Web Peta:
+ * 1. Menggunakan ES Module (Vite / Webpack / React / Vue / script type="module"):
+ *    import dataRuangan, { daftarGedung, dataGedung, cariRuangan } from './dataruangan.js';
  *
- * Integrasi Peta Web (Leaflet / Mapbox / OpenLayers) & Routing (Dijkstra / A*):
- * - Key penghubung layer GeoJSON: `kodeGedung` (relasi gedung) & `kodeRuangan` (relasi node ruangan).
- * - Multi-level floor routing menggunakan properti `lantai`.
+ * 2. Menggunakan Tag Script HTML Biasa:
+ *    <script type="module" src="dataruangan.js"></script>
+ *    // Nilai otomatis terpasang di window.dataRuangan, window.daftarGedung, window.dataGedung
+ *
+ * 3. Menggunakan Node.js / CommonJS:
+ *    const { dataRuangan, daftarGedung } = require('./dataruangan.js');
  * ============================================================================
  */
 
-
 /**
- * Master Kamus Fakultas UNIMED
- */
-export const daftarFakultas = {
-  "FMIPA": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
-  "FT": "Fakultas Teknik",
-  "FIKK": "Fakultas Ilmu Keolahragaan dan Kesehatan",
-  "FBS": "Fakultas Bahasa dan Seni",
-  "FIS": "Fakultas Ilmu Sosial",
-  "FEB": "Fakultas Ekonomi dan Bisnis",
-  "FIP": "Fakultas Ilmu Pendidikan"
-};
-
-/**
- * Metadata 30 Gedung Universitas Negeri Medan (UNIMED)
+ * Metadata 31 Gedung UNIMED
  */
 export const daftarGedung = [
   {
@@ -68,8 +70,7 @@ export const daftarGedung = [
       4
     ],
     "totalRuangan": 38,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "002",
@@ -88,8 +89,7 @@ export const daftarGedung = [
       8
     ],
     "totalRuangan": 98,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "003",
@@ -110,8 +110,7 @@ export const daftarGedung = [
       10
     ],
     "totalRuangan": 113,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "004",
@@ -130,8 +129,7 @@ export const daftarGedung = [
       8
     ],
     "totalRuangan": 96,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "005",
@@ -152,8 +150,7 @@ export const daftarGedung = [
       10
     ],
     "totalRuangan": 99,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "006",
@@ -166,8 +163,7 @@ export const daftarGedung = [
       2
     ],
     "totalRuangan": 21,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "007",
@@ -181,8 +177,7 @@ export const daftarGedung = [
       3
     ],
     "totalRuangan": 34,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "008",
@@ -197,8 +192,7 @@ export const daftarGedung = [
       4
     ],
     "totalRuangan": 46,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "009",
@@ -212,8 +206,7 @@ export const daftarGedung = [
       3
     ],
     "totalRuangan": 25,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "010",
@@ -227,8 +220,7 @@ export const daftarGedung = [
       3
     ],
     "totalRuangan": 24,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "011",
@@ -243,8 +235,7 @@ export const daftarGedung = [
       4
     ],
     "totalRuangan": 47,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "012",
@@ -257,274 +248,271 @@ export const daftarGedung = [
       2
     ],
     "totalRuangan": 31,
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "namaSingkat": "Gizi",
-    "fakultas": "FT",
     "sheetName": "FT",
+    "totalLantai": 2,
     "daftarLantai": [
       1,
       2
     ],
     "totalRuangan": 20,
-    "koordinat": null,
-    "totalLantai": 2
+    "koordinat": null
+  },
+  {
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "namaSingkat": "Pendidikan Teknik Bangunan",
+    "sheetName": "FT",
+    "totalLantai": 5,
+    "daftarLantai": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "totalRuangan": 66,
+    "koordinat": null
   },
   {
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
-    "namaSingkat": "FBS Seni",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Bagian Seni",
     "sheetName": "FBS",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 56,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
-    "namaSingkat": "FBS S2",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Gedung S2",
     "sheetName": "FBS",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 21,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
-    "namaSingkat": "FBS Bahasa",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Bagian Bahasa",
     "sheetName": "FBS",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 47,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
-    "namaSingkat": "PPKn & Geo",
-    "fakultas": "FIS",
+    "namaSingkat": "PPKn, Sejarah, Antropologi dan Geo",
     "sheetName": "FIS",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 45,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
-    "namaSingkat": "FIS 027",
-    "fakultas": "FIS",
+    "namaSingkat": "FIS (027)",
     "sheetName": "FIS",
+    "totalLantai": 2,
     "daftarLantai": [
       1,
       2
     ],
     "totalRuangan": 27,
-    "koordinat": null,
-    "totalLantai": 2
+    "koordinat": null
   },
   {
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
-    "namaSingkat": "FIS 028",
-    "fakultas": "FIS",
+    "namaSingkat": "FIS (028)",
     "sheetName": "FIS",
+    "totalLantai": 2,
     "daftarLantai": [
       1,
       2
     ],
     "totalRuangan": 25,
-    "koordinat": null,
-    "totalLantai": 2
+    "koordinat": null
   },
   {
     "kodeGedung": "031",
     "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "namaSingkat": "Dekanat FIKK",
-    "fakultas": "FIKK",
+    "namaSingkat": "Kantor Dekan dan Tata Usaha",
     "sheetName": "FIKK",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 49,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "032",
     "namaGedung": "Laboratorium",
-    "namaSingkat": "Lab FIKK",
-    "fakultas": "FIKK",
+    "namaSingkat": "Laboratorium",
     "sheetName": "FIKK",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 39,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
+    "namaGedung": "Gedung 33",
     "namaSingkat": "Gedung 33",
-    "fakultas": "FIKK",
     "sheetName": "FIKK",
+    "totalLantai": 1,
     "daftarLantai": [
       3
     ],
     "totalRuangan": 24,
-    "koordinat": null,
-    "totalLantai": 1
+    "koordinat": null
   },
   {
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
-    "namaSingkat": "FEB 35",
-    "fakultas": "FEB",
+    "namaSingkat": "Gedung 35",
     "sheetName": "FEB",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 54,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "036",
     "namaGedung": "Gedung 36",
-    "namaSingkat": "FEB 36",
-    "fakultas": "FEB",
+    "namaSingkat": "Gedung 36",
     "sheetName": "FEB",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 78,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
-    "namaSingkat": "FIP 37",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 37",
     "sheetName": "FIP",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 28,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
-    "namaSingkat": "FIP 38",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 38",
     "sheetName": "FIP",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 51,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
-    "namaSingkat": "FIP 39",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 39",
     "sheetName": "FIP",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 37,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "076",
     "namaGedung": "Praktikum Teknik Mesin",
-    "namaSingkat": "Teknik Mesin",
-    "fakultas": "FT",
+    "namaSingkat": "Praktikum Teknik Mesin",
     "sheetName": "FT",
+    "totalLantai": 1,
     "daftarLantai": [
       1
     ],
     "totalRuangan": 14,
-    "koordinat": null,
-    "totalLantai": 1
+    "koordinat": null
   },
   {
     "kodeGedung": "077",
     "namaGedung": "Gedung Elektro",
     "namaSingkat": "Elektro",
-    "fakultas": "FT",
     "sheetName": "FT",
+    "totalLantai": 3,
     "daftarLantai": [
       1,
       2,
       3
     ],
     "totalRuangan": 40,
-    "koordinat": null,
-    "totalLantai": 3
+    "koordinat": null
   },
   {
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
-    "namaSingkat": "GKB H. Anif",
-    "fakultas": "FIP",
+    "namaSingkat": "Kuliah Bersama H. Anif",
     "sheetName": "FIP",
+    "totalLantai": 1,
     "daftarLantai": [
       1
     ],
     "totalRuangan": 10,
-    "koordinat": null,
-    "totalLantai": 1
+    "koordinat": null
   }
 ];
 
 /**
- * Data Lengkap Ruangan UNIMED (1.337 Ruangan)
+ * Data Lengkap Ruangan (1403 Ruangan)
  */
 export const dataRuangan = [
   {
@@ -535,8 +523,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "001.1.01",
     "namaRuangan": "Ruang Informasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 2,
@@ -546,8 +533,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "001.1.03",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 3,
@@ -557,8 +543,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "001.1.04",
     "namaRuangan": "Toilet Disabilitas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 4,
@@ -568,8 +553,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "001.1.05",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 5,
@@ -579,8 +563,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "001.1.06",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 6,
@@ -590,8 +573,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "001.1.07",
     "namaRuangan": "Gudang Inventaris",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 7,
@@ -601,8 +583,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "001.1.10",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 8,
@@ -612,8 +593,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "001.1.11",
     "namaRuangan": "Ruang Pelayanan BMN",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 9,
@@ -623,8 +603,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.1.xx",
     "namaRuangan": "Ruang Arsip",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 10,
@@ -634,8 +613,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.1.xx",
     "namaRuangan": "Pintu Khusus Pegawai/Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 11,
@@ -645,8 +623,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "001.1",
     "namaRuangan": "Lift Sebelah Utara",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 12,
@@ -656,8 +633,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "001.2.02",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 13,
@@ -667,8 +643,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "001.2.03",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 14,
@@ -678,8 +653,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "001.2.04",
     "namaRuangan": "Toilet Disabilitas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 15,
@@ -689,8 +663,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "001.2.05",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 16,
@@ -700,8 +673,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "001.2.06",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 17,
@@ -711,8 +683,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "001.2.08",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 18,
@@ -722,8 +693,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "001.2.09",
     "namaRuangan": "Ruang Wudhu Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 19,
@@ -733,8 +703,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "001.2.10",
     "namaRuangan": "Ruang Wudhu Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 20,
@@ -744,8 +713,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "001.2.12",
     "namaRuangan": "Ruang Guru Besar",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 21,
@@ -755,8 +723,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.2.xx",
     "namaRuangan": "Ruang BKD",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 22,
@@ -766,8 +733,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.2.xx",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 23,
@@ -777,8 +743,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "001.2",
     "namaRuangan": "Lift Sebelah Utara",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 24,
@@ -788,8 +753,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "001.3.01",
     "namaRuangan": "Ruang Aula A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 25,
@@ -799,8 +763,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "001.3.03",
     "namaRuangan": "Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 26,
@@ -810,8 +773,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "001.3.04",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 27,
@@ -821,8 +783,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "001.3.05",
     "namaRuangan": "Toilet Disabilitas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 28,
@@ -832,8 +793,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "001.3.06",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 29,
@@ -843,8 +803,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "001.3.07",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 30,
@@ -854,8 +813,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "001.3.10",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 31,
@@ -865,8 +823,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "001.3.12",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 32,
@@ -876,8 +833,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "001.3.13",
     "namaRuangan": "Ruang Aula D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 33,
@@ -887,8 +843,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.3.xx",
     "namaRuangan": "Aula B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 34,
@@ -898,8 +853,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.3.xx",
     "namaRuangan": "Aula C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 35,
@@ -909,8 +863,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "001.3.xx",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 36,
@@ -920,8 +873,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "001.3",
     "namaRuangan": "Hall",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 37,
@@ -931,8 +883,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "001.3",
     "namaRuangan": "Lift Sebelah Selatan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 38,
@@ -942,8 +893,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "001.4",
     "namaRuangan": "Roof Top",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 39,
@@ -953,8 +903,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.1.01",
     "namaRuangan": "Ruang Administrasi Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 40,
@@ -964,8 +913,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.1.02",
     "namaRuangan": "Ruang Tunggu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 41,
@@ -975,8 +923,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.1.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 42,
@@ -986,8 +933,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.1.04",
     "namaRuangan": "Kamar Mandi Perempuan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 43,
@@ -997,8 +943,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.1.05",
     "namaRuangan": "Kamar Mandi Laki-laki",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 44,
@@ -1008,8 +953,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.1.06",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 45,
@@ -1019,8 +963,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.1.07",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 46,
@@ -1030,8 +973,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.1.08",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 47,
@@ -1041,8 +983,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.1.09",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 48,
@@ -1052,8 +993,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.1.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 49,
@@ -1063,8 +1003,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.1.11",
     "namaRuangan": "Ruang Ketua Kaprodi Matematika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 50,
@@ -1074,8 +1013,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.1.12",
     "namaRuangan": "Ruang Ketua Pendidikan Matematika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 51,
@@ -1085,8 +1023,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "002.1.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 52,
@@ -1096,8 +1033,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "002.1.14",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 53,
@@ -1107,8 +1043,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.2.01",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 54,
@@ -1118,8 +1053,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.2.02",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 55,
@@ -1129,8 +1063,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.2.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 56,
@@ -1140,8 +1073,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.2.04",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 57,
@@ -1151,8 +1083,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.2.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 58,
@@ -1162,8 +1093,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.2.06",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 59,
@@ -1173,8 +1103,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.2.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 60,
@@ -1184,8 +1113,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.2.08",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 61,
@@ -1195,8 +1123,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.2.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 62,
@@ -1206,8 +1133,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.2.10",
     "namaRuangan": "Ruang Akreditasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 63,
@@ -1217,8 +1143,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.3.01",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 64,
@@ -1228,8 +1153,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.3.02",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 65,
@@ -1239,8 +1163,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.3.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 66,
@@ -1250,8 +1173,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.3.04",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 67,
@@ -1261,8 +1183,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.3.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 68,
@@ -1272,8 +1193,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.3.06",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 69,
@@ -1283,8 +1203,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.3.07",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 70,
@@ -1294,8 +1213,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.3.08",
     "namaRuangan": "Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 71,
@@ -1305,8 +1223,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.3.09",
     "namaRuangan": "Ruang Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 72,
@@ -1316,8 +1233,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.3.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 73,
@@ -1327,8 +1243,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.3.11",
     "namaRuangan": "Ruang Ujian",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 74,
@@ -1338,8 +1253,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.3.12",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 75,
@@ -1349,8 +1263,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "002.3.13",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 76,
@@ -1360,8 +1273,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.4.01",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 77,
@@ -1371,8 +1283,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.4.02",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 78,
@@ -1382,8 +1293,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.4.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 79,
@@ -1393,8 +1303,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.4.04",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 80,
@@ -1404,8 +1313,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.4.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 81,
@@ -1415,8 +1323,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.4.06",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 82,
@@ -1426,8 +1333,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.4.07",
     "namaRuangan": "Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 83,
@@ -1437,8 +1343,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.4.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 84,
@@ -1448,8 +1353,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.4.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 85,
@@ -1459,8 +1363,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.4.10",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 86,
@@ -1470,8 +1373,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.4.11",
     "namaRuangan": "Ruang Penguji",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 87,
@@ -1481,8 +1383,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.4.12",
     "namaRuangan": "Ruang Mikroteaching",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 88,
@@ -1492,8 +1393,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "002.4.13",
     "namaRuangan": "Ruang Microteaching",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 89,
@@ -1503,8 +1403,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "002.4.14",
     "namaRuangan": "Ruang Penguji",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 90,
@@ -1514,8 +1413,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "002.4.15",
     "namaRuangan": "Ruang Penguji",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 91,
@@ -1525,8 +1423,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "002.4.16",
     "namaRuangan": "Ruang Microteaching",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 92,
@@ -1536,8 +1433,7 @@ export const dataRuangan = [
     "ruangan": 17,
     "kodeRuangan": "002.4.17",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 93,
@@ -1547,8 +1443,7 @@ export const dataRuangan = [
     "ruangan": 18,
     "kodeRuangan": "002.4.18",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 94,
@@ -1558,8 +1453,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.5.01",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 95,
@@ -1569,8 +1463,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.5.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 96,
@@ -1580,8 +1473,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.5.03",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 97,
@@ -1591,8 +1483,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.5.04",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 98,
@@ -1602,8 +1493,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.5.05",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 99,
@@ -1613,8 +1503,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.5.06",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 100,
@@ -1624,8 +1513,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.5.07",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 101,
@@ -1635,8 +1523,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.5.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 102,
@@ -1646,8 +1533,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.5.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 103,
@@ -1657,8 +1543,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.5.10",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 104,
@@ -1668,8 +1553,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.5.11",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 105,
@@ -1679,8 +1563,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.5.12",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 106,
@@ -1690,8 +1573,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "002.5.13",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 107,
@@ -1701,8 +1583,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.6.01",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 108,
@@ -1712,8 +1593,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.6.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 109,
@@ -1723,8 +1603,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.6.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 110,
@@ -1734,8 +1613,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.6.04",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 111,
@@ -1745,8 +1623,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.6.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 112,
@@ -1756,8 +1633,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.6.06",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 113,
@@ -1767,8 +1643,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.6.07",
     "namaRuangan": "Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 114,
@@ -1778,8 +1653,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.6.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 115,
@@ -1789,8 +1663,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.6.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 116,
@@ -1800,8 +1673,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.6.10",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 117,
@@ -1811,8 +1683,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.6.11",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 118,
@@ -1822,8 +1693,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.6.12",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 119,
@@ -1833,8 +1703,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "002.6.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 120,
@@ -1844,8 +1713,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "002.6.14",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 121,
@@ -1855,8 +1723,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.7.01",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 122,
@@ -1866,8 +1733,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.7.02",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 123,
@@ -1877,8 +1743,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "002.7.03",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 124,
@@ -1888,8 +1753,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "002.7.04",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 125,
@@ -1899,8 +1763,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "002.7.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 126,
@@ -1910,8 +1773,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "002.7.06",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 127,
@@ -1921,8 +1783,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "002.7.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 128,
@@ -1932,8 +1793,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "002.7.08",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 129,
@@ -1943,8 +1803,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "002.7.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 130,
@@ -1954,8 +1813,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "002.7.10",
     "namaRuangan": "Ruang Baca",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 131,
@@ -1965,8 +1823,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "002.7.11",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 132,
@@ -1976,8 +1833,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "002.7.12",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 133,
@@ -1987,8 +1843,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "002.8.01",
     "namaRuangan": "Ruang Himpunan Mahasiswa Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 134,
@@ -1998,8 +1853,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "002.8.02",
     "namaRuangan": "Koridor (ditutup)",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 135,
@@ -2009,8 +1863,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "002.8.14",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 136,
@@ -2020,8 +1873,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "002.8.15",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 137,
@@ -2031,8 +1883,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.1.01",
     "namaRuangan": "Ruang Administrasi Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 138,
@@ -2042,8 +1893,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.1.02",
     "namaRuangan": "Ruang Tunggu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 139,
@@ -2053,8 +1903,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.1.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 140,
@@ -2064,8 +1913,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.1.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 141,
@@ -2075,8 +1923,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.1.05",
     "namaRuangan": "Toilet Dosen A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 142,
@@ -2086,8 +1933,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.1.06",
     "namaRuangan": "Toilet Dosen B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 143,
@@ -2097,8 +1943,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.1.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 144,
@@ -2108,8 +1953,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.1.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 145,
@@ -2119,8 +1963,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.1.09",
     "namaRuangan": "Ruang Control",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 146,
@@ -2130,8 +1973,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.1.10",
     "namaRuangan": "Ruang Kepala Lab Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 147,
@@ -2141,8 +1983,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "003.1.11",
     "namaRuangan": "Ruang Ketua Prodi Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 148,
@@ -2152,8 +1993,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "003.1.12",
     "namaRuangan": "Ruang Ketua Prodi Pendidikan Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 149,
@@ -2163,8 +2003,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "003.1.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 150,
@@ -2174,8 +2013,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "003.1.14",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 151,
@@ -2185,8 +2023,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "003.1.15",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 152,
@@ -2196,8 +2033,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.1",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 153,
@@ -2207,8 +2043,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.2.01",
     "namaRuangan": "Ruang Penguji A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 154,
@@ -2218,8 +2053,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.2.02",
     "namaRuangan": "Ruang Micro Teaching A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 155,
@@ -2229,8 +2063,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.2.03",
     "namaRuangan": "Ruang Mikroteaching B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 156,
@@ -2240,8 +2073,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.2.04",
     "namaRuangan": "Ruang Penguji B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 157,
@@ -2251,8 +2083,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.2.05",
     "namaRuangan": "Ruang Penguji C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 158,
@@ -2262,8 +2093,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.2.06",
     "namaRuangan": "Ruang Microteaching C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 159,
@@ -2273,8 +2103,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.2.07",
     "namaRuangan": "Ruang Ketua Prodi S2 Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 160,
@@ -2284,8 +2113,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.2.08",
     "namaRuangan": "Ruang Ketua Prodi S2 Pendidikan Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 161,
@@ -2295,8 +2123,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.2.09",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 162,
@@ -2306,8 +2133,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.2.10",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 163,
@@ -2317,8 +2143,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "003.2.11",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 164,
@@ -2328,8 +2153,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "003.2.12",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 165,
@@ -2339,8 +2163,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "003.2.13",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 166,
@@ -2350,8 +2173,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "003.2.14",
     "namaRuangan": "Ruang Rapat Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 167,
@@ -2361,8 +2183,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "003.2.15",
     "namaRuangan": "Ruang Penguji D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 168,
@@ -2372,8 +2193,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "003.2.16",
     "namaRuangan": "Ruang Microteaching D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 169,
@@ -2383,8 +2203,7 @@ export const dataRuangan = [
     "ruangan": 17,
     "kodeRuangan": "003.2.17",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 170,
@@ -2394,8 +2213,7 @@ export const dataRuangan = [
     "ruangan": 18,
     "kodeRuangan": "003.2.18",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 171,
@@ -2405,8 +2223,7 @@ export const dataRuangan = [
     "ruangan": 19,
     "kodeRuangan": "003.2.19",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 172,
@@ -2416,8 +2233,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.2",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 173,
@@ -2427,8 +2243,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.3.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 174,
@@ -2438,8 +2253,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.3.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 175,
@@ -2449,8 +2263,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.3.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 176,
@@ -2460,8 +2273,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.3.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 177,
@@ -2471,8 +2283,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.3.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 178,
@@ -2482,8 +2293,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.3.07",
     "namaRuangan": "Toilet Difabel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 179,
@@ -2493,8 +2303,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.3.08",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 180,
@@ -2504,8 +2313,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.3.09",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 181,
@@ -2515,8 +2323,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.3.10",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 182,
@@ -2526,8 +2333,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "003.3.11",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 183,
@@ -2537,8 +2343,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.3",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 184,
@@ -2548,8 +2353,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.4.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 185,
@@ -2559,8 +2363,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.4.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 186,
@@ -2570,8 +2373,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.4.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 187,
@@ -2581,8 +2383,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.4.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 188,
@@ -2592,8 +2393,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.4.05",
     "namaRuangan": "Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 189,
@@ -2603,8 +2403,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.4.06",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 190,
@@ -2614,8 +2413,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.4.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 191,
@@ -2625,8 +2423,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.4.08",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 192,
@@ -2636,8 +2433,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.4.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 193,
@@ -2647,8 +2443,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.4.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 194,
@@ -2658,8 +2453,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.4",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 195,
@@ -2669,8 +2463,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.4",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 196,
@@ -2680,8 +2473,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.5.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 197,
@@ -2691,8 +2483,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.5.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 198,
@@ -2702,8 +2493,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.5.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 199,
@@ -2713,8 +2503,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.5.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 200,
@@ -2724,8 +2513,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.5.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 201,
@@ -2735,8 +2523,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.5.06",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 202,
@@ -2746,8 +2533,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.5.07",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 203,
@@ -2757,8 +2543,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.5.08",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 204,
@@ -2768,8 +2553,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.5.09",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 205,
@@ -2779,8 +2563,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.5.10",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 206,
@@ -2790,8 +2573,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "003.5.11",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 207,
@@ -2801,8 +2583,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.5",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 208,
@@ -2812,8 +2593,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.6.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 209,
@@ -2823,8 +2603,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.6.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 210,
@@ -2834,8 +2613,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.6.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 211,
@@ -2845,8 +2623,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.6.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 212,
@@ -2856,8 +2633,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.6.05",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 213,
@@ -2867,8 +2643,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.6.06",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 214,
@@ -2878,8 +2653,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.6.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 215,
@@ -2889,8 +2663,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.6.08",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 216,
@@ -2900,8 +2673,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.6.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 217,
@@ -2911,8 +2683,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.6.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 218,
@@ -2922,8 +2693,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.6",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 219,
@@ -2933,8 +2703,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.7.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 220,
@@ -2944,8 +2713,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.7.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 221,
@@ -2955,8 +2723,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.7.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 222,
@@ -2966,8 +2733,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.7.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 223,
@@ -2977,8 +2743,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.7.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 224,
@@ -2988,8 +2753,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.7.06",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 225,
@@ -2999,8 +2763,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "003.7.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 226,
@@ -3010,8 +2773,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "003.7.08",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 227,
@@ -3021,8 +2783,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "003.7.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 228,
@@ -3032,8 +2793,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "003.7.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 229,
@@ -3043,8 +2803,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "003.7.xx",
     "namaRuangan": "Ruang Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 230,
@@ -3054,8 +2813,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.7",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 231,
@@ -3065,8 +2823,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.8.01",
     "namaRuangan": "Ruang Diskusi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 232,
@@ -3076,8 +2833,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.8.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 233,
@@ -3087,8 +2843,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.8.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 234,
@@ -3098,8 +2853,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.8.04",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 235,
@@ -3109,8 +2863,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.8.05",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 236,
@@ -3120,8 +2873,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.8",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 237,
@@ -3131,8 +2883,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.9.01",
     "namaRuangan": "Ruang Diskusi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 238,
@@ -3142,8 +2893,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.9.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 239,
@@ -3153,8 +2903,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.9.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 240,
@@ -3164,8 +2913,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.9.04",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 241,
@@ -3175,8 +2923,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.9.05",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 242,
@@ -3186,8 +2933,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.9",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 243,
@@ -3197,8 +2943,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "003.10.01",
     "namaRuangan": "Ruang Komunitas Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 244,
@@ -3208,8 +2953,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "003.10.02",
     "namaRuangan": "Ruang Pre Function",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 245,
@@ -3219,8 +2963,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "003.10.03",
     "namaRuangan": "Ruang Serbaguna",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 246,
@@ -3230,8 +2973,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "003.10.04",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 247,
@@ -3241,8 +2983,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "003.10.05",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 248,
@@ -3252,8 +2993,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "003.10.06",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 249,
@@ -3263,8 +3003,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "003.10",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 250,
@@ -3274,8 +3013,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.1.01",
     "namaRuangan": "Ruang Administrasi Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 251,
@@ -3285,8 +3023,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.1.02",
     "namaRuangan": "Ruang Tunggu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 252,
@@ -3296,8 +3033,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.1.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 253,
@@ -3307,8 +3043,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.1.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 254,
@@ -3318,8 +3053,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.1.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 255,
@@ -3329,8 +3063,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.1.06",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 256,
@@ -3340,8 +3073,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.1.07",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 257,
@@ -3351,8 +3083,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.1.08",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 258,
@@ -3362,8 +3093,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.1.09",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 259,
@@ -3373,8 +3103,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.1.10",
     "namaRuangan": "Ruang Rapat Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 260,
@@ -3384,8 +3113,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.1.11",
     "namaRuangan": "Ruang Kepala Prodi Pendidikan Fisika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 261,
@@ -3395,8 +3123,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.1.12",
     "namaRuangan": "Ruang Kepala Prodi Fisika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 262,
@@ -3406,8 +3133,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "004.1.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 263,
@@ -3417,8 +3143,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "004.1.14",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 264,
@@ -3428,8 +3153,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.2.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 265,
@@ -3439,8 +3163,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.2.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 266,
@@ -3450,8 +3173,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.2.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 267,
@@ -3461,8 +3183,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.2.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 268,
@@ -3472,8 +3193,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.2.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 269,
@@ -3483,8 +3203,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.2.06",
     "namaRuangan": "Toilet Difable",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 270,
@@ -3494,8 +3213,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.2.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 271,
@@ -3505,8 +3223,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.2.08",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 272,
@@ -3516,8 +3233,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.2.09",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 273,
@@ -3527,8 +3243,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.2.10",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 274,
@@ -3538,8 +3253,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.2.11",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 275,
@@ -3549,8 +3263,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.3.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 276,
@@ -3560,8 +3273,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.3.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 277,
@@ -3571,8 +3283,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.3.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 278,
@@ -3582,8 +3293,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.3.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 279,
@@ -3593,8 +3303,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.3.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 280,
@@ -3604,8 +3313,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.3.06",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 281,
@@ -3615,8 +3323,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.3.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 282,
@@ -3626,8 +3333,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.3.08",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 283,
@@ -3637,8 +3343,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.3.09",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 284,
@@ -3648,8 +3353,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.3.10",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 285,
@@ -3659,8 +3363,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.3.11",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 286,
@@ -3670,8 +3373,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.3.12",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 287,
@@ -3681,8 +3383,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.4.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 288,
@@ -3692,8 +3393,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.4.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 289,
@@ -3703,8 +3403,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.4.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 290,
@@ -3714,8 +3413,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.4.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 291,
@@ -3725,8 +3423,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.4.06",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 292,
@@ -3736,8 +3433,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.4.07",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 293,
@@ -3747,8 +3443,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.4.08",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 294,
@@ -3758,8 +3453,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.4.09",
     "namaRuangan": "Ruang Penguji A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 295,
@@ -3769,8 +3463,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.4.10",
     "namaRuangan": "Ruang Micro Teaching A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 296,
@@ -3780,8 +3473,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.4.11",
     "namaRuangan": "Ruang Micro Teaching B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 297,
@@ -3791,8 +3483,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.4.12",
     "namaRuangan": "Ruang Penguji B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 298,
@@ -3802,8 +3493,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "004.4.13",
     "namaRuangan": "Ruang Penguji C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 299,
@@ -3813,8 +3503,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "004.4.14",
     "namaRuangan": "Ruang Microteaching C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 300,
@@ -3824,8 +3513,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "004.4.15",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 301,
@@ -3835,8 +3523,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "004.4.16",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 302,
@@ -3846,8 +3533,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.5.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 303,
@@ -3857,8 +3543,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.5.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 304,
@@ -3868,8 +3553,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.5.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 305,
@@ -3879,8 +3563,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.5.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 306,
@@ -3890,8 +3573,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.5.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 307,
@@ -3901,8 +3583,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.5.06",
     "namaRuangan": "Ruang Control",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 308,
@@ -3912,8 +3593,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.5.07",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 309,
@@ -3923,8 +3603,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.5.08",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 310,
@@ -3934,8 +3613,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.5.09",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 311,
@@ -3945,8 +3623,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.5.10",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 312,
@@ -3956,8 +3633,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.5.11",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 313,
@@ -3967,8 +3643,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.5.12",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 314,
@@ -3978,8 +3653,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.6.01",
     "namaRuangan": "Ruang Dosen A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 315,
@@ -3989,8 +3663,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.6.02",
     "namaRuangan": "Ruang Dosen B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 316,
@@ -4000,8 +3673,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.6.03",
     "namaRuangan": "Ruang Dosen C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 317,
@@ -4011,8 +3683,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.6.04",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 318,
@@ -4022,8 +3693,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.6.05",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 319,
@@ -4033,8 +3703,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.6.06",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 320,
@@ -4044,8 +3713,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.6.07",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 321,
@@ -4055,8 +3723,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.6.08",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 322,
@@ -4066,8 +3733,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.6.09",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 323,
@@ -4077,8 +3743,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.6.10",
     "namaRuangan": "Ruang Dosen D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 324,
@@ -4088,8 +3753,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.6.11",
     "namaRuangan": "Ruang Dosen E",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 325,
@@ -4099,8 +3763,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.6.12",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 326,
@@ -4110,8 +3773,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "004.6.13",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 327,
@@ -4121,8 +3783,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.7.01",
     "namaRuangan": "Ruang Dosen A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 328,
@@ -4132,8 +3793,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.7.02",
     "namaRuangan": "Ruang Dosen B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 329,
@@ -4143,8 +3803,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.7.03",
     "namaRuangan": "Ruang Dosen C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 330,
@@ -4154,8 +3813,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.7.04",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 331,
@@ -4165,8 +3823,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.7.05",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 332,
@@ -4176,8 +3833,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "004.7.06",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 333,
@@ -4187,8 +3843,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "004.7.07",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 334,
@@ -4198,8 +3853,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "004.7.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 335,
@@ -4209,8 +3863,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "004.7.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 336,
@@ -4220,8 +3873,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "004.7.10",
     "namaRuangan": "Toilet Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 337,
@@ -4231,8 +3883,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "004.7.11",
     "namaRuangan": "Ruang Dosen D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 338,
@@ -4242,8 +3893,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "004.7.12",
     "namaRuangan": "Ruang Dosen E",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 339,
@@ -4253,8 +3903,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "004.7.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 340,
@@ -4264,8 +3913,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "004.7.14",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 341,
@@ -4275,8 +3923,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "004.8.01",
     "namaRuangan": "Ruang Komunitas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 342,
@@ -4286,8 +3933,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "004.8.02",
     "namaRuangan": "Ruang Pre Function",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 343,
@@ -4297,8 +3943,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "004.8.03",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 344,
@@ -4308,8 +3953,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "004.8.04",
     "namaRuangan": "Ruang Serbaguna",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 345,
@@ -4319,8 +3963,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "004.8.05",
     "namaRuangan": "Lift",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 346,
@@ -4330,8 +3973,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.1.01",
     "namaRuangan": "Ruang Administrasi Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 347,
@@ -4341,8 +3983,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.1.02",
     "namaRuangan": "Ruang Tunggu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 348,
@@ -4352,8 +3993,7 @@ export const dataRuangan = [
     "ruangan": "02.1",
     "kodeRuangan": "005.1.02.1",
     "namaRuangan": "Ruang Sekretaris Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 349,
@@ -4363,8 +4003,7 @@ export const dataRuangan = [
     "ruangan": "02.2",
     "kodeRuangan": "005.1.02.2",
     "namaRuangan": "Ruang Ketua Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 350,
@@ -4374,8 +4013,7 @@ export const dataRuangan = [
     "ruangan": "02.3",
     "kodeRuangan": "005.1.02.3",
     "namaRuangan": "Ruang Rapat Fungsionaris",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 351,
@@ -4385,8 +4023,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.1.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 352,
@@ -4396,8 +4033,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.1.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 353,
@@ -4407,8 +4043,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.1.05",
     "namaRuangan": "Toilet Dosen A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 354,
@@ -4418,8 +4053,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "005.1.06",
     "namaRuangan": "Toilet Dosen B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 355,
@@ -4429,8 +4063,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.1.07",
     "namaRuangan": "Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 356,
@@ -4440,8 +4073,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.1.08",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 357,
@@ -4451,8 +4083,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.1.09",
     "namaRuangan": "Ruang Control",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 358,
@@ -4462,8 +4093,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.1.10",
     "namaRuangan": "Ruang Kaprodi Pendidikan Biologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 359,
@@ -4473,8 +4103,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "005.1.11",
     "namaRuangan": "Ruang Kaprodi Pendidikan IPA",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 360,
@@ -4484,8 +4113,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "005.1.12",
     "namaRuangan": "Ruang Kaprodi Biologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 361,
@@ -4495,8 +4123,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "005.1.13",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 362,
@@ -4506,8 +4133,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "005.1.14",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 363,
@@ -4517,8 +4143,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "005.1.15",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 364,
@@ -4528,8 +4153,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.2.01",
     "namaRuangan": "Ruang Penguji A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 365,
@@ -4539,8 +4163,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.2.02",
     "namaRuangan": "Ruang Mikroteaching A",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 366,
@@ -4550,8 +4173,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.2.03",
     "namaRuangan": "Ruang Mikroteaching B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 367,
@@ -4561,8 +4183,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.2.04",
     "namaRuangan": "Ruang Penguji B",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 368,
@@ -4572,8 +4193,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.2.05",
     "namaRuangan": "Ruang Penguji C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 369,
@@ -4583,8 +4203,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "005.2.06",
     "namaRuangan": "Mikroteaching C",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 370,
@@ -4594,8 +4213,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.2.07",
     "namaRuangan": "Ruang Kaprodi S2 Pendidikan Biologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 371,
@@ -4605,8 +4223,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.2.08",
     "namaRuangan": "Ruang Baca",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 372,
@@ -4616,8 +4233,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.2.09",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 373,
@@ -4627,8 +4243,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.2.10",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 374,
@@ -4638,8 +4253,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "005.2.11",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 375,
@@ -4649,8 +4263,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "005.2.12",
     "namaRuangan": "Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 376,
@@ -4660,8 +4273,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "005.2.14",
     "namaRuangan": "Ruang Rapat Jurusan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 377,
@@ -4671,8 +4283,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "005.2.15",
     "namaRuangan": "Ruang Penguji D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 378,
@@ -4682,8 +4293,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "005.2.16",
     "namaRuangan": "Ruang Mikroteaching D",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 379,
@@ -4693,8 +4303,7 @@ export const dataRuangan = [
     "ruangan": 17,
     "kodeRuangan": "005.2.17",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 380,
@@ -4704,8 +4313,7 @@ export const dataRuangan = [
     "ruangan": 18,
     "kodeRuangan": "005.2.18",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 381,
@@ -4715,8 +4323,7 @@ export const dataRuangan = [
     "ruangan": 19,
     "kodeRuangan": "005.2.19",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 382,
@@ -4726,8 +4333,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.3.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 383,
@@ -4737,8 +4343,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.3.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 384,
@@ -4748,8 +4353,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.3.03",
     "namaRuangan": "Toilet Cewek",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 385,
@@ -4759,8 +4363,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.3.04",
     "namaRuangan": "Toilet Cowok",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 386,
@@ -4770,8 +4373,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.3.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 387,
@@ -4781,8 +4383,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.3.07",
     "namaRuangan": "Toilet Difabel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 388,
@@ -4792,8 +4393,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.3.08",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 389,
@@ -4803,8 +4403,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.3.09",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 390,
@@ -4814,8 +4413,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.3.10",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 391,
@@ -4825,8 +4423,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "005.3.11",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 392,
@@ -4836,8 +4433,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.4.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 393,
@@ -4847,8 +4443,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.4.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 394,
@@ -4858,8 +4453,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.4.03",
     "namaRuangan": "Toilet Cewek",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 395,
@@ -4869,8 +4463,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.4.04",
     "namaRuangan": "Toilet Cowok",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 396,
@@ -4880,8 +4473,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.4.05",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 397,
@@ -4891,8 +4483,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "005.4.06",
     "namaRuangan": "Tempat Wudhu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 398,
@@ -4902,8 +4493,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.4.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 399,
@@ -4913,8 +4503,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.4.08",
     "namaRuangan": "Tangga Darurat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 400,
@@ -4924,8 +4513,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.4.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 401,
@@ -4935,8 +4523,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.4.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 402,
@@ -4946,8 +4533,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.5.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 403,
@@ -4957,8 +4543,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.5.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 404,
@@ -4968,8 +4553,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.5.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 405,
@@ -4979,8 +4563,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.5.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 406,
@@ -4990,8 +4573,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.5.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 407,
@@ -5001,8 +4583,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.5.08",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 408,
@@ -5012,8 +4593,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.5.09",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 409,
@@ -5023,8 +4603,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.5.10",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 410,
@@ -5034,8 +4613,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "005.5.11",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 411,
@@ -5045,8 +4623,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.6.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 412,
@@ -5056,8 +4633,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.6.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 413,
@@ -5067,8 +4643,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.6.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 414,
@@ -5078,8 +4653,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.6.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 415,
@@ -5089,8 +4663,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "005.6.06",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 416,
@@ -5100,8 +4673,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.6.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 417,
@@ -5111,8 +4683,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.6.08",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 418,
@@ -5122,8 +4693,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.6.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 419,
@@ -5133,8 +4703,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.6.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 420,
@@ -5144,8 +4713,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.7.01",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 421,
@@ -5155,8 +4723,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.7.02",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 422,
@@ -5166,8 +4733,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.7.03",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 423,
@@ -5177,8 +4743,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.7.04",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 424,
@@ -5188,8 +4753,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.7.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 425,
@@ -5199,8 +4763,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "005.7.07",
     "namaRuangan": "Ruang Kelas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 426,
@@ -5210,8 +4773,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "005.7.08",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 427,
@@ -5221,8 +4783,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "005.7.09",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 428,
@@ -5232,8 +4793,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "005.7.10",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 429,
@@ -5243,8 +4803,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.8.01",
     "namaRuangan": "Ruang Diskusi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 430,
@@ -5254,8 +4813,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.8.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 431,
@@ -5265,8 +4823,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.8.03",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 432,
@@ -5276,8 +4833,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.8.04",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 433,
@@ -5287,8 +4843,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.8.05",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 434,
@@ -5298,8 +4853,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.9.01",
     "namaRuangan": "Ruang Diskusi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 435,
@@ -5309,8 +4863,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.9.02",
     "namaRuangan": "Ruang Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 436,
@@ -5320,8 +4873,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.9.03",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 437,
@@ -5331,8 +4883,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.9.04",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 438,
@@ -5342,8 +4893,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.9.05",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 439,
@@ -5353,8 +4903,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "005.10.01",
     "namaRuangan": "Ruang Komunitas Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 440,
@@ -5364,8 +4913,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "005.10.02",
     "namaRuangan": "Ruang Pre Function",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 441,
@@ -5375,8 +4923,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "005.10.03",
     "namaRuangan": "Ruang Serbaguna",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 442,
@@ -5386,8 +4933,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "005.10.04",
     "namaRuangan": "Tangga",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 443,
@@ -5397,8 +4943,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "005.10.05",
     "namaRuangan": "Lift Mahasiswa",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 444,
@@ -5408,8 +4953,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "005.10.06",
     "namaRuangan": "Lift Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 445,
@@ -5419,8 +4963,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "006.1.01 A",
     "namaRuangan": "Ruang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 446,
@@ -5430,8 +4973,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "006.1.03",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 447,
@@ -5441,8 +4983,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "006.1.04",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 448,
@@ -5452,8 +4993,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "006.1.05",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 449,
@@ -5463,8 +5003,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "006.1.05",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 450,
@@ -5474,8 +5013,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "006.1.06",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 451,
@@ -5485,8 +5023,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "006.1.07",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 452,
@@ -5496,8 +5033,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "006.1.08",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 453,
@@ -5507,8 +5043,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "006.1.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 454,
@@ -5518,8 +5053,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "006.1.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 455,
@@ -5529,8 +5063,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "006.2.01 A",
     "namaRuangan": "Billing Office",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 456,
@@ -5540,8 +5073,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "006.2.02",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 457,
@@ -5551,8 +5083,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "006.2.03",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 458,
@@ -5562,8 +5093,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "006.2.04",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 459,
@@ -5573,8 +5103,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "006.2.04",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 460,
@@ -5584,8 +5113,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "006.2.05",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 461,
@@ -5595,8 +5123,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "006.2.06",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 462,
@@ -5606,8 +5133,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "006.2.07",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 463,
@@ -5617,8 +5143,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "006.2.08",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 464,
@@ -5628,8 +5153,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "006.2.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 465,
@@ -5639,8 +5163,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "006.2.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 466,
@@ -5650,8 +5173,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "007.1.01",
     "namaRuangan": "Ruang Penelitian Kimia Fisika dan Anorganik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 467,
@@ -5661,8 +5183,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "007.1.02",
     "namaRuangan": "Ruang Praktikum Kimia Umum",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 468,
@@ -5672,8 +5193,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "007.1.03",
     "namaRuangan": "Ruang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 469,
@@ -5683,8 +5203,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "007.1.06",
     "namaRuangan": "Ruang Persiapan Lt. 1 dan Dapur",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 470,
@@ -5694,8 +5213,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "007.1.08",
     "namaRuangan": "Ruang Praktikum Kimia Umum",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 471,
@@ -5705,8 +5223,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "007.1.11",
     "namaRuangan": "Ruang Seminar Lab Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 472,
@@ -5716,8 +5233,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "007.1.14",
     "namaRuangan": "Ruang Penelitian",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 473,
@@ -5727,8 +5243,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "007.1.15",
     "namaRuangan": "Ruang Instrumen AAS",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 474,
@@ -5738,8 +5253,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "007.1.16",
     "namaRuangan": "Ruang Asisten Praktikum Kimia Umum",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 475,
@@ -5749,8 +5263,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "007.1.xx",
     "namaRuangan": "Ruang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 476,
@@ -5760,8 +5273,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "007.1",
     "namaRuangan": "Hall",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 477,
@@ -5771,8 +5283,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "007.2.01",
     "namaRuangan": "Ruang Praktikum Kimia Fisika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 478,
@@ -5782,8 +5293,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "007.2.02",
     "namaRuangan": "Ruang Penelitian Kimia Komputasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 479,
@@ -5793,8 +5303,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "007.2.03",
     "namaRuangan": "Ruang Praktikum Komputer",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 480,
@@ -5804,8 +5313,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "007.2.07",
     "namaRuangan": "Ruang Persiapan Lt. 2",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 481,
@@ -5815,8 +5323,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "007.2.10",
     "namaRuangan": "Ruang Praktikum Biokimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 482,
@@ -5826,8 +5333,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "007.2.11",
     "namaRuangan": "Ruang Kepala Laboratorium",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 483,
@@ -5837,8 +5343,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "007.2.12",
     "namaRuangan": "Ruang Praktikum Kimia Anorganik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 484,
@@ -5848,8 +5353,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "007.2.14",
     "namaRuangan": "Ruang Instrumen GC dan HAL",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 485,
@@ -5859,8 +5363,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "007.2.15",
     "namaRuangan": "Ruang Asisten Praktikum Kimia Fisika dan Anorganik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 486,
@@ -5870,8 +5373,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "007.2.16",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 487,
@@ -5881,8 +5383,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "007.2.xx",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 488,
@@ -5892,8 +5393,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "007.2",
     "namaRuangan": "Hall",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 489,
@@ -5903,8 +5403,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "007.3.01",
     "namaRuangan": "Ruang Praktikum Kimia Analitik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 490,
@@ -5914,8 +5413,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "007.3.02",
     "namaRuangan": "Ruang Penelitian Kimia Organik Bahan Alam",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 491,
@@ -5925,8 +5423,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "007.3.03",
     "namaRuangan": "Ruang Penelitian Biokimia Kimia Organik dan Kimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 492,
@@ -5936,8 +5433,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "007.3.06",
     "namaRuangan": "Ruang Asisten Praktikum Kimia Organik Biokimia dan Kimia Analitik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 493,
@@ -5947,8 +5443,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "007.3.07",
     "namaRuangan": "Ruang Instrumen UV-Vis Spektrofotometer",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 494,
@@ -5958,8 +5453,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "007.3.09",
     "namaRuangan": "Ruang Instrumen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 495,
@@ -5969,8 +5463,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "007.3.11",
     "namaRuangan": "Ruang Praktikum Kimia Organik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 496,
@@ -5980,8 +5473,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "007.3.14",
     "namaRuangan": "Ruang Persiapan Lt. 3",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 497,
@@ -5991,8 +5483,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "007.3.15",
     "namaRuangan": "Ruang Persiapan Mikrobiologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 498,
@@ -6002,8 +5493,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "007.3.xx",
     "namaRuangan": "Ruang Admin Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 499,
@@ -6013,8 +5503,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "007.3",
     "namaRuangan": "Hall",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 500,
@@ -6024,8 +5513,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "008.1.01",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 501,
@@ -6035,8 +5523,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "008.1.02",
     "namaRuangan": "Ruang Rapat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 502,
@@ -6046,8 +5533,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "008.1.03",
     "namaRuangan": "Ruang Penelitian SEM",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 503,
@@ -6057,8 +5543,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "008.1.04",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 504,
@@ -6068,8 +5553,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "008.1.05",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 505,
@@ -6079,8 +5563,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "008.1.06",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 506,
@@ -6090,8 +5573,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "008.1.07",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 507,
@@ -6101,8 +5583,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "008.1.09",
     "namaRuangan": "Ruang Baca",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 508,
@@ -6112,8 +5593,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "008.1.10",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 509,
@@ -6123,8 +5603,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "008.1",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 510,
@@ -6134,8 +5613,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "008.2.01",
     "namaRuangan": "Laboratorium Listrik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 511,
@@ -6145,8 +5623,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "008.2.03",
     "namaRuangan": "Laboratorium Media Pembelajaran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 512,
@@ -6156,8 +5633,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "008.2.03",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 513,
@@ -6167,8 +5643,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "008.2.04",
     "namaRuangan": "Laboratorium Komputer",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 514,
@@ -6178,8 +5653,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "008.2.05",
     "namaRuangan": "Laboratorium Fisika Bumi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 515,
@@ -6189,8 +5663,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "008.2.06",
     "namaRuangan": "Laboratorium Instrumentasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 516,
@@ -6200,8 +5673,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "008.2.07",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 517,
@@ -6211,8 +5683,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "008.2.08",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 518,
@@ -6222,8 +5693,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "008.2.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 519,
@@ -6233,8 +5703,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "008.2.10",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 520,
@@ -6244,8 +5713,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "008.2.11",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 521,
@@ -6255,8 +5723,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "008.2.12",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 522,
@@ -6266,8 +5733,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "008.2.13",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 523,
@@ -6277,8 +5743,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "008.2",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 524,
@@ -6288,8 +5753,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "008.3.01",
     "namaRuangan": "Ruang Laboratorium Optik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 525,
@@ -6299,8 +5763,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "008.3.02",
     "namaRuangan": "Ruang Asisten Lab",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 526,
@@ -6310,8 +5773,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "008.3.03",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 527,
@@ -6321,8 +5783,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "008.3.04",
     "namaRuangan": "Laboratorium Fisika Umum",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 528,
@@ -6332,8 +5793,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "008.3.05",
     "namaRuangan": "Gudang Bahan Habis Pakai",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 529,
@@ -6343,8 +5803,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "008.3.06",
     "namaRuangan": "Toilet Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 530,
@@ -6354,8 +5813,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "008.3.07",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 531,
@@ -6365,8 +5823,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "008.3.08",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 532,
@@ -6376,8 +5833,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "008.3.09",
     "namaRuangan": "Toilet Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 533,
@@ -6387,8 +5843,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "008.3.11",
     "namaRuangan": "Mushola",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 534,
@@ -6398,8 +5853,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "008.3.12",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 535,
@@ -6409,8 +5863,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "008.3.xx",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 536,
@@ -6420,8 +5873,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "008.3",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 537,
@@ -6431,8 +5883,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "008.4.01",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 538,
@@ -6442,8 +5893,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "008.4.02",
     "namaRuangan": "Ground Tank",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 539,
@@ -6453,8 +5903,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "008.4.03",
     "namaRuangan": "Ruang Observasi Bintang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 540,
@@ -6464,8 +5913,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "008.4.04",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 541,
@@ -6475,8 +5923,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "008.4.05",
     "namaRuangan": "Toilet",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 542,
@@ -6486,8 +5933,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "008.4.06",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 543,
@@ -6497,8 +5943,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "008.4.07",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 544,
@@ -6508,8 +5953,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "008.4.08",
     "namaRuangan": "Hall Luar",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 545,
@@ -6519,8 +5963,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "008.4",
     "namaRuangan": "Koridor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 546,
@@ -6530,8 +5973,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "009.1.01",
     "namaRuangan": "Lab Jaringan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 547,
@@ -6541,8 +5983,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "009.1.02",
     "namaRuangan": "Ruang HMJ",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 548,
@@ -6552,8 +5993,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "009.1.03",
     "namaRuangan": "Ruang Pusat Bisnis",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 549,
@@ -6563,8 +6003,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "009.1.04",
     "namaRuangan": "Ruang Riset dan Pengabdian Masyarakat",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 550,
@@ -6574,8 +6013,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "009.1.05",
     "namaRuangan": "Ruang Prodi Ilkom",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 551,
@@ -6585,8 +6023,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "009.1.06",
     "namaRuangan": "Ruang Pusat Kreativitas",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 552,
@@ -6596,8 +6033,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "009.1.07",
     "namaRuangan": "Kamar Mandi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 553,
@@ -6607,8 +6043,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "009.1.08",
     "namaRuangan": "Lab Multimedia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 554,
@@ -6618,8 +6053,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "009.2.01",
     "namaRuangan": "Lab Komputasi dan AI",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 555,
@@ -6629,8 +6063,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "009.2.02",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 556,
@@ -6640,8 +6073,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "009.2.03",
     "namaRuangan": "Ruang Kepala Lab",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 557,
@@ -6651,8 +6083,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "009.2.04",
     "namaRuangan": "Ruang Penelitian",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 558,
@@ -6662,8 +6093,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "009.2.05",
     "namaRuangan": "Ruang Administrasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 559,
@@ -6673,8 +6103,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "009.2.06",
     "namaRuangan": "Kamar Mandi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 560,
@@ -6684,8 +6113,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "009.2.07",
     "namaRuangan": "Lab Pemrograman dan Komputasi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 561,
@@ -6695,8 +6123,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "009.2.08",
     "namaRuangan": "Lab R.Listrik & Fisika Modern",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 562,
@@ -6706,8 +6133,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "009.3.01",
     "namaRuangan": "Lab Jaringan Komputer dan Rekayasa Lunak",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 563,
@@ -6717,8 +6143,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "009.3.02",
     "namaRuangan": "Lab Matematika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 564,
@@ -6728,8 +6153,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "009.3.03",
     "namaRuangan": "Gudang Inventaris",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 565,
@@ -6739,8 +6163,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "009.3.04",
     "namaRuangan": "Kamar Perpustakaan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 566,
@@ -6750,8 +6173,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "009.3.05",
     "namaRuangan": "Mushalla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 567,
@@ -6761,8 +6183,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "009.3.06",
     "namaRuangan": "Gudang Bahan 1",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 568,
@@ -6772,8 +6193,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "009.3.07",
     "namaRuangan": "Gudang Bahan 2",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 569,
@@ -6783,8 +6203,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "009.3.08",
     "namaRuangan": "Kamar Mandi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 570,
@@ -6794,8 +6213,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "009.3.09",
     "namaRuangan": "Ruang Multimedia dan Game Development",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 571,
@@ -6805,8 +6223,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "010.1.01",
     "namaRuangan": "Lab Mikrobiologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 572,
@@ -6816,8 +6233,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "010.1.03",
     "namaRuangan": "Ruang Furnace",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 573,
@@ -6827,8 +6243,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "010.1.04",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 574,
@@ -6838,8 +6253,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "010.1.05",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 575,
@@ -6849,8 +6263,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "010.1.06",
     "namaRuangan": "Pantry",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 576,
@@ -6860,8 +6273,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "010.1.07",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 577,
@@ -6871,8 +6283,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "010.1.08",
     "namaRuangan": "Lab Biokimia",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 578,
@@ -6882,8 +6293,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "010.1",
     "namaRuangan": "Koridor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 579,
@@ -6893,8 +6303,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "010.2.01",
     "namaRuangan": "Lab Mikroteknik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 580,
@@ -6904,8 +6313,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "010.2.02",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 581,
@@ -6915,8 +6323,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "010.2.03",
     "namaRuangan": "Gudang Bahan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 582,
@@ -6926,8 +6333,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "010.2.04",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 583,
@@ -6937,8 +6343,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "010.2.05",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 584,
@@ -6948,8 +6353,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "010.2.06",
     "namaRuangan": "Gudang Bahan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 585,
@@ -6959,8 +6363,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "010.2.07",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 586,
@@ -6970,8 +6373,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "010.2.08",
     "namaRuangan": "Lab Struktur dan Perkembangan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 587,
@@ -6981,8 +6383,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "010.2",
     "namaRuangan": "Koridor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 588,
@@ -6992,8 +6393,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "010.3.01",
     "namaRuangan": "Lab Penelitian GCMS",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 589,
@@ -7003,8 +6403,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "010.3.02",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 590,
@@ -7014,8 +6413,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "010.3.04",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 591,
@@ -7025,8 +6423,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "010.3.05",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 592,
@@ -7036,8 +6433,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "010.3.06",
     "namaRuangan": "R. Perpustakaan Biologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 593,
@@ -7047,8 +6443,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "010.3.07",
     "namaRuangan": "Lab Komputer",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 594,
@@ -7058,8 +6453,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "010.3",
     "namaRuangan": "Koridor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 595,
@@ -7069,8 +6463,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "011.1.01",
     "namaRuangan": "Ruang Klinik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 596,
@@ -7080,8 +6473,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "011.1.02",
     "namaRuangan": "Lab Genetika",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 597,
@@ -7091,8 +6483,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "011.1.03",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 598,
@@ -7102,8 +6493,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "011.1.04",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 599,
@@ -7113,8 +6503,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "011.1.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 600,
@@ -7124,8 +6513,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.1.06",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 601,
@@ -7135,8 +6523,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.1.06",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 602,
@@ -7146,8 +6533,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "011.1.07",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 603,
@@ -7157,8 +6543,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "011.1.08",
     "namaRuangan": "Kamar Mandi Difabel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 604,
@@ -7168,8 +6553,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "011.1.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 605,
@@ -7179,8 +6563,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "011.1.10",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 606,
@@ -7190,8 +6573,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "011.1.11",
     "namaRuangan": "Lab Fisiologi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 607,
@@ -7201,8 +6583,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "011.1",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 608,
@@ -7212,8 +6593,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "011.2.01",
     "namaRuangan": "Ruang Kepala Lab",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 609,
@@ -7223,8 +6603,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "011.2.02",
     "namaRuangan": "Lab Biosistematik",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 610,
@@ -7234,8 +6613,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "011.2.03",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 611,
@@ -7245,8 +6623,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "011.2.04",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 612,
@@ -7256,8 +6633,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "011.2.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 613,
@@ -7267,8 +6643,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.2.06",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 614,
@@ -7278,8 +6653,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.2.06",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 615,
@@ -7289,8 +6663,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "011.2.07",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 616,
@@ -7300,8 +6673,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "011.2.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 617,
@@ -7311,8 +6683,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "011.2.10",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 618,
@@ -7322,8 +6693,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "011.2.11",
     "namaRuangan": "Lab Taksonomi Hewan Vertebrata",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 619,
@@ -7333,8 +6703,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "011.2",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 620,
@@ -7344,8 +6713,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "011.3.01",
     "namaRuangan": "Ruang Mikrofotografi",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 621,
@@ -7355,8 +6723,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "011.3.02",
     "namaRuangan": "Lab Kultur Jaringan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 622,
@@ -7366,8 +6733,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "011.3.03",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 623,
@@ -7377,8 +6743,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "011.3.04",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 624,
@@ -7388,8 +6753,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "011.3.05",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 625,
@@ -7399,8 +6763,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.3.06",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 626,
@@ -7410,8 +6773,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.3.06",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 627,
@@ -7421,8 +6783,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "011.3.07",
     "namaRuangan": "Kamar Mandi Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 628,
@@ -7432,8 +6793,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "011.3.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 629,
@@ -7443,8 +6803,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "011.3.10",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 630,
@@ -7454,8 +6813,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "011.3.11",
     "namaRuangan": "Lab Biologi Sel dan Molekuler",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 631,
@@ -7465,8 +6823,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "011.3",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 632,
@@ -7476,8 +6833,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "011.4.01",
     "namaRuangan": "Ruang Rapat Dosen",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 633,
@@ -7487,8 +6843,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "011.4.02",
     "namaRuangan": "Ruang Laboran",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 634,
@@ -7498,8 +6853,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "011.4.03",
     "namaRuangan": "Lab Biologi Umum",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 635,
@@ -7509,8 +6863,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "011.4.04",
     "namaRuangan": "Musholla",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 636,
@@ -7520,8 +6873,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "011.4.05",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 637,
@@ -7531,8 +6883,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.4.06",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 638,
@@ -7542,8 +6893,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "011.4.06",
     "namaRuangan": "Janitor",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 639,
@@ -7553,8 +6903,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "011.4.09",
     "namaRuangan": "Ruang Panel",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 640,
@@ -7564,8 +6913,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "011.4.09",
     "namaRuangan": "Lab IPA Terpadu",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 641,
@@ -7575,8 +6923,7 @@ export const dataRuangan = [
     "ruangan": null,
     "kodeRuangan": "011.4",
     "namaRuangan": "Lobby",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 642,
@@ -7586,8 +6933,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "012.1.01",
     "namaRuangan": "Ruang Tanpa Nama",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 643,
@@ -7597,8 +6943,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "012.1.02",
     "namaRuangan": "Perpustakaan FMIPA",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 644,
@@ -7608,8 +6953,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "012.1.07",
     "namaRuangan": "Kantor Dekan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 645,
@@ -7619,8 +6963,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "012.1.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 646,
@@ -7630,8 +6973,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "012.1.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 647,
@@ -7641,8 +6983,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "012.1.11",
     "namaRuangan": "Perpustakaan FT",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 648,
@@ -7652,8 +6993,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "012.1.13",
     "namaRuangan": "Kantor Jurusan PKK",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 649,
@@ -7663,8 +7003,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "012.1.14",
     "namaRuangan": "Kantor Jurusan Mesin",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 650,
@@ -7674,8 +7013,7 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "012.1.15",
     "namaRuangan": "Kantor Wakil Dekan FT",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 651,
@@ -7685,8 +7023,7 @@ export const dataRuangan = [
     "ruangan": 16,
     "kodeRuangan": "012.1.16",
     "namaRuangan": "Kantor Tata Usaha",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 652,
@@ -7696,8 +7033,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 653,
@@ -7707,8 +7043,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 654,
@@ -7718,8 +7053,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Kamar Mandi Dekan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 655,
@@ -7729,8 +7063,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Gudang",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 656,
@@ -7740,8 +7073,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Toilet Khusus Wakil Dekan & Tenaga Kependidikan",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 657,
@@ -7751,8 +7083,7 @@ export const dataRuangan = [
     "ruangan": "xx",
     "kodeRuangan": "012.1.xx",
     "namaRuangan": "Kantin",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 658,
@@ -7762,8 +7093,7 @@ export const dataRuangan = [
     "ruangan": 1,
     "kodeRuangan": "012.2.01",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 659,
@@ -7773,8 +7103,7 @@ export const dataRuangan = [
     "ruangan": 2,
     "kodeRuangan": "012.2.02",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 660,
@@ -7784,8 +7113,7 @@ export const dataRuangan = [
     "ruangan": 3,
     "kodeRuangan": "012.2.03",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 661,
@@ -7795,8 +7123,7 @@ export const dataRuangan = [
     "ruangan": 4,
     "kodeRuangan": "012.2.04",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 662,
@@ -7806,8 +7133,7 @@ export const dataRuangan = [
     "ruangan": 5,
     "kodeRuangan": "012.2.05",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 663,
@@ -7817,8 +7143,7 @@ export const dataRuangan = [
     "ruangan": 6,
     "kodeRuangan": "012.2.06",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 664,
@@ -7828,8 +7153,7 @@ export const dataRuangan = [
     "ruangan": 7,
     "kodeRuangan": "012.2.07",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 665,
@@ -7839,8 +7163,7 @@ export const dataRuangan = [
     "ruangan": 8,
     "kodeRuangan": "012.2.08",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 666,
@@ -7850,8 +7173,7 @@ export const dataRuangan = [
     "ruangan": 9,
     "kodeRuangan": "012.2.09",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 667,
@@ -7861,8 +7183,7 @@ export const dataRuangan = [
     "ruangan": 10,
     "kodeRuangan": "012.2.10",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 668,
@@ -7872,8 +7193,7 @@ export const dataRuangan = [
     "ruangan": 11,
     "kodeRuangan": "012.2.11",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 669,
@@ -7883,8 +7203,7 @@ export const dataRuangan = [
     "ruangan": 12,
     "kodeRuangan": "012.2.12",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 670,
@@ -7894,8 +7213,7 @@ export const dataRuangan = [
     "ruangan": 13,
     "kodeRuangan": "012.2.13",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 671,
@@ -7905,8 +7223,7 @@ export const dataRuangan = [
     "ruangan": 14,
     "kodeRuangan": "012.2.14",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 672,
@@ -7916,12 +7233,10 @@ export const dataRuangan = [
     "ruangan": 15,
     "kodeRuangan": "012.2.15",
     "namaRuangan": "Ruang Kuliah",
-    "koordinat": null,
-    "fakultas": "FMIPA"
+    "koordinat": null
   },
   {
     "id": 673,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7932,7 +7247,6 @@ export const dataRuangan = [
   },
   {
     "id": 674,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7943,7 +7257,6 @@ export const dataRuangan = [
   },
   {
     "id": 675,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7954,7 +7267,6 @@ export const dataRuangan = [
   },
   {
     "id": 676,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7965,7 +7277,6 @@ export const dataRuangan = [
   },
   {
     "id": 677,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7976,7 +7287,6 @@ export const dataRuangan = [
   },
   {
     "id": 678,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7987,7 +7297,6 @@ export const dataRuangan = [
   },
   {
     "id": 679,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -7998,7 +7307,6 @@ export const dataRuangan = [
   },
   {
     "id": 680,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -8009,7 +7317,6 @@ export const dataRuangan = [
   },
   {
     "id": 681,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 1,
@@ -8020,7 +7327,6 @@ export const dataRuangan = [
   },
   {
     "id": 682,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8031,7 +7337,6 @@ export const dataRuangan = [
   },
   {
     "id": 683,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8042,7 +7347,6 @@ export const dataRuangan = [
   },
   {
     "id": 684,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8053,7 +7357,6 @@ export const dataRuangan = [
   },
   {
     "id": 685,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8064,7 +7367,6 @@ export const dataRuangan = [
   },
   {
     "id": 686,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8075,7 +7377,6 @@ export const dataRuangan = [
   },
   {
     "id": 687,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8086,7 +7387,6 @@ export const dataRuangan = [
   },
   {
     "id": 688,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8097,7 +7397,6 @@ export const dataRuangan = [
   },
   {
     "id": 689,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8108,7 +7407,6 @@ export const dataRuangan = [
   },
   {
     "id": 690,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8119,7 +7417,6 @@ export const dataRuangan = [
   },
   {
     "id": 691,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8130,7 +7427,6 @@ export const dataRuangan = [
   },
   {
     "id": 692,
-    "fakultas": "FT",
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "lantai": 2,
@@ -8141,1833 +7437,666 @@ export const dataRuangan = [
   },
   {
     "id": 693,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
     "ruangan": 1,
-    "kodeRuangan": "076.1.01",
-    "namaRuangan": "Selasar",
+    "kodeRuangan": "019.1.01",
+    "namaRuangan": "Ruang Utama Lobby",
     "koordinat": null
   },
   {
     "id": 694,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": 2,
-    "kodeRuangan": "076.1.02",
-    "namaRuangan": "Ruang Alat Produksi",
+    "ruangan": 3,
+    "kodeRuangan": "019.1.03",
+    "namaRuangan": "Ruang Rapat",
     "koordinat": null
   },
   {
     "id": 695,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": 3,
-    "kodeRuangan": "076.1.03",
-    "namaRuangan": "Ruang Alat Mesin",
+    "ruangan": 12,
+    "kodeRuangan": "019.1.12",
+    "namaRuangan": "Selasar Darurat",
     "koordinat": null
   },
   {
     "id": 696,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
     "ruangan": 4,
-    "kodeRuangan": "076.1.04",
-    "namaRuangan": "Ruang Bahan Mesin",
+    "kodeRuangan": "019.1.04",
+    "namaRuangan": "Ruang Penanggung Jawab Gedung",
     "koordinat": null
   },
   {
     "id": 697,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
     "ruangan": 5,
-    "kodeRuangan": "076.1.05",
-    "namaRuangan": "Ruang Praktek Devisi Pabrikasi",
+    "kodeRuangan": "019.1.05",
+    "namaRuangan": "Pantry",
     "koordinat": null
   },
   {
     "id": 698,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": 6,
-    "kodeRuangan": "076.1.06",
-    "namaRuangan": "Ruang Praktek Devisi Permesinan",
+    "ruangan": 8,
+    "kodeRuangan": "019.1.08",
+    "namaRuangan": "Janitor",
     "koordinat": null
   },
   {
     "id": 699,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
     "ruangan": 7,
-    "kodeRuangan": "076.1.07",
-    "namaRuangan": "Ruang Praktek Mahasiswa",
+    "kodeRuangan": "019.1.07",
+    "namaRuangan": "Toilet Wanita",
     "koordinat": null
   },
   {
     "id": 700,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": 8,
-    "kodeRuangan": "076.1.08",
-    "namaRuangan": "Ruang CNC",
+    "ruangan": 9,
+    "kodeRuangan": "019.1.09",
+    "namaRuangan": "Toilet Pria",
     "koordinat": null
   },
   {
     "id": 701,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": 9,
-    "kodeRuangan": "076.1.09",
-    "namaRuangan": "Ruang Vokasi",
+    "ruangan": 6,
+    "kodeRuangan": "019.1.06",
+    "namaRuangan": "Toilet Difabel",
     "koordinat": null
   },
   {
     "id": 702,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
     "ruangan": 10,
-    "kodeRuangan": "076.1.10",
-    "namaRuangan": "Ruang Laboratorium Kontrol Mesin Test",
+    "kodeRuangan": "019.1.10",
+    "namaRuangan": "Laktasi",
     "koordinat": null
   },
   {
     "id": 703,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
     "lantai": 1,
-    "ruangan": "10.1",
-    "kodeRuangan": "076.1.10.1",
-    "namaRuangan": "Ruang Alat",
+    "ruangan": 11,
+    "kodeRuangan": "019.1.11",
+    "namaRuangan": "Ruang Panel",
     "koordinat": null
   },
   {
     "id": 704,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
-    "lantai": 1,
-    "ruangan": 11,
-    "kodeRuangan": "076.1.11",
-    "namaRuangan": "Ruang Kepala Workshop",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 13,
+    "kodeRuangan": "019.2.13",
+    "namaRuangan": "Ruang Server",
     "koordinat": null
   },
   {
     "id": 705,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
-    "lantai": 1,
-    "ruangan": 13,
-    "kodeRuangan": "076.1.13",
-    "namaRuangan": "Kamar Mandi",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 1,
+    "kodeRuangan": "019.2.01",
+    "namaRuangan": "Lobby",
     "koordinat": null
   },
   {
     "id": 706,
-    "fakultas": "FT",
-    "kodeGedung": "076",
-    "namaGedung": "Praktikum Teknik Mesin",
-    "lantai": 1,
-    "ruangan": 14,
-    "kodeRuangan": "076.1.14",
-    "namaRuangan": "Kamar Mandi (Dosen)",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 16,
+    "kodeRuangan": "019.2.16",
+    "namaRuangan": "Mushola",
     "koordinat": null
   },
   {
     "id": 707,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 2,
-    "kodeRuangan": "077.1.02",
-    "namaRuangan": "Ruang Kaprodi PTE",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 3,
+    "kodeRuangan": "019.2.03",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 708,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 3,
-    "kodeRuangan": "077.1.03",
-    "namaRuangan": "Ruang Lab. Tenaga Instalasi Listrik",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 12,
+    "kodeRuangan": "019.2.12",
+    "namaRuangan": "Gudang",
     "koordinat": null
   },
   {
     "id": 709,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 4,
-    "kodeRuangan": "077.1.04",
-    "namaRuangan": "Ruang Lab. Mekanotrika",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 10,
+    "kodeRuangan": "019.2.10",
+    "namaRuangan": "Janitor",
     "koordinat": null
   },
   {
     "id": 710,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 5,
-    "kodeRuangan": "077.1.05",
-    "namaRuangan": "Ruang Dasar Pengukuran",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 9,
+    "kodeRuangan": "019.2.09",
+    "namaRuangan": "Toilet Wanita",
     "koordinat": null
   },
   {
     "id": 711,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 6,
-    "kodeRuangan": "077.1.06",
-    "namaRuangan": "Ruang Lab. Bengkel",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 11,
+    "kodeRuangan": "019.2.11",
+    "namaRuangan": "Toilet Pria",
     "koordinat": null
   },
   {
     "id": 712,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 7,
-    "kodeRuangan": "077.1.07",
-    "namaRuangan": "Ruang Administrasi Perlengkapan",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 8,
+    "kodeRuangan": "019.2.08",
+    "namaRuangan": "Toilet Difabel",
     "koordinat": null
   },
   {
     "id": 713,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 8,
-    "kodeRuangan": "077.1.08",
-    "namaRuangan": "Ruang Lab. Konservasi",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 2,
+    "kodeRuangan": "019.2.02",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 714,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 9,
-    "kodeRuangan": "077.1.09",
-    "namaRuangan": "Ruang Kepala Workshop PTE",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "019.2.04",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 715,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 10,
-    "kodeRuangan": "077.1.10",
-    "namaRuangan": "Kamar Mandi Pria (Dosen)",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 5,
+    "kodeRuangan": "019.2.05",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 716,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 11,
-    "kodeRuangan": "077.1.11",
-    "namaRuangan": "Kamar Mandi Wanita (Dosen)",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 6,
+    "kodeRuangan": "019.2.06",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 717,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 12,
-    "kodeRuangan": "077.1.12",
-    "namaRuangan": "Kamar Mandi Pria",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 2,
+    "ruangan": 7,
+    "kodeRuangan": "019.2.07",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 718,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 1,
-    "ruangan": 13,
-    "kodeRuangan": "077.1.13",
-    "namaRuangan": "Kamar Mandi Wanita",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "019.3.01",
+    "namaRuangan": "Lobby",
     "koordinat": null
   },
   {
     "id": 719,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 2,
-    "kodeRuangan": "077.2.02",
-    "namaRuangan": "Ruang Dosen",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 11,
+    "kodeRuangan": "019.3.11",
+    "namaRuangan": "Toilet Pria",
     "koordinat": null
   },
   {
     "id": 720,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 3,
-    "kodeRuangan": "077.2.03",
-    "namaRuangan": "Ruang Ketua Jurusan PTE",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 10,
+    "kodeRuangan": "019.3.10",
+    "namaRuangan": "Janitor",
     "koordinat": null
   },
   {
     "id": 721,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 4,
-    "kodeRuangan": "077.2.04",
-    "namaRuangan": "Ruang Ka.Prodi TE",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 9,
+    "kodeRuangan": "019.3.09",
+    "namaRuangan": "Toilet Wanita",
     "koordinat": null
   },
   {
     "id": 722,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 5,
-    "kodeRuangan": "077.2.05",
-    "namaRuangan": "Ruang Ka. Prodi PTIK",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 8,
+    "kodeRuangan": "019.3.08",
+    "namaRuangan": "Toilet Difabel",
     "koordinat": null
   },
   {
     "id": 723,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 6,
-    "kodeRuangan": "077.2.06",
-    "namaRuangan": "Ruang Lab. Studio",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "019.3.02",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 724,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 7,
-    "kodeRuangan": "077.2.07",
-    "namaRuangan": "Ruang Printing",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "019.3.03",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 725,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 8,
-    "kodeRuangan": "077.2.08",
-    "namaRuangan": "Ruang Lab. Komputer A",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "019.3.04",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 726,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 9,
-    "kodeRuangan": "077.2.09",
-    "namaRuangan": "Ruang Lab. Digital",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "019.3.05",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 727,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 10,
-    "kodeRuangan": "077.2.10",
-    "namaRuangan": "Ruang Lab. Komputer B",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 6,
+    "kodeRuangan": "019.3.06",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 728,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 11,
-    "kodeRuangan": "077.2.11",
-    "namaRuangan": "Ruang Lab. Micro Teaching",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 3,
+    "ruangan": 7,
+    "kodeRuangan": "019.3.07",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 729,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 12,
-    "kodeRuangan": "077.2.12",
-    "namaRuangan": "Ruang Administrasi Jurusan PTE",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 1,
+    "kodeRuangan": "019.4.01",
+    "namaRuangan": "Lobby",
     "koordinat": null
   },
   {
     "id": 730,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 13,
-    "kodeRuangan": "077.2.13",
-    "namaRuangan": "Kamar Mandi Pria",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 2,
+    "kodeRuangan": "019.4.02",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 731,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 14,
-    "kodeRuangan": "077.2.14",
-    "namaRuangan": "Kamar Mandi Wanita",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 13,
+    "kodeRuangan": "019.4.13",
+    "namaRuangan": "Ruang Panel",
     "koordinat": null
   },
   {
     "id": 732,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 2,
-    "ruangan": 16,
-    "kodeRuangan": "077.2.16",
-    "namaRuangan": "Kamar Mandi Wanita",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 3,
+    "kodeRuangan": "019.4.03",
+    "namaRuangan": "Ruang Lab Komputer 2",
     "koordinat": null
   },
   {
     "id": 733,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 1,
-    "kodeRuangan": "077.3.01",
-    "namaRuangan": "Selasar",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 2,
+    "kodeRuangan": "019.4.02",
+    "namaRuangan": "Ruang Lab Komputer 1",
     "koordinat": null
   },
   {
     "id": 734,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 2,
-    "kodeRuangan": "077.3.02",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 8,
+    "kodeRuangan": "019.4.08",
+    "namaRuangan": "Toilet Difabel",
     "koordinat": null
   },
   {
     "id": 735,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 3,
-    "kodeRuangan": "077.3.03",
-    "namaRuangan": "Gedung Serbaguna",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 12,
+    "kodeRuangan": "019.4.12",
+    "namaRuangan": "Gudang",
     "koordinat": null
   },
   {
     "id": 736,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 4,
-    "kodeRuangan": "077.3.04",
-    "namaRuangan": "Musholla",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 9,
+    "kodeRuangan": "019.4.09",
+    "namaRuangan": "Toilet Wanita",
     "koordinat": null
   },
   {
     "id": 737,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 5,
-    "kodeRuangan": "077.3.05",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 11,
+    "kodeRuangan": "019.4.11",
+    "namaRuangan": "Toilet Pria",
     "koordinat": null
   },
   {
     "id": 738,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 6,
-    "kodeRuangan": "077.3.06",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 4,
+    "kodeRuangan": "019.4.04",
+    "namaRuangan": "Ruang Studio Digital Arsitektur",
     "koordinat": null
   },
   {
     "id": 739,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 7,
-    "kodeRuangan": "077.3.07",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 16,
+    "kodeRuangan": "019.4.16",
+    "namaRuangan": "Mushola",
     "koordinat": null
   },
   {
     "id": 740,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 8,
-    "kodeRuangan": "077.3.08",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 14,
+    "kodeRuangan": "019.4.14",
+    "namaRuangan": "Wudhu Pria",
     "koordinat": null
   },
   {
     "id": 741,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 9,
-    "kodeRuangan": "077.3.09",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 15,
+    "kodeRuangan": "019.4.15",
+    "namaRuangan": "Wudhu Wanita",
     "koordinat": null
   },
   {
     "id": 742,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 10,
-    "kodeRuangan": "077.3.10",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 5,
+    "kodeRuangan": "019.4.05",
+    "namaRuangan": "Ruang Lab Komputer 4",
     "koordinat": null
   },
   {
     "id": 743,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 11,
-    "kodeRuangan": "077.3.11",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 6,
+    "kodeRuangan": "019.4.06",
+    "namaRuangan": "Ruang Lab Studio Gambar 1",
     "koordinat": null
   },
   {
     "id": 744,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 12,
-    "kodeRuangan": "077.3.12",
-    "namaRuangan": "Ruang Lab. PLTS",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 4,
+    "ruangan": 7,
+    "kodeRuangan": "019.4.07",
+    "namaRuangan": "Ruang Lab Studio Gambar 2",
     "koordinat": null
   },
   {
     "id": 745,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 13,
-    "kodeRuangan": "077.3.13",
-    "namaRuangan": "Toilet Pria",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 1,
+    "kodeRuangan": "019.5.01",
+    "namaRuangan": "Lobby",
     "koordinat": null
   },
   {
     "id": 746,
-    "fakultas": "FT",
-    "kodeGedung": "077",
-    "namaGedung": "Gedung Elektro",
-    "lantai": 3,
-    "ruangan": 14,
-    "kodeRuangan": "077.3.14",
-    "namaRuangan": "Toilet Wanita",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 2,
+    "kodeRuangan": "019.5.02",
+    "namaRuangan": "Lab Micro Teaching 1",
     "koordinat": null
   },
   {
     "id": 747,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 1,
-    "kodeRuangan": "031.1.01",
-    "namaRuangan": "Kantor Kabag/Kordinator",
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 3,
+    "kodeRuangan": "019.5.03",
+    "namaRuangan": "Lab Micro Teaching 2",
     "koordinat": null
   },
   {
     "id": 748,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 2,
-    "kodeRuangan": "031.1.02",
-    "namaRuangan": "Ruang Tata Usaha",
-    "koordinat": null
-  },
-  {
-    "id": 749,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 3,
-    "kodeRuangan": "031.1.03",
-    "namaRuangan": "Ruang Broadcasting/Multifungsi",
-    "koordinat": null
-  },
-  {
-    "id": 750,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
     "ruangan": 4,
-    "kodeRuangan": "031.1.04",
-    "namaRuangan": "Musholla",
-    "koordinat": null
-  },
-  {
-    "id": 751,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 5,
-    "kodeRuangan": "031.1.05",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 752,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "05.1",
-    "kodeRuangan": "031.1.05.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 753,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 6,
-    "kodeRuangan": "031.1.06",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 754,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "06.1",
-    "kodeRuangan": "031.1.06.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 755,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "06.2",
-    "kodeRuangan": "031.1.06.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 756,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 7,
-    "kodeRuangan": "031.1.07",
-    "namaRuangan": "Ruang ATK",
-    "koordinat": null
-  },
-  {
-    "id": 757,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 8,
-    "kodeRuangan": "031.1.08",
-    "namaRuangan": "Sport smart",
-    "koordinat": null
-  },
-  {
-    "id": 758,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 9,
-    "kodeRuangan": "031.1.09",
-    "namaRuangan": "PUM",
-    "koordinat": null
-  },
-  {
-    "id": 759,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "09.1",
-    "kodeRuangan": "031.1.09.1",
-    "namaRuangan": "PUM Barang",
-    "koordinat": null
-  },
-  {
-    "id": 760,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "09.2",
-    "kodeRuangan": "031.1.09.2",
-    "namaRuangan": "PUM Keuangan",
-    "koordinat": null
-  },
-  {
-    "id": 761,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 10,
-    "kodeRuangan": "031.1.10",
-    "namaRuangan": "Ruang Dosen",
-    "koordinat": null
-  },
-  {
-    "id": 762,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": "10.1",
-    "kodeRuangan": "031.1.10.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 763,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 1,
-    "ruangan": 11,
-    "kodeRuangan": "031.1.11",
-    "namaRuangan": "Ruang Informasi",
-    "koordinat": null
-  },
-  {
-    "id": 764,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 1,
-    "kodeRuangan": "031.2.01",
-    "namaRuangan": "Ruang Rapat WD III",
-    "koordinat": null
-  },
-  {
-    "id": 765,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 2,
-    "kodeRuangan": "031.2.02",
-    "namaRuangan": "Kantor WD III",
-    "koordinat": null
-  },
-  {
-    "id": 766,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "02.1",
-    "kodeRuangan": "031.2.02.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 767,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 3,
-    "kodeRuangan": "031.2.03",
-    "namaRuangan": "Ruang Sidang",
-    "koordinat": null
-  },
-  {
-    "id": 768,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 4,
-    "kodeRuangan": "031.2.04",
-    "namaRuangan": "Ruang GPM",
-    "koordinat": null
-  },
-  {
-    "id": 769,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 5,
-    "kodeRuangan": "031.2.05",
-    "namaRuangan": "Dapur",
-    "koordinat": null
-  },
-  {
-    "id": 770,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 6,
-    "kodeRuangan": "031.2.06",
-    "namaRuangan": "Kamar Mandi",
-    "koordinat": null
-  },
-  {
-    "id": 771,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "06.1",
-    "kodeRuangan": "031.2.06.1",
-    "namaRuangan": "Toilet Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 772,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "06.2",
-    "kodeRuangan": "031.2.06.2",
-    "namaRuangan": "Toilet Pria",
-    "koordinat": null
-  },
-  {
-    "id": 773,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 7,
-    "kodeRuangan": "031.2.07",
-    "namaRuangan": "Kantor WD II",
-    "koordinat": null
-  },
-  {
-    "id": 774,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "07.1",
-    "kodeRuangan": "031.2.07.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 775,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 8,
-    "kodeRuangan": "031.2.08",
-    "namaRuangan": "Kantor WD I",
-    "koordinat": null
-  },
-  {
-    "id": 776,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "08.1",
-    "kodeRuangan": "031.2.08.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 777,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 9,
-    "kodeRuangan": "031.2.09",
-    "namaRuangan": "Ruang Task Force",
-    "koordinat": null
-  },
-  {
-    "id": 778,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 10,
-    "kodeRuangan": "031.2.10",
-    "namaRuangan": "Ruang Dekan",
-    "koordinat": null
-  },
-  {
-    "id": 779,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": "10.1",
-    "kodeRuangan": "031.2.10.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 780,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 11,
-    "kodeRuangan": "031.2.11",
-    "namaRuangan": "Ruang Rapat Dekan",
-    "koordinat": null
-  },
-  {
-    "id": 781,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 2,
-    "ruangan": 12,
-    "kodeRuangan": "031.2.12",
-    "namaRuangan": "Kantin FIK",
-    "koordinat": null
-  },
-  {
-    "id": 782,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 1,
-    "kodeRuangan": "031.3.01",
-    "namaRuangan": "Ruang Studio/Microteaching",
-    "koordinat": null
-  },
-  {
-    "id": 783,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": "01.1",
-    "kodeRuangan": "031.3.01.1",
-    "namaRuangan": "Ruang Kepala Lab. Studio/Microteaching",
-    "koordinat": null
-  },
-  {
-    "id": 784,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 2,
-    "kodeRuangan": "031.3.02",
-    "namaRuangan": "Ruang Multimedia II",
-    "koordinat": null
-  },
-  {
-    "id": 785,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 3,
-    "kodeRuangan": "031.3.03",
-    "namaRuangan": "Ruang Multimedia III",
-    "koordinat": null
-  },
-  {
-    "id": 786,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": "03.1",
-    "kodeRuangan": "031.3.03.1",
-    "namaRuangan": "Ruang Kepala Lab. Komputer",
-    "koordinat": null
-  },
-  {
-    "id": 787,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 4,
-    "kodeRuangan": "031.3.04",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 788,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": "04.1",
-    "kodeRuangan": "031.3.04.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 789,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 5,
-    "kodeRuangan": "031.3.05",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 790,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": "05.1",
-    "kodeRuangan": "031.3.05.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 791,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": "05.2",
-    "kodeRuangan": "031.3.05.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 792,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 6,
-    "kodeRuangan": "031.3.06",
+    "kodeRuangan": "019.5.04",
     "namaRuangan": "Ruang Multimedia 1",
     "koordinat": null
   },
   {
-    "id": 793,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 7,
-    "kodeRuangan": "031.3.07",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 794,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 8,
-    "kodeRuangan": "031.3.08",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 795,
-    "fakultas": "FIKK",
-    "kodeGedung": "031",
-    "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "lantai": 3,
-    "ruangan": 9,
-    "kodeRuangan": "031.3.09",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 796,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": 1,
-    "kodeRuangan": "032.1.01",
-    "namaRuangan": "Ruang Instruktur",
-    "koordinat": null
-  },
-  {
-    "id": 797,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": 2,
-    "kodeRuangan": "032.1.02",
-    "namaRuangan": "Gudang",
-    "koordinat": null
-  },
-  {
-    "id": 798,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": 3,
-    "kodeRuangan": "032.1.03",
-    "namaRuangan": "Ruang Lab. Fitnes",
-    "koordinat": null
-  },
-  {
-    "id": 799,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": 4,
-    "kodeRuangan": "032.1.04",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 800,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "04.1",
-    "kodeRuangan": "032.1.04.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 801,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "04.2",
-    "kodeRuangan": "032.1.04.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 802,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "04.3",
-    "kodeRuangan": "032.1.04.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 803,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "04.4",
-    "kodeRuangan": "032.1.04.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 804,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": 5,
-    "kodeRuangan": "032.1.05",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 805,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "05.1",
-    "kodeRuangan": "032.1.05.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 806,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "05.2",
-    "kodeRuangan": "032.1.05.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 807,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "05.3",
-    "kodeRuangan": "032.1.05.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 808,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 1,
-    "ruangan": "05.4",
-    "kodeRuangan": "032.1.05.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 809,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": 1,
-    "kodeRuangan": "032.2.01",
-    "namaRuangan": "Ruang Kepala Lab./Dosen",
-    "koordinat": null
-  },
-  {
-    "id": 810,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": 2,
-    "kodeRuangan": "032.2.02",
-    "namaRuangan": "Gudang",
-    "koordinat": null
-  },
-  {
-    "id": 811,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": 3,
-    "kodeRuangan": "032.2.03",
-    "namaRuangan": "Ruang Senam Lantai",
-    "koordinat": null
-  },
-  {
-    "id": 812,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": 4,
-    "kodeRuangan": "032.2.04",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 813,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "04.1",
-    "kodeRuangan": "032.2.04.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 814,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "04.2",
-    "kodeRuangan": "032.2.04.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 815,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "04.3",
-    "kodeRuangan": "032.2.04.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 816,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "04.4",
-    "kodeRuangan": "032.2.04.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 817,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": 5,
-    "kodeRuangan": "032.2.05",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 818,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "05.1",
-    "kodeRuangan": "032.2.05.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 819,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "05.2",
-    "kodeRuangan": "032.2.05.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 820,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "05.3",
-    "kodeRuangan": "032.2.05.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 821,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 2,
-    "ruangan": "05.4",
-    "kodeRuangan": "032.2.05.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 822,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": 1,
-    "kodeRuangan": "032.3.01",
-    "namaRuangan": "Lab. Tes Pengukuran",
-    "koordinat": null
-  },
-  {
-    "id": 823,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": 2,
-    "kodeRuangan": "032.3.02",
-    "namaRuangan": "Gudang",
-    "koordinat": null
-  },
-  {
-    "id": 824,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": 3,
-    "kodeRuangan": "032.3.03",
-    "namaRuangan": "Ruang Senam Alat",
-    "koordinat": null
-  },
-  {
-    "id": 825,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": 4,
-    "kodeRuangan": "032.3.04",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 826,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "04.1",
-    "kodeRuangan": "032.3.04.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 827,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "04.2",
-    "kodeRuangan": "032.3.04.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 828,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "04.3",
-    "kodeRuangan": "032.3.04.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 829,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "04.4",
-    "kodeRuangan": "032.3.04.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 830,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": 5,
-    "kodeRuangan": "032.3.05",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 831,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "05.1",
-    "kodeRuangan": "032.3.05.1",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 832,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "05.2",
-    "kodeRuangan": "032.3.05.2",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 833,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "05.3",
-    "kodeRuangan": "032.3.05.3",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 834,
-    "fakultas": "FIKK",
-    "kodeGedung": "032",
-    "namaGedung": "Laboratorium",
-    "lantai": 3,
-    "ruangan": "05.4",
-    "kodeRuangan": "032.3.05.4",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 835,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 1,
-    "kodeRuangan": "033.3.01",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 836,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 2,
-    "kodeRuangan": "033.3.02",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 837,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 3,
-    "kodeRuangan": "033.3.03",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 838,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 4,
-    "kodeRuangan": "033.3.04",
-    "namaRuangan": "Ruang Seketaris Jurusan PKO",
-    "koordinat": null
-  },
-  {
-    "id": 839,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": "04.1",
-    "kodeRuangan": "033.3.04.1",
-    "namaRuangan": "Kamar Mandi Sekjur",
-    "koordinat": null
-  },
-  {
-    "id": 840,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 5,
-    "kodeRuangan": "033.3.05",
-    "namaRuangan": "Ruang Tata Usaha PKO",
-    "koordinat": null
-  },
-  {
-    "id": 841,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 6,
-    "kodeRuangan": "033.3.06",
-    "namaRuangan": "Ruang Ketua Jurusan PKO",
-    "koordinat": null
-  },
-  {
-    "id": 842,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": "06.1",
-    "kodeRuangan": "033.3.06.1",
-    "namaRuangan": "Kamar Mandi Kajur",
-    "koordinat": null
-  },
-  {
-    "id": 843,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 7,
-    "kodeRuangan": "033.3.07",
-    "namaRuangan": "Ruang Ujian PKO",
-    "koordinat": null
-  },
-  {
-    "id": 844,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 8,
-    "kodeRuangan": "033.3.08",
-    "namaRuangan": "Ruang Ujian PKO",
-    "koordinat": null
-  },
-  {
-    "id": 845,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": "08.1",
-    "kodeRuangan": "033.3.08.1",
-    "namaRuangan": "Ruang Ujian PKO",
-    "koordinat": null
-  },
-  {
-    "id": 846,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 9,
-    "kodeRuangan": "033.3.09",
-    "namaRuangan": "Ruang Dosen",
-    "koordinat": null
-  },
-  {
-    "id": 847,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 10,
-    "kodeRuangan": "033.3.10",
-    "namaRuangan": "Gudang",
-    "koordinat": null
-  },
-  {
-    "id": 848,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 11,
-    "kodeRuangan": "033.3.11",
-    "namaRuangan": "Mushollah",
-    "koordinat": null
-  },
-  {
-    "id": 849,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 12,
-    "kodeRuangan": "033.3.12",
-    "namaRuangan": "Kamar Mandi Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 850,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
+    "id": 749,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
     "ruangan": 13,
-    "kodeRuangan": "033.3.13",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeRuangan": "019.5.13",
+    "namaRuangan": "Ruang Panel",
     "koordinat": null
   },
   {
-    "id": 851,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
+    "id": 750,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 8,
+    "kodeRuangan": "019.5.08",
+    "namaRuangan": "Toilet Difabel",
+    "koordinat": null
+  },
+  {
+    "id": 751,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 9,
+    "kodeRuangan": "019.5.09",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 752,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 12,
+    "kodeRuangan": "019.5.12",
+    "namaRuangan": "Gudang",
+    "koordinat": null
+  },
+  {
+    "id": 753,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 11,
+    "kodeRuangan": "019.5.11",
+    "namaRuangan": "Toilet Pria",
+    "koordinat": null
+  },
+  {
+    "id": 754,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 10,
+    "kodeRuangan": "019.5.10",
+    "namaRuangan": "Janitor",
+    "koordinat": null
+  },
+  {
+    "id": 755,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
     "ruangan": 14,
-    "kodeRuangan": "033.3.14",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeRuangan": "019.5.14",
+    "namaRuangan": "Area Tunggu",
     "koordinat": null
   },
   {
-    "id": 852,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 15,
-    "kodeRuangan": "033.3.15",
-    "namaRuangan": "Ruang Kuliah",
+    "id": 756,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 5,
+    "kodeRuangan": "019.5.05",
+    "namaRuangan": "Ruang Multimedia 2",
     "koordinat": null
   },
   {
-    "id": 853,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 16,
-    "kodeRuangan": "033.3.16",
-    "namaRuangan": "Ruang Kuliah",
+    "id": 757,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 6,
+    "kodeRuangan": "019.5.06",
+    "namaRuangan": "Ruang Auditorium",
     "koordinat": null
   },
   {
-    "id": 854,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 17,
-    "kodeRuangan": "033.3.17",
-    "namaRuangan": "Ruang Kuliah",
+    "id": 758,
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "lantai": 5,
+    "ruangan": 7,
+    "kodeRuangan": "019.5.07",
+    "namaRuangan": "Ruang Sidang",
     "koordinat": null
   },
   {
-    "id": 855,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 18,
-    "kodeRuangan": "033.3.18",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 856,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 19,
-    "kodeRuangan": "033.3.19",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 857,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 20,
-    "kodeRuangan": "033.3.20",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 858,
-    "fakultas": "FIKK",
-    "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
-    "lantai": 3,
-    "ruangan": 21,
-    "kodeRuangan": "033.3.21",
-    "namaRuangan": "Kamar Mandi Pria",
-    "koordinat": null
-  },
-  {
-    "id": 859,
-    "fakultas": "FBS",
+    "id": 759,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -9977,8 +8106,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 860,
-    "fakultas": "FBS",
+    "id": 760,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -9988,8 +8116,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 861,
-    "fakultas": "FBS",
+    "id": 761,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -9999,8 +8126,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 862,
-    "fakultas": "FBS",
+    "id": 762,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10010,8 +8136,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 863,
-    "fakultas": "FBS",
+    "id": 763,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10021,8 +8146,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 864,
-    "fakultas": "FBS",
+    "id": 764,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10032,8 +8156,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 865,
-    "fakultas": "FBS",
+    "id": 765,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10043,8 +8166,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 866,
-    "fakultas": "FBS",
+    "id": 766,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10054,8 +8176,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 867,
-    "fakultas": "FBS",
+    "id": 767,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10065,8 +8186,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 868,
-    "fakultas": "FBS",
+    "id": 768,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10076,8 +8196,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 869,
-    "fakultas": "FBS",
+    "id": 769,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10087,8 +8206,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 870,
-    "fakultas": "FBS",
+    "id": 770,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10098,8 +8216,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 871,
-    "fakultas": "FBS",
+    "id": 771,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10109,8 +8226,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 872,
-    "fakultas": "FBS",
+    "id": 772,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10120,8 +8236,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 873,
-    "fakultas": "FBS",
+    "id": 773,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10131,8 +8246,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 874,
-    "fakultas": "FBS",
+    "id": 774,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10142,8 +8256,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 875,
-    "fakultas": "FBS",
+    "id": 775,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10153,8 +8266,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 876,
-    "fakultas": "FBS",
+    "id": 776,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10164,8 +8276,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 877,
-    "fakultas": "FBS",
+    "id": 777,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 1,
@@ -10175,8 +8286,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 878,
-    "fakultas": "FBS",
+    "id": 778,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10186,8 +8296,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 879,
-    "fakultas": "FBS",
+    "id": 779,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10197,8 +8306,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 880,
-    "fakultas": "FBS",
+    "id": 780,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10208,8 +8316,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 881,
-    "fakultas": "FBS",
+    "id": 781,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10219,8 +8326,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 882,
-    "fakultas": "FBS",
+    "id": 782,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10230,8 +8336,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 883,
-    "fakultas": "FBS",
+    "id": 783,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10241,8 +8346,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 884,
-    "fakultas": "FBS",
+    "id": 784,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10252,8 +8356,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 885,
-    "fakultas": "FBS",
+    "id": 785,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10263,8 +8366,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 886,
-    "fakultas": "FBS",
+    "id": 786,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10274,8 +8376,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 887,
-    "fakultas": "FBS",
+    "id": 787,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10285,8 +8386,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 888,
-    "fakultas": "FBS",
+    "id": 788,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10296,8 +8396,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 889,
-    "fakultas": "FBS",
+    "id": 789,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10307,8 +8406,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 890,
-    "fakultas": "FBS",
+    "id": 790,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10318,8 +8416,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 891,
-    "fakultas": "FBS",
+    "id": 791,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10329,8 +8426,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 892,
-    "fakultas": "FBS",
+    "id": 792,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10340,8 +8436,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 893,
-    "fakultas": "FBS",
+    "id": 793,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10351,8 +8446,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 894,
-    "fakultas": "FBS",
+    "id": 794,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 2,
@@ -10362,8 +8456,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 895,
-    "fakultas": "FBS",
+    "id": 795,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10373,8 +8466,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 896,
-    "fakultas": "FBS",
+    "id": 796,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10384,8 +8476,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 897,
-    "fakultas": "FBS",
+    "id": 797,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10395,8 +8486,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 898,
-    "fakultas": "FBS",
+    "id": 798,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10406,8 +8496,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 899,
-    "fakultas": "FBS",
+    "id": 799,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10417,8 +8506,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 900,
-    "fakultas": "FBS",
+    "id": 800,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10428,8 +8516,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 901,
-    "fakultas": "FBS",
+    "id": 801,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10439,8 +8526,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 902,
-    "fakultas": "FBS",
+    "id": 802,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10450,8 +8536,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 903,
-    "fakultas": "FBS",
+    "id": 803,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10461,8 +8546,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 904,
-    "fakultas": "FBS",
+    "id": 804,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10472,8 +8556,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 905,
-    "fakultas": "FBS",
+    "id": 805,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10483,8 +8566,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 906,
-    "fakultas": "FBS",
+    "id": 806,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10494,8 +8576,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 907,
-    "fakultas": "FBS",
+    "id": 807,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10505,8 +8586,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 908,
-    "fakultas": "FBS",
+    "id": 808,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10516,8 +8596,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 909,
-    "fakultas": "FBS",
+    "id": 809,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10527,8 +8606,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 910,
-    "fakultas": "FBS",
+    "id": 810,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10538,8 +8616,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 911,
-    "fakultas": "FBS",
+    "id": 811,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10549,8 +8626,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 912,
-    "fakultas": "FBS",
+    "id": 812,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10560,8 +8636,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 913,
-    "fakultas": "FBS",
+    "id": 813,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10571,8 +8646,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 914,
-    "fakultas": "FBS",
+    "id": 814,
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
     "lantai": 3,
@@ -10582,8 +8656,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 915,
-    "fakultas": "FBS",
+    "id": 815,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10593,8 +8666,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 916,
-    "fakultas": "FBS",
+    "id": 816,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10604,8 +8676,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 917,
-    "fakultas": "FBS",
+    "id": 817,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10615,8 +8686,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 918,
-    "fakultas": "FBS",
+    "id": 818,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10626,8 +8696,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 919,
-    "fakultas": "FBS",
+    "id": 819,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10637,8 +8706,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 920,
-    "fakultas": "FBS",
+    "id": 820,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10648,8 +8716,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 921,
-    "fakultas": "FBS",
+    "id": 821,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10659,8 +8726,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 922,
-    "fakultas": "FBS",
+    "id": 822,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10670,8 +8736,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 923,
-    "fakultas": "FBS",
+    "id": 823,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10681,8 +8746,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 924,
-    "fakultas": "FBS",
+    "id": 824,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10692,8 +8756,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 925,
-    "fakultas": "FBS",
+    "id": 825,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10703,8 +8766,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 926,
-    "fakultas": "FBS",
+    "id": 826,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 1,
@@ -10714,8 +8776,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 927,
-    "fakultas": "FBS",
+    "id": 827,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 2,
@@ -10725,8 +8786,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 928,
-    "fakultas": "FBS",
+    "id": 828,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 2,
@@ -10736,8 +8796,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 929,
-    "fakultas": "FBS",
+    "id": 829,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 2,
@@ -10747,8 +8806,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 930,
-    "fakultas": "FBS",
+    "id": 830,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10758,8 +8816,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 931,
-    "fakultas": "FBS",
+    "id": 831,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10769,8 +8826,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 932,
-    "fakultas": "FBS",
+    "id": 832,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10780,8 +8836,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 933,
-    "fakultas": "FBS",
+    "id": 833,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10791,8 +8846,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 934,
-    "fakultas": "FBS",
+    "id": 834,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10802,8 +8856,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 935,
-    "fakultas": "FBS",
+    "id": 835,
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
     "lantai": 3,
@@ -10813,8 +8866,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 936,
-    "fakultas": "FBS",
+    "id": 836,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10824,8 +8876,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 937,
-    "fakultas": "FBS",
+    "id": 837,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10835,8 +8886,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 938,
-    "fakultas": "FBS",
+    "id": 838,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10846,8 +8896,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 939,
-    "fakultas": "FBS",
+    "id": 839,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10857,8 +8906,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 940,
-    "fakultas": "FBS",
+    "id": 840,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10868,8 +8916,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 941,
-    "fakultas": "FBS",
+    "id": 841,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10879,8 +8926,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 942,
-    "fakultas": "FBS",
+    "id": 842,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10890,8 +8936,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 943,
-    "fakultas": "FBS",
+    "id": 843,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10901,8 +8946,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 944,
-    "fakultas": "FBS",
+    "id": 844,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10912,8 +8956,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 945,
-    "fakultas": "FBS",
+    "id": 845,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10923,8 +8966,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 946,
-    "fakultas": "FBS",
+    "id": 846,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10934,8 +8976,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 947,
-    "fakultas": "FBS",
+    "id": 847,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 1,
@@ -10945,8 +8986,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 948,
-    "fakultas": "FBS",
+    "id": 848,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -10956,8 +8996,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 949,
-    "fakultas": "FBS",
+    "id": 849,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -10967,8 +9006,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 950,
-    "fakultas": "FBS",
+    "id": 850,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -10978,8 +9016,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 951,
-    "fakultas": "FBS",
+    "id": 851,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -10989,8 +9026,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 952,
-    "fakultas": "FBS",
+    "id": 852,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11000,8 +9036,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 953,
-    "fakultas": "FBS",
+    "id": 853,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11011,8 +9046,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 954,
-    "fakultas": "FBS",
+    "id": 854,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11022,8 +9056,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 955,
-    "fakultas": "FBS",
+    "id": 855,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11033,8 +9066,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 956,
-    "fakultas": "FBS",
+    "id": 856,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11044,8 +9076,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 957,
-    "fakultas": "FBS",
+    "id": 857,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11055,8 +9086,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 958,
-    "fakultas": "FBS",
+    "id": 858,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11066,8 +9096,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 959,
-    "fakultas": "FBS",
+    "id": 859,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11077,8 +9106,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 960,
-    "fakultas": "FBS",
+    "id": 860,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11088,8 +9116,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 961,
-    "fakultas": "FBS",
+    "id": 861,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11099,8 +9126,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 962,
-    "fakultas": "FBS",
+    "id": 862,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11110,8 +9136,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 963,
-    "fakultas": "FBS",
+    "id": 863,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11121,8 +9146,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 964,
-    "fakultas": "FBS",
+    "id": 864,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 2,
@@ -11132,8 +9156,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 965,
-    "fakultas": "FBS",
+    "id": 865,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11143,8 +9166,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 966,
-    "fakultas": "FBS",
+    "id": 866,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11154,8 +9176,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 967,
-    "fakultas": "FBS",
+    "id": 867,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11165,8 +9186,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 968,
-    "fakultas": "FBS",
+    "id": 868,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11176,8 +9196,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 969,
-    "fakultas": "FBS",
+    "id": 869,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11187,8 +9206,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 970,
-    "fakultas": "FBS",
+    "id": 870,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11198,8 +9216,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 971,
-    "fakultas": "FBS",
+    "id": 871,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11209,8 +9226,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 972,
-    "fakultas": "FBS",
+    "id": 872,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11220,8 +9236,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 973,
-    "fakultas": "FBS",
+    "id": 873,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11231,8 +9246,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 974,
-    "fakultas": "FBS",
+    "id": 874,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11242,8 +9256,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 975,
-    "fakultas": "FBS",
+    "id": 875,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11253,8 +9266,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 976,
-    "fakultas": "FBS",
+    "id": 876,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11264,8 +9276,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 977,
-    "fakultas": "FBS",
+    "id": 877,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11275,8 +9286,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 978,
-    "fakultas": "FBS",
+    "id": 878,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11286,8 +9296,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 979,
-    "fakultas": "FBS",
+    "id": 879,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11297,8 +9306,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 980,
-    "fakultas": "FBS",
+    "id": 880,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11308,8 +9316,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 981,
-    "fakultas": "FBS",
+    "id": 881,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11319,8 +9326,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 982,
-    "fakultas": "FBS",
+    "id": 882,
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
     "lantai": 3,
@@ -11330,8 +9336,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 983,
-    "fakultas": "FIS",
+    "id": 883,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11341,8 +9346,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 984,
-    "fakultas": "FIS",
+    "id": 884,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11352,8 +9356,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 985,
-    "fakultas": "FIS",
+    "id": 885,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11363,8 +9366,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 986,
-    "fakultas": "FIS",
+    "id": 886,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11374,8 +9376,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 987,
-    "fakultas": "FIS",
+    "id": 887,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11385,8 +9386,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 988,
-    "fakultas": "FIS",
+    "id": 888,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11396,8 +9396,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 989,
-    "fakultas": "FIS",
+    "id": 889,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11407,8 +9406,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 990,
-    "fakultas": "FIS",
+    "id": 890,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11418,19 +9416,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 991,
-    "fakultas": "FIS",
+    "id": 891,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
     "ruangan": 7,
     "kodeRuangan": "026.1.07",
-    "namaRuangan": "Ruang Laboratorium MT Ppkn",
+    "namaRuangan": "Ruang Laboratorium MT PPKn",
     "koordinat": null
   },
   {
-    "id": 992,
-    "fakultas": "FIS",
+    "id": 892,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11440,8 +9436,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 993,
-    "fakultas": "FIS",
+    "id": 893,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11451,8 +9446,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 994,
-    "fakultas": "FIS",
+    "id": 894,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11462,8 +9456,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 995,
-    "fakultas": "FIS",
+    "id": 895,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11473,8 +9466,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 996,
-    "fakultas": "FIS",
+    "id": 896,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11484,8 +9476,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 997,
-    "fakultas": "FIS",
+    "id": 897,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11495,8 +9486,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 998,
-    "fakultas": "FIS",
+    "id": 898,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11506,19 +9496,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 999,
-    "fakultas": "FIS",
+    "id": 899,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
     "ruangan": 16,
     "kodeRuangan": "026.1.16",
-    "namaRuangan": "Ruang Laboratorium Ppkn",
+    "namaRuangan": "Ruang Laboratorium PPKn",
     "koordinat": null
   },
   {
-    "id": 1000,
-    "fakultas": "FIS",
+    "id": 900,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11528,8 +9516,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1001,
-    "fakultas": "FIS",
+    "id": 901,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11539,8 +9526,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1002,
-    "fakultas": "FIS",
+    "id": 902,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 1,
@@ -11550,8 +9536,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1003,
-    "fakultas": "FIS",
+    "id": 903,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11561,8 +9546,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1004,
-    "fakultas": "FIS",
+    "id": 904,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11572,8 +9556,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1005,
-    "fakultas": "FIS",
+    "id": 905,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11583,8 +9566,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1006,
-    "fakultas": "FIS",
+    "id": 906,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11594,8 +9576,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1007,
-    "fakultas": "FIS",
+    "id": 907,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11605,8 +9586,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1008,
-    "fakultas": "FIS",
+    "id": 908,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11616,8 +9596,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1009,
-    "fakultas": "FIS",
+    "id": 909,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11627,8 +9606,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1010,
-    "fakultas": "FIS",
+    "id": 910,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11638,8 +9616,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1011,
-    "fakultas": "FIS",
+    "id": 911,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11649,8 +9626,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1012,
-    "fakultas": "FIS",
+    "id": 912,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11660,8 +9636,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1013,
-    "fakultas": "FIS",
+    "id": 913,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11671,8 +9646,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1014,
-    "fakultas": "FIS",
+    "id": 914,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11682,8 +9656,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1015,
-    "fakultas": "FIS",
+    "id": 915,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 2,
@@ -11693,8 +9666,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1016,
-    "fakultas": "FIS",
+    "id": 916,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11704,8 +9676,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1017,
-    "fakultas": "FIS",
+    "id": 917,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11715,19 +9686,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1018,
-    "fakultas": "FIS",
+    "id": 918,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
     "ruangan": 3,
     "kodeRuangan": "026.3.03",
-    "namaRuangan": "Ruang Taskforce Sejarah",
+    "namaRuangan": "Ruang Taskfoce Sejarah",
     "koordinat": null
   },
   {
-    "id": 1019,
-    "fakultas": "FIS",
+    "id": 919,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11737,8 +9706,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1020,
-    "fakultas": "FIS",
+    "id": 920,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11748,8 +9716,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1021,
-    "fakultas": "FIS",
+    "id": 921,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11759,8 +9726,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1022,
-    "fakultas": "FIS",
+    "id": 922,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11770,8 +9736,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1023,
-    "fakultas": "FIS",
+    "id": 923,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11781,8 +9746,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1024,
-    "fakultas": "FIS",
+    "id": 924,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11792,8 +9756,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1025,
-    "fakultas": "FIS",
+    "id": 925,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11803,8 +9766,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1026,
-    "fakultas": "FIS",
+    "id": 926,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11814,8 +9776,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1027,
-    "fakultas": "FIS",
+    "id": 927,
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
     "lantai": 3,
@@ -11825,8 +9786,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1028,
-    "fakultas": "FIS",
+    "id": 928,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11836,8 +9796,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1029,
-    "fakultas": "FIS",
+    "id": 929,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11847,8 +9806,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1030,
-    "fakultas": "FIS",
+    "id": 930,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11858,8 +9816,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1031,
-    "fakultas": "FIS",
+    "id": 931,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11869,19 +9826,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1032,
-    "fakultas": "FIS",
+    "id": 932,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
     "ruangan": 3,
     "kodeRuangan": "027.1.03",
-    "namaRuangan": "Ruang Kajur Geografi",
+    "namaRuangan": "Ruang Kajur Georgafi",
     "koordinat": null
   },
   {
-    "id": 1033,
-    "fakultas": "FIS",
+    "id": 933,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11891,8 +9846,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1034,
-    "fakultas": "FIS",
+    "id": 934,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11902,8 +9856,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1035,
-    "fakultas": "FIS",
+    "id": 935,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11913,8 +9866,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1036,
-    "fakultas": "FIS",
+    "id": 936,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11924,8 +9876,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1037,
-    "fakultas": "FIS",
+    "id": 937,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11935,8 +9886,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1038,
-    "fakultas": "FIS",
+    "id": 938,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11946,8 +9896,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1039,
-    "fakultas": "FIS",
+    "id": 939,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 1,
@@ -11957,8 +9906,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1040,
-    "fakultas": "FIS",
+    "id": 940,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -11968,8 +9916,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1041,
-    "fakultas": "FIS",
+    "id": 941,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -11979,8 +9926,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1042,
-    "fakultas": "FIS",
+    "id": 942,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -11990,8 +9936,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1043,
-    "fakultas": "FIS",
+    "id": 943,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12001,8 +9946,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1044,
-    "fakultas": "FIS",
+    "id": 944,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12012,8 +9956,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1045,
-    "fakultas": "FIS",
+    "id": 945,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12023,8 +9966,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1046,
-    "fakultas": "FIS",
+    "id": 946,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12034,8 +9976,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1047,
-    "fakultas": "FIS",
+    "id": 947,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12045,8 +9986,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1048,
-    "fakultas": "FIS",
+    "id": 948,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12056,8 +9996,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1049,
-    "fakultas": "FIS",
+    "id": 949,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12067,8 +10006,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1050,
-    "fakultas": "FIS",
+    "id": 950,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12078,8 +10016,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1051,
-    "fakultas": "FIS",
+    "id": 951,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12089,8 +10026,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1052,
-    "fakultas": "FIS",
+    "id": 952,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12100,8 +10036,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1053,
-    "fakultas": "FIS",
+    "id": 953,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12111,8 +10046,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1054,
-    "fakultas": "FIS",
+    "id": 954,
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
     "lantai": 2,
@@ -12122,8 +10056,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1055,
-    "fakultas": "FIS",
+    "id": 955,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12133,8 +10066,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1056,
-    "fakultas": "FIS",
+    "id": 956,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12144,8 +10076,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1057,
-    "fakultas": "FIS",
+    "id": 957,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12155,8 +10086,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1058,
-    "fakultas": "FIS",
+    "id": 958,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12166,8 +10096,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1059,
-    "fakultas": "FIS",
+    "id": 959,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12177,8 +10106,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1060,
-    "fakultas": "FIS",
+    "id": 960,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12188,8 +10116,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1061,
-    "fakultas": "FIS",
+    "id": 961,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12199,8 +10126,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1062,
-    "fakultas": "FIS",
+    "id": 962,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12210,8 +10136,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1063,
-    "fakultas": "FIS",
+    "id": 963,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12221,8 +10146,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1064,
-    "fakultas": "FIS",
+    "id": 964,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12232,8 +10156,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1065,
-    "fakultas": "FIS",
+    "id": 965,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12243,8 +10166,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1066,
-    "fakultas": "FIS",
+    "id": 966,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12254,8 +10176,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1067,
-    "fakultas": "FIS",
+    "id": 967,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12265,8 +10186,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1068,
-    "fakultas": "FIS",
+    "id": 968,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12276,8 +10196,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1069,
-    "fakultas": "FIS",
+    "id": 969,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 1,
@@ -12287,8 +10206,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1070,
-    "fakultas": "FIS",
+    "id": 970,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12298,8 +10216,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1071,
-    "fakultas": "FIS",
+    "id": 971,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12309,8 +10226,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1072,
-    "fakultas": "FIS",
+    "id": 972,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12320,8 +10236,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1073,
-    "fakultas": "FIS",
+    "id": 973,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12331,8 +10246,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1074,
-    "fakultas": "FIS",
+    "id": 974,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12342,8 +10256,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1075,
-    "fakultas": "FIS",
+    "id": 975,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12353,8 +10266,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1076,
-    "fakultas": "FIS",
+    "id": 976,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12364,8 +10276,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1077,
-    "fakultas": "FIS",
+    "id": 977,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12375,8 +10286,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1078,
-    "fakultas": "FIS",
+    "id": 978,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12386,8 +10296,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1079,
-    "fakultas": "FIS",
+    "id": 979,
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
     "lantai": 2,
@@ -12397,866 +10306,1127 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1080,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
+    "id": 980,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
     "lantai": 1,
-    "ruangan": 25,
-    "kodeRuangan": "036.1.25",
-    "namaRuangan": "Ruang Kuliah S2",
+    "ruangan": 1,
+    "kodeRuangan": "031.1.01",
+    "namaRuangan": "Kantor Kabag/Kordinator",
+    "koordinat": null
+  },
+  {
+    "id": 981,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 2,
+    "kodeRuangan": "031.1.02",
+    "namaRuangan": "Ruang Tata Usaha",
+    "koordinat": null
+  },
+  {
+    "id": 982,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 3,
+    "kodeRuangan": "031.1.03",
+    "namaRuangan": "Ruang Broadcasting/Multifungsi",
+    "koordinat": null
+  },
+  {
+    "id": 983,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 4,
+    "kodeRuangan": "031.1.04",
+    "namaRuangan": "Musholla",
+    "koordinat": null
+  },
+  {
+    "id": 984,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 5,
+    "kodeRuangan": "031.1.05",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 985,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "05.1",
+    "kodeRuangan": "031.1.05.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 986,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 6,
+    "kodeRuangan": "031.1.06",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 987,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "06.1",
+    "kodeRuangan": "031.1.06.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 988,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "06.2",
+    "kodeRuangan": "031.1.06.2",
+    "namaRuangan": "Toilt",
+    "koordinat": null
+  },
+  {
+    "id": 989,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 7,
+    "kodeRuangan": "031.1.07",
+    "namaRuangan": "Ruang ATK",
+    "koordinat": null
+  },
+  {
+    "id": 990,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 8,
+    "kodeRuangan": "031.1.08",
+    "namaRuangan": "Sport Smart",
+    "koordinat": null
+  },
+  {
+    "id": 991,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 9,
+    "kodeRuangan": "031.1.09",
+    "namaRuangan": "PUM",
+    "koordinat": null
+  },
+  {
+    "id": 992,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "09.1",
+    "kodeRuangan": "031.1.09.1",
+    "namaRuangan": "PUM Barang",
+    "koordinat": null
+  },
+  {
+    "id": 993,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "09.2",
+    "kodeRuangan": "031.1.09.2",
+    "namaRuangan": "PUM Keuangan",
+    "koordinat": null
+  },
+  {
+    "id": 994,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 10,
+    "kodeRuangan": "031.1.10",
+    "namaRuangan": "Ruang Dosen",
+    "koordinat": null
+  },
+  {
+    "id": 995,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": "10.1",
+    "kodeRuangan": "031.1.10.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 996,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 1,
+    "ruangan": 11,
+    "kodeRuangan": "031.1.11",
+    "namaRuangan": "Ruang Informasi",
+    "koordinat": null
+  },
+  {
+    "id": 997,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 1,
+    "kodeRuangan": "031.2.01",
+    "namaRuangan": "Ruang Rapat WD III",
+    "koordinat": null
+  },
+  {
+    "id": 998,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 2,
+    "kodeRuangan": "031.2.02",
+    "namaRuangan": "Kantor WD III",
+    "koordinat": null
+  },
+  {
+    "id": 999,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "02.1",
+    "kodeRuangan": "031.2.02.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1000,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 3,
+    "kodeRuangan": "031.2.03",
+    "namaRuangan": "Ruang Sidang",
+    "koordinat": null
+  },
+  {
+    "id": 1001,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "031.2.04",
+    "namaRuangan": "Ruang GPM",
+    "koordinat": null
+  },
+  {
+    "id": 1002,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 5,
+    "kodeRuangan": "031.2.05",
+    "namaRuangan": "Dapur",
+    "koordinat": null
+  },
+  {
+    "id": 1003,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 6,
+    "kodeRuangan": "031.2.06",
+    "namaRuangan": "Kamar Mandi",
+    "koordinat": null
+  },
+  {
+    "id": 1004,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "06.1",
+    "kodeRuangan": "031.2.06.1",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1005,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "06.2",
+    "kodeRuangan": "031.2.06.2",
+    "namaRuangan": "Toilet Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1006,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 7,
+    "kodeRuangan": "031.2.07",
+    "namaRuangan": "Kantor WD II",
+    "koordinat": null
+  },
+  {
+    "id": 1007,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "07.1",
+    "kodeRuangan": "031.2.07.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1008,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 8,
+    "kodeRuangan": "031.2.08",
+    "namaRuangan": "Kantor WD I",
+    "koordinat": null
+  },
+  {
+    "id": 1009,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "08.1",
+    "kodeRuangan": "031.2.08.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1010,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 9,
+    "kodeRuangan": "031.2.09",
+    "namaRuangan": "Ruang Task Force",
+    "koordinat": null
+  },
+  {
+    "id": 1011,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 10,
+    "kodeRuangan": "031.2.10",
+    "namaRuangan": "Ruang Dekan",
+    "koordinat": null
+  },
+  {
+    "id": 1012,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": "10.1",
+    "kodeRuangan": "031.2.10.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1013,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 11,
+    "kodeRuangan": "031.2.11",
+    "namaRuangan": "Ruang Rapat Dekan",
+    "koordinat": null
+  },
+  {
+    "id": 1014,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 2,
+    "ruangan": 12,
+    "kodeRuangan": "031.2.12",
+    "namaRuangan": "Kantin FIK",
+    "koordinat": null
+  },
+  {
+    "id": 1015,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "031.3.01",
+    "namaRuangan": "Ruang Studio/Microteaching",
+    "koordinat": null
+  },
+  {
+    "id": 1016,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": "01.1",
+    "kodeRuangan": "031.3.01.1",
+    "namaRuangan": "Ruang Kepala Lab. Studio/Microteaching",
+    "koordinat": null
+  },
+  {
+    "id": 1017,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "031.3.02",
+    "namaRuangan": "Ruang Multimedia II",
+    "koordinat": null
+  },
+  {
+    "id": 1018,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "031.3.03",
+    "namaRuangan": "Ruang Multimedia III",
+    "koordinat": null
+  },
+  {
+    "id": 1019,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": "03.1",
+    "kodeRuangan": "031.3.03.1",
+    "namaRuangan": "Ruang Kepala Lab. Komputer",
+    "koordinat": null
+  },
+  {
+    "id": 1020,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "031.3.04",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1021,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": "04.1",
+    "kodeRuangan": "031.3.04.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1022,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "031.3.05",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1023,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": "05.1",
+    "kodeRuangan": "031.3.05.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1024,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": "05.2",
+    "kodeRuangan": "031.3.05.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1025,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 6,
+    "kodeRuangan": "031.3.06",
+    "namaRuangan": "Ruang Multimedia 1",
+    "koordinat": null
+  },
+  {
+    "id": 1026,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 7,
+    "kodeRuangan": "031.3.07",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1027,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 8,
+    "kodeRuangan": "031.3.08",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1028,
+    "kodeGedung": "031",
+    "namaGedung": "Kantor Dekan dan Tata Usaha",
+    "lantai": 3,
+    "ruangan": 9,
+    "kodeRuangan": "031.3.09",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1029,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": 1,
+    "kodeRuangan": "032.1.01",
+    "namaRuangan": "Ruang Instruktur",
+    "koordinat": null
+  },
+  {
+    "id": 1030,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": 2,
+    "kodeRuangan": "032.1.02",
+    "namaRuangan": "Gudang",
+    "koordinat": null
+  },
+  {
+    "id": 1031,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": 3,
+    "kodeRuangan": "032.1.03",
+    "namaRuangan": "Ruang Lab. Fitnes",
+    "koordinat": null
+  },
+  {
+    "id": 1032,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": 4,
+    "kodeRuangan": "032.1.04",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1033,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "04.1",
+    "kodeRuangan": "032.1.04.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1034,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "04.2",
+    "kodeRuangan": "032.1.04.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1035,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "04.3",
+    "kodeRuangan": "032.1.04.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1036,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "04.4",
+    "kodeRuangan": "032.1.04.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1037,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": 5,
+    "kodeRuangan": "032.1.05",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1038,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "05.1",
+    "kodeRuangan": "032.1.05.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1039,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "05.2",
+    "kodeRuangan": "032.1.05.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1040,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "05.3",
+    "kodeRuangan": "032.1.05.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1041,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 1,
+    "ruangan": "05.4",
+    "kodeRuangan": "032.1.05.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1042,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": 1,
+    "kodeRuangan": "032.2.01",
+    "namaRuangan": "Ruang Kepala Lab./Dosen",
+    "koordinat": null
+  },
+  {
+    "id": 1043,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": 2,
+    "kodeRuangan": "032.2.02",
+    "namaRuangan": "Gudang",
+    "koordinat": null
+  },
+  {
+    "id": 1044,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": 3,
+    "kodeRuangan": "032.2.03",
+    "namaRuangan": "Ruang Senam Lantai",
+    "koordinat": null
+  },
+  {
+    "id": 1045,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "032.2.04",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1046,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "04.1",
+    "kodeRuangan": "032.2.04.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1047,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "04.2",
+    "kodeRuangan": "032.2.04.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1048,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "04.3",
+    "kodeRuangan": "032.2.04.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1049,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "04.4",
+    "kodeRuangan": "032.2.04.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1050,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": 5,
+    "kodeRuangan": "032.2.05",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1051,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "05.1",
+    "kodeRuangan": "032.2.05.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1052,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "05.2",
+    "kodeRuangan": "032.2.05.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1053,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "05.3",
+    "kodeRuangan": "032.2.05.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1054,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 2,
+    "ruangan": "05.4",
+    "kodeRuangan": "032.2.05.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1055,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "032.3.01",
+    "namaRuangan": "Lab. Tes Pengukuran",
+    "koordinat": null
+  },
+  {
+    "id": 1056,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "032.3.02",
+    "namaRuangan": "Gudang",
+    "koordinat": null
+  },
+  {
+    "id": 1057,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "032.3.03",
+    "namaRuangan": "Ruang Senam Alat",
+    "koordinat": null
+  },
+  {
+    "id": 1058,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "032.3.04",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1059,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "04.1",
+    "kodeRuangan": "032.3.04.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1060,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "04.2",
+    "kodeRuangan": "032.3.04.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1061,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "04.3",
+    "kodeRuangan": "032.3.04.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1062,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "04.4",
+    "kodeRuangan": "032.3.04.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1063,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "032.3.05",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1064,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "05.1",
+    "kodeRuangan": "032.3.05.1",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1065,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "05.2",
+    "kodeRuangan": "032.3.05.2",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1066,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "05.3",
+    "kodeRuangan": "032.3.05.3",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1067,
+    "kodeGedung": "032",
+    "namaGedung": "Laboratorium",
+    "lantai": 3,
+    "ruangan": "05.4",
+    "kodeRuangan": "032.3.05.4",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1068,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "033.3.01",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1069,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "033.3.02",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1070,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "033.3.03",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1071,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "033.3.04",
+    "namaRuangan": "Ruang Seketaris Jurusan PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1072,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": "04.1",
+    "kodeRuangan": "033.3.04.1",
+    "namaRuangan": "Kamar Mandi Sekhur",
+    "koordinat": null
+  },
+  {
+    "id": 1073,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "033.3.05",
+    "namaRuangan": "Ruang Tata Usaha PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1074,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 6,
+    "kodeRuangan": "033.3.06",
+    "namaRuangan": "Ruang Ketua Jurusan PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1075,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": "06.1",
+    "kodeRuangan": "033.3.06.1",
+    "namaRuangan": "Kamar Mandi Kajur",
+    "koordinat": null
+  },
+  {
+    "id": 1076,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 7,
+    "kodeRuangan": "033.3.07",
+    "namaRuangan": "Ruang Ujian PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1077,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 8,
+    "kodeRuangan": "033.3.08",
+    "namaRuangan": "Ruang Ujian PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1078,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": "08.1",
+    "kodeRuangan": "033.3.08.1",
+    "namaRuangan": "Ruang Ujian PKO",
+    "koordinat": null
+  },
+  {
+    "id": 1079,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 9,
+    "kodeRuangan": "033.3.09",
+    "namaRuangan": "Ruang Dosen",
+    "koordinat": null
+  },
+  {
+    "id": 1080,
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 10,
+    "kodeRuangan": "033.3.10",
+    "namaRuangan": "Gudang",
     "koordinat": null
   },
   {
     "id": 1081,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 1,
-    "kodeRuangan": "036.1.01",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 11,
+    "kodeRuangan": "033.3.11",
+    "namaRuangan": "Mushollah",
     "koordinat": null
   },
   {
     "id": 1082,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 2,
-    "kodeRuangan": "036.1.02",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 12,
+    "kodeRuangan": "033.3.12",
+    "namaRuangan": "Kamar Mandi Wanita",
     "koordinat": null
   },
   {
     "id": 1083,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 3,
-    "kodeRuangan": "036.1.03",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 13,
+    "kodeRuangan": "033.3.13",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1084,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 4,
-    "kodeRuangan": "036.1.04",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 14,
+    "kodeRuangan": "033.3.14",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1085,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 5,
-    "kodeRuangan": "036.1.05",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 15,
+    "kodeRuangan": "033.3.15",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1086,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 6,
-    "kodeRuangan": "036.1.06",
-    "namaRuangan": "Fotocopy",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 16,
+    "kodeRuangan": "033.3.16",
+    "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1087,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 7,
-    "kodeRuangan": "036.1.07",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 17,
+    "kodeRuangan": "033.3.17",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1088,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 8,
-    "kodeRuangan": "036.1.08",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 18,
+    "kodeRuangan": "033.3.18",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1089,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 9,
-    "kodeRuangan": "036.1.09",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 19,
+    "kodeRuangan": "033.3.19",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1090,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 10,
-    "kodeRuangan": "036.1.10",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 20,
+    "kodeRuangan": "033.3.20",
     "namaRuangan": "Ruang Kuliah",
     "koordinat": null
   },
   {
     "id": 1091,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 11,
-    "kodeRuangan": "036.1.11",
-    "namaRuangan": "Ruang Kuliah",
+    "kodeGedung": "033",
+    "namaGedung": "Gedung 33",
+    "lantai": 3,
+    "ruangan": 21,
+    "kodeRuangan": "033.3.21",
+    "namaRuangan": "Kamar Mandi Pria",
     "koordinat": null
   },
   {
     "id": 1092,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 12,
-    "kodeRuangan": "036.1.12",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1093,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 13,
-    "kodeRuangan": "036.1.13",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1094,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 14,
-    "kodeRuangan": "036.1.14",
-    "namaRuangan": "Ruang Pantry",
-    "koordinat": null
-  },
-  {
-    "id": 1095,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 15,
-    "kodeRuangan": "036.1.15",
-    "namaRuangan": "Toilet",
-    "koordinat": null
-  },
-  {
-    "id": 1096,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 16,
-    "kodeRuangan": "036.1.16",
-    "namaRuangan": "Toilet Difabel",
-    "koordinat": null
-  },
-  {
-    "id": 1097,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 17,
-    "kodeRuangan": "036.1.17",
-    "namaRuangan": "Toilet Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 1098,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 18,
-    "kodeRuangan": "036.1.18",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1099,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 19,
-    "kodeRuangan": "036.1.19",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1100,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 20,
-    "kodeRuangan": "036.1.20",
-    "namaRuangan": "Tempat Wudhu",
-    "koordinat": null
-  },
-  {
-    "id": 1101,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 21,
-    "kodeRuangan": "036.1.21",
-    "namaRuangan": "Mushola Ikhwan",
-    "koordinat": null
-  },
-  {
-    "id": 1102,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 22,
-    "kodeRuangan": "036.1.22",
-    "namaRuangan": "Wudhu Akhwat",
-    "koordinat": null
-  },
-  {
-    "id": 1103,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 23,
-    "kodeRuangan": "036.1.23",
-    "namaRuangan": "Mushola Akhwat",
-    "koordinat": null
-  },
-  {
-    "id": 1104,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 1,
-    "ruangan": 24,
-    "kodeRuangan": "036.1.24",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1105,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 1,
-    "kodeRuangan": "036.2.01",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1106,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 2,
-    "kodeRuangan": "036.2.02",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1107,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 3,
-    "kodeRuangan": "036.2.03",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1108,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 4,
-    "kodeRuangan": "036.2.04",
-    "namaRuangan": "Lab Komputer Akutansi",
-    "koordinat": null
-  },
-  {
-    "id": 1109,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 4,
-    "kodeRuangan": "036.2.04",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1110,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 5,
-    "kodeRuangan": "036.2.05",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1111,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 6,
-    "kodeRuangan": "036.2.06",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1112,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": null,
-    "kodeRuangan": "036.2",
-    "namaRuangan": "Tangga Sebelah Tenggara",
-    "koordinat": null
-  },
-  {
-    "id": 1113,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 7,
-    "kodeRuangan": "036.2.07",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1114,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 8,
-    "kodeRuangan": "036.2.08",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1115,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 9,
-    "kodeRuangan": "036.2.09",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1116,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": null,
-    "kodeRuangan": "036.2",
-    "namaRuangan": "Hall Lantai II",
-    "koordinat": null
-  },
-  {
-    "id": 1117,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 10,
-    "kodeRuangan": "036.2.10",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1118,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 11,
-    "kodeRuangan": "036.2.11",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1119,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 13,
-    "kodeRuangan": "036.2.13",
-    "namaRuangan": "Toilet Pria",
-    "koordinat": null
-  },
-  {
-    "id": 1120,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 14,
-    "kodeRuangan": "036.2.14",
-    "namaRuangan": "Janitor",
-    "koordinat": null
-  },
-  {
-    "id": 1121,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 15,
-    "kodeRuangan": "036.2.15",
-    "namaRuangan": "Toilet Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 1122,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 16,
-    "kodeRuangan": "036.2.16",
-    "namaRuangan": "Lab Komputer Ekonomi",
-    "koordinat": null
-  },
-  {
-    "id": 1123,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 17,
-    "kodeRuangan": "036.2.17",
-    "namaRuangan": "Lab Komputer Bisnis",
-    "koordinat": null
-  },
-  {
-    "id": 1124,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 18,
-    "kodeRuangan": "036.2.18",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1125,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 19,
-    "kodeRuangan": "036.2.19",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1126,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 2,
-    "ruangan": 20,
-    "kodeRuangan": "036.2.20",
-    "namaRuangan": "Ruang Sidang",
-    "koordinat": null
-  },
-  {
-    "id": 1127,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 1,
-    "kodeRuangan": "036.3.01",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1128,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 2,
-    "kodeRuangan": "036.3.02",
-    "namaRuangan": "Lab Micro",
-    "koordinat": null
-  },
-  {
-    "id": 1129,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 3,
-    "kodeRuangan": "036.3.03",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1130,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 4,
-    "kodeRuangan": "036.3.04",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1131,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 5,
-    "kodeRuangan": "036.3.05",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1132,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 6,
-    "kodeRuangan": "036.3.06",
-    "namaRuangan": "Ruang Seminar",
-    "koordinat": null
-  },
-  {
-    "id": 1133,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 7,
-    "kodeRuangan": "036.3.07",
-    "namaRuangan": "Ruang Seminar",
-    "koordinat": null
-  },
-  {
-    "id": 1134,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 8,
-    "kodeRuangan": "036.3.08",
-    "namaRuangan": "Ruang Seminar",
-    "koordinat": null
-  },
-  {
-    "id": 1135,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": null,
-    "kodeRuangan": "036.3",
-    "namaRuangan": "Tangga Sebelah Tenggara",
-    "koordinat": null
-  },
-  {
-    "id": 1136,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 9,
-    "kodeRuangan": "036.3.09",
-    "namaRuangan": "Ruang Seminar",
-    "koordinat": null
-  },
-  {
-    "id": 1137,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 10,
-    "kodeRuangan": "036.3.10",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1138,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 11,
-    "kodeRuangan": "036.3.11",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1139,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": null,
-    "kodeRuangan": "036.3",
-    "namaRuangan": "Hall",
-    "koordinat": null
-  },
-  {
-    "id": 1140,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 12,
-    "kodeRuangan": "036.3.12",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1141,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 13,
-    "kodeRuangan": "036.3.13",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1142,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 14,
-    "kodeRuangan": "036.3.14",
-    "namaRuangan": "Ruang Server",
-    "koordinat": null
-  },
-  {
-    "id": 1143,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 15,
-    "kodeRuangan": "036.3.15",
-    "namaRuangan": "Ruang Maintenance",
-    "koordinat": null
-  },
-  {
-    "id": 1144,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 16,
-    "kodeRuangan": "036.3.16",
-    "namaRuangan": "Ruang Maintenance",
-    "koordinat": null
-  },
-  {
-    "id": 1145,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 17,
-    "kodeRuangan": "036.3.17",
-    "namaRuangan": "Ruang Kontrol",
-    "koordinat": null
-  },
-  {
-    "id": 1146,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 18,
-    "kodeRuangan": "036.3.18",
-    "namaRuangan": "Toilet Pria",
-    "koordinat": null
-  },
-  {
-    "id": 1147,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 19,
-    "kodeRuangan": "036.3.19",
-    "namaRuangan": "Ruang Janitor",
-    "koordinat": null
-  },
-  {
-    "id": 1148,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 20,
-    "kodeRuangan": "036.3.20",
-    "namaRuangan": "Toilet Wanita",
-    "koordinat": null
-  },
-  {
-    "id": 1149,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 21,
-    "kodeRuangan": "036.3.21",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1150,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 22,
-    "kodeRuangan": "036.3.22",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1151,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 23,
-    "kodeRuangan": "036.3.23",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1152,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 24,
-    "kodeRuangan": "036.3.24",
-    "namaRuangan": "Ruang Ka. Lab",
-    "koordinat": null
-  },
-  {
-    "id": 1153,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 25,
-    "kodeRuangan": "036.3.25",
-    "namaRuangan": "Ruang Ka. Lab",
-    "koordinat": null
-  },
-  {
-    "id": 1154,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 26,
-    "kodeRuangan": "036.3.26",
-    "namaRuangan": "Ruang Ka. Lab",
-    "koordinat": null
-  },
-  {
-    "id": 1155,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 27,
-    "kodeRuangan": "036.3.27",
-    "namaRuangan": "Ruang Ka. Lab",
-    "koordinat": null
-  },
-  {
-    "id": 1156,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 28,
-    "kodeRuangan": "036.3.28",
-    "namaRuangan": "Ruang Ka. Lab",
-    "koordinat": null
-  },
-  {
-    "id": 1157,
-    "fakultas": "FEB",
-    "kodeGedung": "036",
-    "namaGedung": "Gedung 36",
-    "lantai": 3,
-    "ruangan": 29,
-    "kodeRuangan": "036.3.29",
-    "namaRuangan": "Ruang Kuliah",
-    "koordinat": null
-  },
-  {
-    "id": 1158,
-    "fakultas": "FEB",
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13266,8 +11436,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1159,
-    "fakultas": "FEB",
+    "id": 1093,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13277,8 +11446,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1160,
-    "fakultas": "FEB",
+    "id": 1094,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13288,8 +11456,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1161,
-    "fakultas": "FEB",
+    "id": 1095,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13299,8 +11466,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1162,
-    "fakultas": "FEB",
+    "id": 1096,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13310,8 +11476,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1163,
-    "fakultas": "FEB",
+    "id": 1097,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13321,8 +11486,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1164,
-    "fakultas": "FEB",
+    "id": 1098,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13332,8 +11496,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1165,
-    "fakultas": "FEB",
+    "id": 1099,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13343,8 +11506,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1166,
-    "fakultas": "FEB",
+    "id": 1100,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13354,8 +11516,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1167,
-    "fakultas": "FEB",
+    "id": 1101,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13365,8 +11526,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1168,
-    "fakultas": "FEB",
+    "id": 1102,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13376,8 +11536,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1169,
-    "fakultas": "FEB",
+    "id": 1103,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13387,19 +11546,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1170,
-    "fakultas": "FEB",
+    "id": 1104,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
     "ruangan": 13,
     "kodeRuangan": "035.1.13",
-    "namaRuangan": "Ruang Prof/guru Besar",
+    "namaRuangan": "Ruang Prof/Guru Besar",
     "koordinat": null
   },
   {
-    "id": 1171,
-    "fakultas": "FEB",
+    "id": 1105,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13409,8 +11566,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1172,
-    "fakultas": "FEB",
+    "id": 1106,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13420,8 +11576,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1173,
-    "fakultas": "FEB",
+    "id": 1107,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13431,8 +11586,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1174,
-    "fakultas": "FEB",
+    "id": 1108,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13442,8 +11596,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1175,
-    "fakultas": "FEB",
+    "id": 1109,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13453,8 +11606,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1176,
-    "fakultas": "FEB",
+    "id": 1110,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13464,8 +11616,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1177,
-    "fakultas": "FEB",
+    "id": 1111,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 1,
@@ -13475,8 +11626,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1178,
-    "fakultas": "FEB",
+    "id": 1112,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13486,8 +11636,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1179,
-    "fakultas": "FEB",
+    "id": 1113,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13497,8 +11646,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1180,
-    "fakultas": "FEB",
+    "id": 1114,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13508,8 +11656,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1181,
-    "fakultas": "FEB",
+    "id": 1115,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13519,8 +11666,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1182,
-    "fakultas": "FEB",
+    "id": 1116,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13530,8 +11676,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1183,
-    "fakultas": "FEB",
+    "id": 1117,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13541,8 +11686,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1184,
-    "fakultas": "FEB",
+    "id": 1118,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13552,8 +11696,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1185,
-    "fakultas": "FEB",
+    "id": 1119,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13563,8 +11706,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1186,
-    "fakultas": "FEB",
+    "id": 1120,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13574,8 +11716,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1187,
-    "fakultas": "FEB",
+    "id": 1121,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13585,8 +11726,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1188,
-    "fakultas": "FEB",
+    "id": 1122,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13596,8 +11736,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1189,
-    "fakultas": "FEB",
+    "id": 1123,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13607,8 +11746,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1190,
-    "fakultas": "FEB",
+    "id": 1124,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13618,8 +11756,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1191,
-    "fakultas": "FEB",
+    "id": 1125,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13629,8 +11766,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1192,
-    "fakultas": "FEB",
+    "id": 1126,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 2,
@@ -13640,8 +11776,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1193,
-    "fakultas": "FEB",
+    "id": 1127,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13651,8 +11786,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1194,
-    "fakultas": "FEB",
+    "id": 1128,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13662,8 +11796,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1195,
-    "fakultas": "FEB",
+    "id": 1129,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13673,8 +11806,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1196,
-    "fakultas": "FEB",
+    "id": 1130,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13684,8 +11816,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1197,
-    "fakultas": "FEB",
+    "id": 1131,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13695,8 +11826,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1198,
-    "fakultas": "FEB",
+    "id": 1132,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13706,8 +11836,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1199,
-    "fakultas": "FEB",
+    "id": 1133,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13717,8 +11846,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1200,
-    "fakultas": "FEB",
+    "id": 1134,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13728,8 +11856,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1201,
-    "fakultas": "FEB",
+    "id": 1135,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13739,8 +11866,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1202,
-    "fakultas": "FEB",
+    "id": 1136,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13750,8 +11876,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1203,
-    "fakultas": "FEB",
+    "id": 1137,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13761,8 +11886,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1204,
-    "fakultas": "FEB",
+    "id": 1138,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13772,8 +11896,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1205,
-    "fakultas": "FEB",
+    "id": 1139,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13783,8 +11906,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1206,
-    "fakultas": "FEB",
+    "id": 1140,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13794,8 +11916,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1207,
-    "fakultas": "FEB",
+    "id": 1141,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13805,8 +11926,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1208,
-    "fakultas": "FEB",
+    "id": 1142,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13816,8 +11936,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1209,
-    "fakultas": "FEB",
+    "id": 1143,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13827,8 +11946,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1210,
-    "fakultas": "FEB",
+    "id": 1144,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13838,8 +11956,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1211,
-    "fakultas": "FEB",
+    "id": 1145,
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
     "lantai": 3,
@@ -13849,8 +11966,787 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
+    "id": 1146,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 25,
+    "kodeRuangan": "036.1.25",
+    "namaRuangan": "Ruang Kuliah S2",
+    "koordinat": null
+  },
+  {
+    "id": 1147,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 1,
+    "kodeRuangan": "036.1.01",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1148,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 2,
+    "kodeRuangan": "036.1.02",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1149,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 3,
+    "kodeRuangan": "036.1.03",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1150,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 4,
+    "kodeRuangan": "036.1.04",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1151,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 5,
+    "kodeRuangan": "036.1.05",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1152,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 6,
+    "kodeRuangan": "036.1.06",
+    "namaRuangan": "Fotocopy",
+    "koordinat": null
+  },
+  {
+    "id": 1153,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 7,
+    "kodeRuangan": "036.1.07",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1154,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 8,
+    "kodeRuangan": "036.1.08",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1155,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 9,
+    "kodeRuangan": "036.1.09",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1156,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 10,
+    "kodeRuangan": "036.1.10",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1157,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 11,
+    "kodeRuangan": "036.1.11",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1158,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 12,
+    "kodeRuangan": "036.1.12",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1159,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 13,
+    "kodeRuangan": "036.1.13",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1160,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 14,
+    "kodeRuangan": "036.1.14",
+    "namaRuangan": "Ruang Pantry",
+    "koordinat": null
+  },
+  {
+    "id": 1161,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 15,
+    "kodeRuangan": "036.1.15",
+    "namaRuangan": "Toilet",
+    "koordinat": null
+  },
+  {
+    "id": 1162,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 16,
+    "kodeRuangan": "036.1.16",
+    "namaRuangan": "Toilet Difabel",
+    "koordinat": null
+  },
+  {
+    "id": 1163,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 17,
+    "kodeRuangan": "036.1.17",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1164,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 18,
+    "kodeRuangan": "036.1.18",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1165,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 19,
+    "kodeRuangan": "036.1.19",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1166,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 20,
+    "kodeRuangan": "036.1.20",
+    "namaRuangan": "Tempat Wudhu",
+    "koordinat": null
+  },
+  {
+    "id": 1167,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 21,
+    "kodeRuangan": "036.1.21",
+    "namaRuangan": "Mushola Ikhwan",
+    "koordinat": null
+  },
+  {
+    "id": 1168,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 22,
+    "kodeRuangan": "036.1.22",
+    "namaRuangan": "Wudhu Akhwat",
+    "koordinat": null
+  },
+  {
+    "id": 1169,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 23,
+    "kodeRuangan": "036.1.23",
+    "namaRuangan": "Mushola Akhwat",
+    "koordinat": null
+  },
+  {
+    "id": 1170,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 1,
+    "ruangan": 24,
+    "kodeRuangan": "036.1.24",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1171,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 1,
+    "kodeRuangan": "036.2.01",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1172,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 2,
+    "kodeRuangan": "036.2.02",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1173,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 3,
+    "kodeRuangan": "036.2.03",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1174,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "036.2.04",
+    "namaRuangan": "Lab Komputer Akutansi",
+    "koordinat": null
+  },
+  {
+    "id": 1175,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "036.2.04",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1176,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 5,
+    "kodeRuangan": "036.2.05",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1177,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 6,
+    "kodeRuangan": "036.2.06",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1178,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": null,
+    "kodeRuangan": "036.2",
+    "namaRuangan": "Tangga Sebelah Tenggara",
+    "koordinat": null
+  },
+  {
+    "id": 1179,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 7,
+    "kodeRuangan": "036.2.07",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1180,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 8,
+    "kodeRuangan": "036.2.08",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1181,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 9,
+    "kodeRuangan": "036.2.09",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1182,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": null,
+    "kodeRuangan": "036.2",
+    "namaRuangan": "Hall Lantai II",
+    "koordinat": null
+  },
+  {
+    "id": 1183,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 10,
+    "kodeRuangan": "036.2.10",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1184,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 11,
+    "kodeRuangan": "036.2.11",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1185,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 13,
+    "kodeRuangan": "036.2.13",
+    "namaRuangan": "Toilet Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1186,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 14,
+    "kodeRuangan": "036.2.14",
+    "namaRuangan": "Janitor",
+    "koordinat": null
+  },
+  {
+    "id": 1187,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 15,
+    "kodeRuangan": "036.2.15",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1188,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 16,
+    "kodeRuangan": "036.2.16",
+    "namaRuangan": "Lab Komputer Ekonomi",
+    "koordinat": null
+  },
+  {
+    "id": 1189,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 17,
+    "kodeRuangan": "036.2.17",
+    "namaRuangan": "Lab Komputer Bisnis",
+    "koordinat": null
+  },
+  {
+    "id": 1190,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 18,
+    "kodeRuangan": "036.2.18",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1191,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 19,
+    "kodeRuangan": "036.2.19",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1192,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 2,
+    "ruangan": 20,
+    "kodeRuangan": "036.2.20",
+    "namaRuangan": "Ruang Sidang",
+    "koordinat": null
+  },
+  {
+    "id": 1193,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "036.3.01",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1194,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "036.3.02",
+    "namaRuangan": "Lab Micro",
+    "koordinat": null
+  },
+  {
+    "id": 1195,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "036.3.03",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1196,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "036.3.04",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1197,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "036.3.05",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1198,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 6,
+    "kodeRuangan": "036.3.06",
+    "namaRuangan": "Ruang Seminar",
+    "koordinat": null
+  },
+  {
+    "id": 1199,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 7,
+    "kodeRuangan": "036.3.07",
+    "namaRuangan": "Ruang Seminar",
+    "koordinat": null
+  },
+  {
+    "id": 1200,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 8,
+    "kodeRuangan": "036.3.08",
+    "namaRuangan": "Ruang Seminar",
+    "koordinat": null
+  },
+  {
+    "id": 1201,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": null,
+    "kodeRuangan": "036.3",
+    "namaRuangan": "Tangga Sebelah Tenggara",
+    "koordinat": null
+  },
+  {
+    "id": 1202,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 9,
+    "kodeRuangan": "036.3.09",
+    "namaRuangan": "Ruang Seminar",
+    "koordinat": null
+  },
+  {
+    "id": 1203,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 10,
+    "kodeRuangan": "036.3.10",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1204,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 11,
+    "kodeRuangan": "036.3.11",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1205,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": null,
+    "kodeRuangan": "036.3",
+    "namaRuangan": "Hall",
+    "koordinat": null
+  },
+  {
+    "id": 1206,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 12,
+    "kodeRuangan": "036.3.12",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1207,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 13,
+    "kodeRuangan": "036.3.13",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1208,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 14,
+    "kodeRuangan": "036.3.14",
+    "namaRuangan": "Ruang Server",
+    "koordinat": null
+  },
+  {
+    "id": 1209,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 15,
+    "kodeRuangan": "036.3.15",
+    "namaRuangan": "Ruang Maintenance",
+    "koordinat": null
+  },
+  {
+    "id": 1210,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 16,
+    "kodeRuangan": "036.3.16",
+    "namaRuangan": "Ruang Maintenance",
+    "koordinat": null
+  },
+  {
+    "id": 1211,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 17,
+    "kodeRuangan": "036.3.17",
+    "namaRuangan": "Ruang Kontrol",
+    "koordinat": null
+  },
+  {
     "id": 1212,
-    "fakultas": "FIP",
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 18,
+    "kodeRuangan": "036.3.18",
+    "namaRuangan": "Toilet Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1213,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 19,
+    "kodeRuangan": "036.3.19",
+    "namaRuangan": "Ruang Janitor",
+    "koordinat": null
+  },
+  {
+    "id": 1214,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 20,
+    "kodeRuangan": "036.3.20",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1215,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 21,
+    "kodeRuangan": "036.3.21",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1216,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 22,
+    "kodeRuangan": "036.3.22",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1217,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 23,
+    "kodeRuangan": "036.3.23",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1218,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 24,
+    "kodeRuangan": "036.3.24",
+    "namaRuangan": "Ruang Ka. Lab",
+    "koordinat": null
+  },
+  {
+    "id": 1219,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 25,
+    "kodeRuangan": "036.3.25",
+    "namaRuangan": "Ruang Ka. Lab",
+    "koordinat": null
+  },
+  {
+    "id": 1220,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 26,
+    "kodeRuangan": "036.3.26",
+    "namaRuangan": "Ruang Ka. Lab",
+    "koordinat": null
+  },
+  {
+    "id": 1221,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 27,
+    "kodeRuangan": "036.3.27",
+    "namaRuangan": "Ruang Ka. Lab",
+    "koordinat": null
+  },
+  {
+    "id": 1222,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 28,
+    "kodeRuangan": "036.3.28",
+    "namaRuangan": "Ruang Ka. Lab",
+    "koordinat": null
+  },
+  {
+    "id": 1223,
+    "kodeGedung": "036",
+    "namaGedung": "Gedung 36",
+    "lantai": 3,
+    "ruangan": 29,
+    "kodeRuangan": "036.3.29",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1224,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13860,8 +12756,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1213,
-    "fakultas": "FIP",
+    "id": 1225,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13871,8 +12766,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1214,
-    "fakultas": "FIP",
+    "id": 1226,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13882,8 +12776,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1215,
-    "fakultas": "FIP",
+    "id": 1227,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13893,8 +12786,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1216,
-    "fakultas": "FIP",
+    "id": 1228,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13904,8 +12796,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1217,
-    "fakultas": "FIP",
+    "id": 1229,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13915,8 +12806,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1218,
-    "fakultas": "FIP",
+    "id": 1230,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 1,
@@ -13926,8 +12816,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1219,
-    "fakultas": "FIP",
+    "id": 1231,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13937,8 +12826,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1220,
-    "fakultas": "FIP",
+    "id": 1232,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13948,8 +12836,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1221,
-    "fakultas": "FIP",
+    "id": 1233,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13959,8 +12846,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1222,
-    "fakultas": "FIP",
+    "id": 1234,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13970,8 +12856,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1223,
-    "fakultas": "FIP",
+    "id": 1235,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13981,8 +12866,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1224,
-    "fakultas": "FIP",
+    "id": 1236,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -13992,8 +12876,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1225,
-    "fakultas": "FIP",
+    "id": 1237,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14003,19 +12886,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1226,
-    "fakultas": "FIP",
+    "id": 1238,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
     "ruangan": 6,
     "kodeRuangan": "037.2.06",
-    "namaRuangan": "Toilet WD I Dan WD III",
+    "namaRuangan": "Toilet WD I dan WD III",
     "koordinat": null
   },
   {
-    "id": 1227,
-    "fakultas": "FIP",
+    "id": 1239,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14025,8 +12906,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1228,
-    "fakultas": "FIP",
+    "id": 1240,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14036,8 +12916,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1229,
-    "fakultas": "FIP",
+    "id": 1241,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14047,8 +12926,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1230,
-    "fakultas": "FIP",
+    "id": 1242,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14058,8 +12936,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1231,
-    "fakultas": "FIP",
+    "id": 1243,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14069,8 +12946,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1232,
-    "fakultas": "FIP",
+    "id": 1244,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14080,8 +12956,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1233,
-    "fakultas": "FIP",
+    "id": 1245,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14091,8 +12966,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1234,
-    "fakultas": "FIP",
+    "id": 1246,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 2,
@@ -14102,19 +12976,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1235,
-    "fakultas": "FIP",
+    "id": 1247,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 3,
     "ruangan": 1,
     "kodeRuangan": "037.3.01",
-    "namaRuangan": "Toilet Wanita (barat)",
+    "namaRuangan": "Toilet Wanita (Barat)",
     "koordinat": null
   },
   {
-    "id": 1236,
-    "fakultas": "FIP",
+    "id": 1248,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 3,
@@ -14124,19 +12996,17 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1237,
-    "fakultas": "FIP",
+    "id": 1249,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 3,
     "ruangan": 3,
     "kodeRuangan": "037.3.03",
-    "namaRuangan": "Toilet Pria (barat)",
+    "namaRuangan": "Toilet Pria (Barat)",
     "koordinat": null
   },
   {
-    "id": 1238,
-    "fakultas": "FIP",
+    "id": 1250,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 3,
@@ -14146,8 +13016,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1239,
-    "fakultas": "FIP",
+    "id": 1251,
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
     "lantai": 3,
@@ -14157,8 +13026,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1240,
-    "fakultas": "FIP",
+    "id": 1252,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14168,8 +13036,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1241,
-    "fakultas": "FIP",
+    "id": 1253,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14179,8 +13046,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1242,
-    "fakultas": "FIP",
+    "id": 1254,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14190,8 +13056,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1243,
-    "fakultas": "FIP",
+    "id": 1255,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14201,8 +13066,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1244,
-    "fakultas": "FIP",
+    "id": 1256,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14212,8 +13076,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1245,
-    "fakultas": "FIP",
+    "id": 1257,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14223,8 +13086,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1246,
-    "fakultas": "FIP",
+    "id": 1258,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14234,8 +13096,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1247,
-    "fakultas": "FIP",
+    "id": 1259,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14245,8 +13106,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1248,
-    "fakultas": "FIP",
+    "id": 1260,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14256,8 +13116,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1249,
-    "fakultas": "FIP",
+    "id": 1261,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14267,8 +13126,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1250,
-    "fakultas": "FIP",
+    "id": 1262,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14278,8 +13136,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1251,
-    "fakultas": "FIP",
+    "id": 1263,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14289,8 +13146,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1252,
-    "fakultas": "FIP",
+    "id": 1264,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14300,8 +13156,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1253,
-    "fakultas": "FIP",
+    "id": 1265,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14311,8 +13166,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1254,
-    "fakultas": "FIP",
+    "id": 1266,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14322,8 +13176,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1255,
-    "fakultas": "FIP",
+    "id": 1267,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 1,
@@ -14333,8 +13186,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1256,
-    "fakultas": "FIP",
+    "id": 1268,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14344,8 +13196,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1257,
-    "fakultas": "FIP",
+    "id": 1269,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14355,8 +13206,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1258,
-    "fakultas": "FIP",
+    "id": 1270,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14366,8 +13216,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1259,
-    "fakultas": "FIP",
+    "id": 1271,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14377,8 +13226,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1260,
-    "fakultas": "FIP",
+    "id": 1272,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14388,8 +13236,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1261,
-    "fakultas": "FIP",
+    "id": 1273,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14399,8 +13246,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1262,
-    "fakultas": "FIP",
+    "id": 1274,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14410,8 +13256,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1263,
-    "fakultas": "FIP",
+    "id": 1275,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14421,8 +13266,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1264,
-    "fakultas": "FIP",
+    "id": 1276,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14432,8 +13276,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1265,
-    "fakultas": "FIP",
+    "id": 1277,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14443,8 +13286,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1266,
-    "fakultas": "FIP",
+    "id": 1278,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14454,8 +13296,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1267,
-    "fakultas": "FIP",
+    "id": 1279,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14465,8 +13306,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1268,
-    "fakultas": "FIP",
+    "id": 1280,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14476,8 +13316,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1269,
-    "fakultas": "FIP",
+    "id": 1281,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14487,8 +13326,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1270,
-    "fakultas": "FIP",
+    "id": 1282,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14498,8 +13336,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1271,
-    "fakultas": "FIP",
+    "id": 1283,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14509,8 +13346,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1272,
-    "fakultas": "FIP",
+    "id": 1284,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14520,8 +13356,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1273,
-    "fakultas": "FIP",
+    "id": 1285,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14531,8 +13366,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1274,
-    "fakultas": "FIP",
+    "id": 1286,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14542,8 +13376,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1275,
-    "fakultas": "FIP",
+    "id": 1287,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 2,
@@ -14553,8 +13386,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1276,
-    "fakultas": "FIP",
+    "id": 1288,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14564,8 +13396,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1277,
-    "fakultas": "FIP",
+    "id": 1289,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14575,8 +13406,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1278,
-    "fakultas": "FIP",
+    "id": 1290,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14586,8 +13416,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1279,
-    "fakultas": "FIP",
+    "id": 1291,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14597,8 +13426,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1280,
-    "fakultas": "FIP",
+    "id": 1292,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14608,8 +13436,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1281,
-    "fakultas": "FIP",
+    "id": 1293,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14619,8 +13446,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1282,
-    "fakultas": "FIP",
+    "id": 1294,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14630,8 +13456,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1283,
-    "fakultas": "FIP",
+    "id": 1295,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14641,8 +13466,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1284,
-    "fakultas": "FIP",
+    "id": 1296,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14652,8 +13476,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1285,
-    "fakultas": "FIP",
+    "id": 1297,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14663,8 +13486,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1286,
-    "fakultas": "FIP",
+    "id": 1298,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14674,8 +13496,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1287,
-    "fakultas": "FIP",
+    "id": 1299,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14685,8 +13506,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1288,
-    "fakultas": "FIP",
+    "id": 1300,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14696,8 +13516,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1289,
-    "fakultas": "FIP",
+    "id": 1301,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14707,8 +13526,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1290,
-    "fakultas": "FIP",
+    "id": 1302,
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
     "lantai": 3,
@@ -14718,8 +13536,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1291,
-    "fakultas": "FIP",
+    "id": 1303,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14729,8 +13546,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1292,
-    "fakultas": "FIP",
+    "id": 1304,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14740,8 +13556,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1293,
-    "fakultas": "FIP",
+    "id": 1305,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14751,8 +13566,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1294,
-    "fakultas": "FIP",
+    "id": 1306,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14762,8 +13576,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1295,
-    "fakultas": "FIP",
+    "id": 1307,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14773,8 +13586,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1296,
-    "fakultas": "FIP",
+    "id": 1308,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14784,8 +13596,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1297,
-    "fakultas": "FIP",
+    "id": 1309,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14795,8 +13606,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1298,
-    "fakultas": "FIP",
+    "id": 1310,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14806,8 +13616,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1299,
-    "fakultas": "FIP",
+    "id": 1311,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14817,8 +13626,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1300,
-    "fakultas": "FIP",
+    "id": 1312,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14828,8 +13636,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1301,
-    "fakultas": "FIP",
+    "id": 1313,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14839,8 +13646,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1302,
-    "fakultas": "FIP",
+    "id": 1314,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14850,8 +13656,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1303,
-    "fakultas": "FIP",
+    "id": 1315,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 1,
@@ -14861,8 +13666,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1304,
-    "fakultas": "FIP",
+    "id": 1316,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14872,8 +13676,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1305,
-    "fakultas": "FIP",
+    "id": 1317,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14883,8 +13686,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1306,
-    "fakultas": "FIP",
+    "id": 1318,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14894,8 +13696,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1307,
-    "fakultas": "FIP",
+    "id": 1319,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14905,8 +13706,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1308,
-    "fakultas": "FIP",
+    "id": 1320,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14916,8 +13716,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1309,
-    "fakultas": "FIP",
+    "id": 1321,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14927,8 +13726,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1310,
-    "fakultas": "FIP",
+    "id": 1322,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14938,8 +13736,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1311,
-    "fakultas": "FIP",
+    "id": 1323,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14949,8 +13746,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1312,
-    "fakultas": "FIP",
+    "id": 1324,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14960,8 +13756,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1313,
-    "fakultas": "FIP",
+    "id": 1325,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14971,8 +13766,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1314,
-    "fakultas": "FIP",
+    "id": 1326,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 2,
@@ -14982,8 +13776,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1315,
-    "fakultas": "FIP",
+    "id": 1327,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -14993,8 +13786,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1316,
-    "fakultas": "FIP",
+    "id": 1328,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15004,8 +13796,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1317,
-    "fakultas": "FIP",
+    "id": 1329,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15015,8 +13806,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1318,
-    "fakultas": "FIP",
+    "id": 1330,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15026,8 +13816,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1319,
-    "fakultas": "FIP",
+    "id": 1331,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15037,8 +13826,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1320,
-    "fakultas": "FIP",
+    "id": 1332,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15048,8 +13836,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1321,
-    "fakultas": "FIP",
+    "id": 1333,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15059,8 +13846,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1322,
-    "fakultas": "FIP",
+    "id": 1334,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15070,8 +13856,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1323,
-    "fakultas": "FIP",
+    "id": 1335,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15081,8 +13866,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1324,
-    "fakultas": "FIP",
+    "id": 1336,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15092,8 +13876,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1325,
-    "fakultas": "FIP",
+    "id": 1337,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15103,8 +13886,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1326,
-    "fakultas": "FIP",
+    "id": 1338,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15114,8 +13896,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1327,
-    "fakultas": "FIP",
+    "id": 1339,
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
     "lantai": 3,
@@ -15125,8 +13906,547 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1328,
-    "fakultas": "FIP",
+    "id": 1340,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 1,
+    "kodeRuangan": "076.1.01",
+    "namaRuangan": "Selasar",
+    "koordinat": null
+  },
+  {
+    "id": 1341,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 2,
+    "kodeRuangan": "076.1.02",
+    "namaRuangan": "Ruang Alat Produksi",
+    "koordinat": null
+  },
+  {
+    "id": 1342,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 3,
+    "kodeRuangan": "076.1.03",
+    "namaRuangan": "Ruang Alat Mesin",
+    "koordinat": null
+  },
+  {
+    "id": 1343,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 4,
+    "kodeRuangan": "076.1.04",
+    "namaRuangan": "Ruang Bahan Mesin",
+    "koordinat": null
+  },
+  {
+    "id": 1344,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 5,
+    "kodeRuangan": "076.1.05",
+    "namaRuangan": "Ruang Praktek Devisi Pabrikasi",
+    "koordinat": null
+  },
+  {
+    "id": 1345,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 6,
+    "kodeRuangan": "076.1.06",
+    "namaRuangan": "Ruang Praktek Devisi Permesinan",
+    "koordinat": null
+  },
+  {
+    "id": 1346,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 7,
+    "kodeRuangan": "076.1.07",
+    "namaRuangan": "Ruang Praktek Mahasiswa",
+    "koordinat": null
+  },
+  {
+    "id": 1347,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 8,
+    "kodeRuangan": "076.1.08",
+    "namaRuangan": "Ruang CNC",
+    "koordinat": null
+  },
+  {
+    "id": 1348,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 9,
+    "kodeRuangan": "076.1.09",
+    "namaRuangan": "Ruang Vokasi",
+    "koordinat": null
+  },
+  {
+    "id": 1349,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 10,
+    "kodeRuangan": "076.1.10",
+    "namaRuangan": "Ruang Laboratorium Kontrol Mesin Test",
+    "koordinat": null
+  },
+  {
+    "id": 1350,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": "10.1",
+    "kodeRuangan": "076.1.10.1",
+    "namaRuangan": "Ruang Alat",
+    "koordinat": null
+  },
+  {
+    "id": 1351,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 11,
+    "kodeRuangan": "076.1.11",
+    "namaRuangan": "Ruang Kepala Workshop",
+    "koordinat": null
+  },
+  {
+    "id": 1352,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 13,
+    "kodeRuangan": "076.1.13",
+    "namaRuangan": "Kamar Mandi",
+    "koordinat": null
+  },
+  {
+    "id": 1353,
+    "kodeGedung": "076",
+    "namaGedung": "Praktikum Teknik Mesin",
+    "lantai": 1,
+    "ruangan": 14,
+    "kodeRuangan": "076.1.14",
+    "namaRuangan": "Kamar Mandi (Dosen)",
+    "koordinat": null
+  },
+  {
+    "id": 1354,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 2,
+    "kodeRuangan": "077.1.02",
+    "namaRuangan": "Ruang Kaprodi PTE",
+    "koordinat": null
+  },
+  {
+    "id": 1355,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 3,
+    "kodeRuangan": "077.1.03",
+    "namaRuangan": "Ruang Lab. Tenaga Instalasi Listrik",
+    "koordinat": null
+  },
+  {
+    "id": 1356,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 4,
+    "kodeRuangan": "077.1.04",
+    "namaRuangan": "Ruang Lab. Mekanotrika",
+    "koordinat": null
+  },
+  {
+    "id": 1357,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 5,
+    "kodeRuangan": "077.1.05",
+    "namaRuangan": "Ruang Dasar Pengukuran",
+    "koordinat": null
+  },
+  {
+    "id": 1358,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 6,
+    "kodeRuangan": "077.1.06",
+    "namaRuangan": "Ruang Lab. Bengkel",
+    "koordinat": null
+  },
+  {
+    "id": 1359,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 7,
+    "kodeRuangan": "077.1.07",
+    "namaRuangan": "Ruang Administrasi Perlengkapan",
+    "koordinat": null
+  },
+  {
+    "id": 1360,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 8,
+    "kodeRuangan": "077.1.08",
+    "namaRuangan": "Ruang Lab. Konservasi",
+    "koordinat": null
+  },
+  {
+    "id": 1361,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 9,
+    "kodeRuangan": "077.1.09",
+    "namaRuangan": "Ruang Kepala Workshop PTE",
+    "koordinat": null
+  },
+  {
+    "id": 1362,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 10,
+    "kodeRuangan": "077.1.10",
+    "namaRuangan": "Kamar Mandi Pria (Dosen)",
+    "koordinat": null
+  },
+  {
+    "id": 1363,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 11,
+    "kodeRuangan": "077.1.11",
+    "namaRuangan": "Kamar Mandi Wanita (Dosen)",
+    "koordinat": null
+  },
+  {
+    "id": 1364,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 12,
+    "kodeRuangan": "077.1.12",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1365,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 1,
+    "ruangan": 13,
+    "kodeRuangan": "077.1.13",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1366,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 2,
+    "kodeRuangan": "077.2.02",
+    "namaRuangan": "Ruang Dosen",
+    "koordinat": null
+  },
+  {
+    "id": 1367,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 3,
+    "kodeRuangan": "077.2.03",
+    "namaRuangan": "Ruang Ketua Jurusan PTE",
+    "koordinat": null
+  },
+  {
+    "id": 1368,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 4,
+    "kodeRuangan": "077.2.04",
+    "namaRuangan": "Ruang Ka. Prodi TE",
+    "koordinat": null
+  },
+  {
+    "id": 1369,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 5,
+    "kodeRuangan": "077.2.05",
+    "namaRuangan": "Ruang Ka. Prodi PTIK",
+    "koordinat": null
+  },
+  {
+    "id": 1370,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 6,
+    "kodeRuangan": "077.2.06",
+    "namaRuangan": "Ruang Lab. Studio",
+    "koordinat": null
+  },
+  {
+    "id": 1371,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 7,
+    "kodeRuangan": "077.2.07",
+    "namaRuangan": "Ruang Printing",
+    "koordinat": null
+  },
+  {
+    "id": 1372,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 8,
+    "kodeRuangan": "077.2.08",
+    "namaRuangan": "Ruang Lab. Komputer A",
+    "koordinat": null
+  },
+  {
+    "id": 1373,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 9,
+    "kodeRuangan": "077.2.09",
+    "namaRuangan": "Ruang Lab. Digital",
+    "koordinat": null
+  },
+  {
+    "id": 1374,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 10,
+    "kodeRuangan": "077.2.10",
+    "namaRuangan": "Ruang Lab. Komputer B",
+    "koordinat": null
+  },
+  {
+    "id": 1375,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 11,
+    "kodeRuangan": "077.2.11",
+    "namaRuangan": "Ruang Lab. Micro Teaching",
+    "koordinat": null
+  },
+  {
+    "id": 1376,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 12,
+    "kodeRuangan": "077.2.12",
+    "namaRuangan": "Ruang Administrasi Jurusan PTE",
+    "koordinat": null
+  },
+  {
+    "id": 1377,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 13,
+    "kodeRuangan": "077.2.13",
+    "namaRuangan": "Kamar Mandi Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1378,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 14,
+    "kodeRuangan": "077.2.14",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1379,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 2,
+    "ruangan": 16,
+    "kodeRuangan": "077.2.16",
+    "namaRuangan": "Kamar Mandi Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1380,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 1,
+    "kodeRuangan": "077.3.01",
+    "namaRuangan": "Selasar",
+    "koordinat": null
+  },
+  {
+    "id": 1381,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 2,
+    "kodeRuangan": "077.3.02",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1382,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 3,
+    "kodeRuangan": "077.3.03",
+    "namaRuangan": "Gedung Serbaguna",
+    "koordinat": null
+  },
+  {
+    "id": 1383,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 4,
+    "kodeRuangan": "077.3.04",
+    "namaRuangan": "Musholla",
+    "koordinat": null
+  },
+  {
+    "id": 1384,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 5,
+    "kodeRuangan": "077.3.05",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1385,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 6,
+    "kodeRuangan": "077.3.06",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1386,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 7,
+    "kodeRuangan": "077.3.07",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1387,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 8,
+    "kodeRuangan": "077.3.08",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1388,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 9,
+    "kodeRuangan": "077.3.09",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1389,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 10,
+    "kodeRuangan": "077.3.10",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1390,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 11,
+    "kodeRuangan": "077.3.11",
+    "namaRuangan": "Ruang Kuliah",
+    "koordinat": null
+  },
+  {
+    "id": 1391,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 12,
+    "kodeRuangan": "077.3.12",
+    "namaRuangan": "Ruang Lab. PLTS",
+    "koordinat": null
+  },
+  {
+    "id": 1392,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 13,
+    "kodeRuangan": "077.3.13",
+    "namaRuangan": "Toilet Pria",
+    "koordinat": null
+  },
+  {
+    "id": 1393,
+    "kodeGedung": "077",
+    "namaGedung": "Gedung Elektro",
+    "lantai": 3,
+    "ruangan": 14,
+    "kodeRuangan": "077.3.14",
+    "namaRuangan": "Toilet Wanita",
+    "koordinat": null
+  },
+  {
+    "id": 1394,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15136,8 +14456,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1329,
-    "fakultas": "FIP",
+    "id": 1395,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15147,8 +14466,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1330,
-    "fakultas": "FIP",
+    "id": 1396,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15158,8 +14476,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1331,
-    "fakultas": "FIP",
+    "id": 1397,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15169,8 +14486,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1332,
-    "fakultas": "FIP",
+    "id": 1398,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15180,8 +14496,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1333,
-    "fakultas": "FIP",
+    "id": 1399,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15191,8 +14506,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1334,
-    "fakultas": "FIP",
+    "id": 1400,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15202,8 +14516,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1335,
-    "fakultas": "FIP",
+    "id": 1401,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15213,8 +14526,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1336,
-    "fakultas": "FIP",
+    "id": 1402,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15224,8 +14536,7 @@ export const dataRuangan = [
     "koordinat": null
   },
   {
-    "id": 1337,
-    "fakultas": "FIP",
+    "id": 1403,
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
     "lantai": 1,
@@ -15244,7 +14555,6 @@ export const dataGedung = {
     "kodeGedung": "001",
     "namaGedung": "Gedung Syawal",
     "namaSingkat": "Syawal",
-    "fakultas": "FMIPA",
     "sheetName": "001 Syawal",
     "totalLantai": 4,
     "daftarLantai": [
@@ -15264,8 +14574,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "001.1.01",
         "namaRuangan": "Ruang Informasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 2,
@@ -15275,8 +14584,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "001.1.03",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 3,
@@ -15286,8 +14594,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "001.1.04",
         "namaRuangan": "Toilet Disabilitas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 4,
@@ -15297,8 +14604,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "001.1.05",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 5,
@@ -15308,8 +14614,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "001.1.06",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 6,
@@ -15319,8 +14624,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "001.1.07",
         "namaRuangan": "Gudang Inventaris",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 7,
@@ -15330,8 +14634,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "001.1.10",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 8,
@@ -15341,8 +14644,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "001.1.11",
         "namaRuangan": "Ruang Pelayanan BMN",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 9,
@@ -15352,8 +14654,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.1.xx",
         "namaRuangan": "Ruang Arsip",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 10,
@@ -15363,8 +14664,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.1.xx",
         "namaRuangan": "Pintu Khusus Pegawai/Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 11,
@@ -15374,8 +14674,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "001.1",
         "namaRuangan": "Lift Sebelah Utara",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 12,
@@ -15385,8 +14684,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "001.2.02",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 13,
@@ -15396,8 +14694,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "001.2.03",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 14,
@@ -15407,8 +14704,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "001.2.04",
         "namaRuangan": "Toilet Disabilitas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 15,
@@ -15418,8 +14714,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "001.2.05",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 16,
@@ -15429,8 +14724,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "001.2.06",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 17,
@@ -15440,8 +14734,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "001.2.08",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 18,
@@ -15451,8 +14744,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "001.2.09",
         "namaRuangan": "Ruang Wudhu Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 19,
@@ -15462,8 +14754,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "001.2.10",
         "namaRuangan": "Ruang Wudhu Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 20,
@@ -15473,8 +14764,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "001.2.12",
         "namaRuangan": "Ruang Guru Besar",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 21,
@@ -15484,8 +14774,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.2.xx",
         "namaRuangan": "Ruang BKD",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 22,
@@ -15495,8 +14784,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.2.xx",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 23,
@@ -15506,8 +14794,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "001.2",
         "namaRuangan": "Lift Sebelah Utara",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 24,
@@ -15517,8 +14804,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "001.3.01",
         "namaRuangan": "Ruang Aula A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 25,
@@ -15528,8 +14814,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "001.3.03",
         "namaRuangan": "Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 26,
@@ -15539,8 +14824,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "001.3.04",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 27,
@@ -15550,8 +14834,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "001.3.05",
         "namaRuangan": "Toilet Disabilitas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 28,
@@ -15561,8 +14844,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "001.3.06",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 29,
@@ -15572,8 +14854,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "001.3.07",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 30,
@@ -15583,8 +14864,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "001.3.10",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 31,
@@ -15594,8 +14874,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "001.3.12",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 32,
@@ -15605,8 +14884,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "001.3.13",
         "namaRuangan": "Ruang Aula D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 33,
@@ -15616,8 +14894,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.3.xx",
         "namaRuangan": "Aula B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 34,
@@ -15627,8 +14904,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.3.xx",
         "namaRuangan": "Aula C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 35,
@@ -15638,8 +14914,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "001.3.xx",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 36,
@@ -15649,8 +14924,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "001.3",
         "namaRuangan": "Hall",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 37,
@@ -15660,8 +14934,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "001.3",
         "namaRuangan": "Lift Sebelah Selatan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 38,
@@ -15671,8 +14944,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "001.4",
         "namaRuangan": "Roof Top",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -15680,7 +14952,6 @@ export const dataGedung = {
     "kodeGedung": "002",
     "namaGedung": "Gedung Matematika",
     "namaSingkat": "Matematika",
-    "fakultas": "FMIPA",
     "sheetName": "002 Matematika",
     "totalLantai": 8,
     "daftarLantai": [
@@ -15704,8 +14975,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.1.01",
         "namaRuangan": "Ruang Administrasi Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 40,
@@ -15715,8 +14985,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.1.02",
         "namaRuangan": "Ruang Tunggu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 41,
@@ -15726,8 +14995,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.1.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 42,
@@ -15737,8 +15005,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.1.04",
         "namaRuangan": "Kamar Mandi Perempuan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 43,
@@ -15748,8 +15015,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.1.05",
         "namaRuangan": "Kamar Mandi Laki-laki",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 44,
@@ -15759,8 +15025,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.1.06",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 45,
@@ -15770,8 +15035,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.1.07",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 46,
@@ -15781,8 +15045,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.1.08",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 47,
@@ -15792,8 +15055,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.1.09",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 48,
@@ -15803,8 +15065,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.1.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 49,
@@ -15814,8 +15075,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.1.11",
         "namaRuangan": "Ruang Ketua Kaprodi Matematika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 50,
@@ -15825,8 +15085,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.1.12",
         "namaRuangan": "Ruang Ketua Pendidikan Matematika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 51,
@@ -15836,8 +15095,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "002.1.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 52,
@@ -15847,8 +15105,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "002.1.14",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 53,
@@ -15858,8 +15115,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.2.01",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 54,
@@ -15869,8 +15125,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.2.02",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 55,
@@ -15880,8 +15135,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.2.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 56,
@@ -15891,8 +15145,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.2.04",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 57,
@@ -15902,8 +15155,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.2.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 58,
@@ -15913,8 +15165,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.2.06",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 59,
@@ -15924,8 +15175,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.2.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 60,
@@ -15935,8 +15185,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.2.08",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 61,
@@ -15946,8 +15195,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.2.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 62,
@@ -15957,8 +15205,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.2.10",
         "namaRuangan": "Ruang Akreditasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 63,
@@ -15968,8 +15215,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.3.01",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 64,
@@ -15979,8 +15225,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.3.02",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 65,
@@ -15990,8 +15235,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.3.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 66,
@@ -16001,8 +15245,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.3.04",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 67,
@@ -16012,8 +15255,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.3.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 68,
@@ -16023,8 +15265,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.3.06",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 69,
@@ -16034,8 +15275,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.3.07",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 70,
@@ -16045,8 +15285,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.3.08",
         "namaRuangan": "Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 71,
@@ -16056,8 +15295,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.3.09",
         "namaRuangan": "Ruang Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 72,
@@ -16067,8 +15305,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.3.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 73,
@@ -16078,8 +15315,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.3.11",
         "namaRuangan": "Ruang Ujian",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 74,
@@ -16089,8 +15325,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.3.12",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 75,
@@ -16100,8 +15335,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "002.3.13",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 76,
@@ -16111,8 +15345,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.4.01",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 77,
@@ -16122,8 +15355,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.4.02",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 78,
@@ -16133,8 +15365,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.4.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 79,
@@ -16144,8 +15375,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.4.04",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 80,
@@ -16155,8 +15385,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.4.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 81,
@@ -16166,8 +15395,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.4.06",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 82,
@@ -16177,8 +15405,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.4.07",
         "namaRuangan": "Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 83,
@@ -16188,8 +15415,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.4.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 84,
@@ -16199,8 +15425,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.4.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 85,
@@ -16210,8 +15435,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.4.10",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 86,
@@ -16221,8 +15445,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.4.11",
         "namaRuangan": "Ruang Penguji",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 87,
@@ -16232,8 +15455,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.4.12",
         "namaRuangan": "Ruang Mikroteaching",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 88,
@@ -16243,8 +15465,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "002.4.13",
         "namaRuangan": "Ruang Microteaching",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 89,
@@ -16254,8 +15475,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "002.4.14",
         "namaRuangan": "Ruang Penguji",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 90,
@@ -16265,8 +15485,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "002.4.15",
         "namaRuangan": "Ruang Penguji",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 91,
@@ -16276,8 +15495,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "002.4.16",
         "namaRuangan": "Ruang Microteaching",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 92,
@@ -16287,8 +15505,7 @@ export const dataGedung = {
         "ruangan": 17,
         "kodeRuangan": "002.4.17",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 93,
@@ -16298,8 +15515,7 @@ export const dataGedung = {
         "ruangan": 18,
         "kodeRuangan": "002.4.18",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 94,
@@ -16309,8 +15525,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.5.01",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 95,
@@ -16320,8 +15535,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.5.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 96,
@@ -16331,8 +15545,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.5.03",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 97,
@@ -16342,8 +15555,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.5.04",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 98,
@@ -16353,8 +15565,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.5.05",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 99,
@@ -16364,8 +15575,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.5.06",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 100,
@@ -16375,8 +15585,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.5.07",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 101,
@@ -16386,8 +15595,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.5.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 102,
@@ -16397,8 +15605,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.5.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 103,
@@ -16408,8 +15615,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.5.10",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 104,
@@ -16419,8 +15625,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.5.11",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 105,
@@ -16430,8 +15635,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.5.12",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 106,
@@ -16441,8 +15645,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "002.5.13",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 107,
@@ -16452,8 +15655,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.6.01",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 108,
@@ -16463,8 +15665,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.6.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 109,
@@ -16474,8 +15675,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.6.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 110,
@@ -16485,8 +15685,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.6.04",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 111,
@@ -16496,8 +15695,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.6.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 112,
@@ -16507,8 +15705,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.6.06",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 113,
@@ -16518,8 +15715,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.6.07",
         "namaRuangan": "Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 114,
@@ -16529,8 +15725,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.6.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 115,
@@ -16540,8 +15735,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.6.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 116,
@@ -16551,8 +15745,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.6.10",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 117,
@@ -16562,8 +15755,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.6.11",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 118,
@@ -16573,8 +15765,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.6.12",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 119,
@@ -16584,8 +15775,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "002.6.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 120,
@@ -16595,8 +15785,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "002.6.14",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 121,
@@ -16606,8 +15795,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.7.01",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 122,
@@ -16617,8 +15805,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.7.02",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 123,
@@ -16628,8 +15815,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "002.7.03",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 124,
@@ -16639,8 +15825,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "002.7.04",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 125,
@@ -16650,8 +15835,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "002.7.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 126,
@@ -16661,8 +15845,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "002.7.06",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 127,
@@ -16672,8 +15855,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "002.7.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 128,
@@ -16683,8 +15865,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "002.7.08",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 129,
@@ -16694,8 +15875,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "002.7.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 130,
@@ -16705,8 +15885,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "002.7.10",
         "namaRuangan": "Ruang Baca",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 131,
@@ -16716,8 +15895,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "002.7.11",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 132,
@@ -16727,8 +15905,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "002.7.12",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 133,
@@ -16738,8 +15915,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "002.8.01",
         "namaRuangan": "Ruang Himpunan Mahasiswa Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 134,
@@ -16749,8 +15925,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "002.8.02",
         "namaRuangan": "Koridor (ditutup)",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 135,
@@ -16760,8 +15935,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "002.8.14",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 136,
@@ -16771,8 +15945,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "002.8.15",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -16780,7 +15953,6 @@ export const dataGedung = {
     "kodeGedung": "003",
     "namaGedung": "Gedung Kimia",
     "namaSingkat": "Kimia",
-    "fakultas": "FMIPA",
     "sheetName": "003 Kimia",
     "totalLantai": 10,
     "daftarLantai": [
@@ -16806,8 +15978,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.1.01",
         "namaRuangan": "Ruang Administrasi Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 138,
@@ -16817,8 +15988,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.1.02",
         "namaRuangan": "Ruang Tunggu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 139,
@@ -16828,8 +15998,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.1.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 140,
@@ -16839,8 +16008,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.1.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 141,
@@ -16850,8 +16018,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.1.05",
         "namaRuangan": "Toilet Dosen A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 142,
@@ -16861,8 +16028,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.1.06",
         "namaRuangan": "Toilet Dosen B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 143,
@@ -16872,8 +16038,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.1.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 144,
@@ -16883,8 +16048,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.1.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 145,
@@ -16894,8 +16058,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.1.09",
         "namaRuangan": "Ruang Control",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 146,
@@ -16905,8 +16068,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.1.10",
         "namaRuangan": "Ruang Kepala Lab Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 147,
@@ -16916,8 +16078,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "003.1.11",
         "namaRuangan": "Ruang Ketua Prodi Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 148,
@@ -16927,8 +16088,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "003.1.12",
         "namaRuangan": "Ruang Ketua Prodi Pendidikan Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 149,
@@ -16938,8 +16098,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "003.1.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 150,
@@ -16949,8 +16108,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "003.1.14",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 151,
@@ -16960,8 +16118,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "003.1.15",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 152,
@@ -16971,8 +16128,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.1",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 153,
@@ -16982,8 +16138,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.2.01",
         "namaRuangan": "Ruang Penguji A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 154,
@@ -16993,8 +16148,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.2.02",
         "namaRuangan": "Ruang Micro Teaching A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 155,
@@ -17004,8 +16158,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.2.03",
         "namaRuangan": "Ruang Mikroteaching B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 156,
@@ -17015,8 +16168,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.2.04",
         "namaRuangan": "Ruang Penguji B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 157,
@@ -17026,8 +16178,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.2.05",
         "namaRuangan": "Ruang Penguji C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 158,
@@ -17037,8 +16188,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.2.06",
         "namaRuangan": "Ruang Microteaching C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 159,
@@ -17048,8 +16198,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.2.07",
         "namaRuangan": "Ruang Ketua Prodi S2 Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 160,
@@ -17059,8 +16208,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.2.08",
         "namaRuangan": "Ruang Ketua Prodi S2 Pendidikan Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 161,
@@ -17070,8 +16218,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.2.09",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 162,
@@ -17081,8 +16228,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.2.10",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 163,
@@ -17092,8 +16238,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "003.2.11",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 164,
@@ -17103,8 +16248,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "003.2.12",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 165,
@@ -17114,8 +16258,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "003.2.13",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 166,
@@ -17125,8 +16268,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "003.2.14",
         "namaRuangan": "Ruang Rapat Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 167,
@@ -17136,8 +16278,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "003.2.15",
         "namaRuangan": "Ruang Penguji D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 168,
@@ -17147,8 +16288,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "003.2.16",
         "namaRuangan": "Ruang Microteaching D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 169,
@@ -17158,8 +16298,7 @@ export const dataGedung = {
         "ruangan": 17,
         "kodeRuangan": "003.2.17",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 170,
@@ -17169,8 +16308,7 @@ export const dataGedung = {
         "ruangan": 18,
         "kodeRuangan": "003.2.18",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 171,
@@ -17180,8 +16318,7 @@ export const dataGedung = {
         "ruangan": 19,
         "kodeRuangan": "003.2.19",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 172,
@@ -17191,8 +16328,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.2",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 173,
@@ -17202,8 +16338,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.3.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 174,
@@ -17213,8 +16348,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.3.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 175,
@@ -17224,8 +16358,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.3.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 176,
@@ -17235,8 +16368,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.3.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 177,
@@ -17246,8 +16378,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.3.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 178,
@@ -17257,8 +16388,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.3.07",
         "namaRuangan": "Toilet Difabel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 179,
@@ -17268,8 +16398,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.3.08",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 180,
@@ -17279,8 +16408,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.3.09",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 181,
@@ -17290,8 +16418,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.3.10",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 182,
@@ -17301,8 +16428,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "003.3.11",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 183,
@@ -17312,8 +16438,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.3",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 184,
@@ -17323,8 +16448,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.4.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 185,
@@ -17334,8 +16458,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.4.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 186,
@@ -17345,8 +16468,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.4.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 187,
@@ -17356,8 +16478,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.4.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 188,
@@ -17367,8 +16488,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.4.05",
         "namaRuangan": "Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 189,
@@ -17378,8 +16498,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.4.06",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 190,
@@ -17389,8 +16508,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.4.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 191,
@@ -17400,8 +16518,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.4.08",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 192,
@@ -17411,8 +16528,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.4.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 193,
@@ -17422,8 +16538,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.4.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 194,
@@ -17433,8 +16548,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.4",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 195,
@@ -17444,8 +16558,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.4",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 196,
@@ -17455,8 +16568,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.5.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 197,
@@ -17466,8 +16578,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.5.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 198,
@@ -17477,8 +16588,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.5.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 199,
@@ -17488,8 +16598,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.5.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 200,
@@ -17499,8 +16608,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.5.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 201,
@@ -17510,8 +16618,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.5.06",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 202,
@@ -17521,8 +16628,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.5.07",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 203,
@@ -17532,8 +16638,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.5.08",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 204,
@@ -17543,8 +16648,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.5.09",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 205,
@@ -17554,8 +16658,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.5.10",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 206,
@@ -17565,8 +16668,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "003.5.11",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 207,
@@ -17576,8 +16678,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.5",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 208,
@@ -17587,8 +16688,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.6.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 209,
@@ -17598,8 +16698,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.6.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 210,
@@ -17609,8 +16708,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.6.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 211,
@@ -17620,8 +16718,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.6.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 212,
@@ -17631,8 +16728,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.6.05",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 213,
@@ -17642,8 +16738,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.6.06",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 214,
@@ -17653,8 +16748,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.6.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 215,
@@ -17664,8 +16758,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.6.08",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 216,
@@ -17675,8 +16768,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.6.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 217,
@@ -17686,8 +16778,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.6.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 218,
@@ -17697,8 +16788,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.6",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 219,
@@ -17708,8 +16798,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.7.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 220,
@@ -17719,8 +16808,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.7.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 221,
@@ -17730,8 +16818,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.7.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 222,
@@ -17741,8 +16828,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.7.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 223,
@@ -17752,8 +16838,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.7.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 224,
@@ -17763,8 +16848,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.7.06",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 225,
@@ -17774,8 +16858,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "003.7.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 226,
@@ -17785,8 +16868,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "003.7.08",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 227,
@@ -17796,8 +16878,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "003.7.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 228,
@@ -17807,8 +16888,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "003.7.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 229,
@@ -17818,8 +16898,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "003.7.xx",
         "namaRuangan": "Ruang Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 230,
@@ -17829,8 +16908,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.7",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 231,
@@ -17840,8 +16918,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.8.01",
         "namaRuangan": "Ruang Diskusi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 232,
@@ -17851,8 +16928,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.8.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 233,
@@ -17862,8 +16938,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.8.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 234,
@@ -17873,8 +16948,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.8.04",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 235,
@@ -17884,8 +16958,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.8.05",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 236,
@@ -17895,8 +16968,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.8",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 237,
@@ -17906,8 +16978,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.9.01",
         "namaRuangan": "Ruang Diskusi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 238,
@@ -17917,8 +16988,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.9.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 239,
@@ -17928,8 +16998,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.9.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 240,
@@ -17939,8 +17008,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.9.04",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 241,
@@ -17950,8 +17018,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.9.05",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 242,
@@ -17961,8 +17028,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.9",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 243,
@@ -17972,8 +17038,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "003.10.01",
         "namaRuangan": "Ruang Komunitas Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 244,
@@ -17983,8 +17048,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "003.10.02",
         "namaRuangan": "Ruang Pre Function",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 245,
@@ -17994,8 +17058,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "003.10.03",
         "namaRuangan": "Ruang Serbaguna",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 246,
@@ -18005,8 +17068,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "003.10.04",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 247,
@@ -18016,8 +17078,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "003.10.05",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 248,
@@ -18027,8 +17088,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "003.10.06",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 249,
@@ -18038,8 +17098,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "003.10",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -18047,7 +17106,6 @@ export const dataGedung = {
     "kodeGedung": "004",
     "namaGedung": "Gedung Fisika",
     "namaSingkat": "Fisika",
-    "fakultas": "FMIPA",
     "sheetName": "004 Fisika",
     "totalLantai": 8,
     "daftarLantai": [
@@ -18071,8 +17129,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.1.01",
         "namaRuangan": "Ruang Administrasi Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 251,
@@ -18082,8 +17139,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.1.02",
         "namaRuangan": "Ruang Tunggu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 252,
@@ -18093,8 +17149,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.1.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 253,
@@ -18104,8 +17159,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.1.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 254,
@@ -18115,8 +17169,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.1.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 255,
@@ -18126,8 +17179,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.1.06",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 256,
@@ -18137,8 +17189,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.1.07",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 257,
@@ -18148,8 +17199,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.1.08",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 258,
@@ -18159,8 +17209,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.1.09",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 259,
@@ -18170,8 +17219,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.1.10",
         "namaRuangan": "Ruang Rapat Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 260,
@@ -18181,8 +17229,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.1.11",
         "namaRuangan": "Ruang Kepala Prodi Pendidikan Fisika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 261,
@@ -18192,8 +17239,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.1.12",
         "namaRuangan": "Ruang Kepala Prodi Fisika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 262,
@@ -18203,8 +17249,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "004.1.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 263,
@@ -18214,8 +17259,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "004.1.14",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 264,
@@ -18225,8 +17269,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.2.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 265,
@@ -18236,8 +17279,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.2.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 266,
@@ -18247,8 +17289,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.2.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 267,
@@ -18258,8 +17299,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.2.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 268,
@@ -18269,8 +17309,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.2.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 269,
@@ -18280,8 +17319,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.2.06",
         "namaRuangan": "Toilet Difable",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 270,
@@ -18291,8 +17329,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.2.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 271,
@@ -18302,8 +17339,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.2.08",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 272,
@@ -18313,8 +17349,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.2.09",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 273,
@@ -18324,8 +17359,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.2.10",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 274,
@@ -18335,8 +17369,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.2.11",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 275,
@@ -18346,8 +17379,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.3.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 276,
@@ -18357,8 +17389,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.3.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 277,
@@ -18368,8 +17399,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.3.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 278,
@@ -18379,8 +17409,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.3.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 279,
@@ -18390,8 +17419,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.3.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 280,
@@ -18401,8 +17429,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.3.06",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 281,
@@ -18412,8 +17439,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.3.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 282,
@@ -18423,8 +17449,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.3.08",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 283,
@@ -18434,8 +17459,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.3.09",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 284,
@@ -18445,8 +17469,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.3.10",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 285,
@@ -18456,8 +17479,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.3.11",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 286,
@@ -18467,8 +17489,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.3.12",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 287,
@@ -18478,8 +17499,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.4.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 288,
@@ -18489,8 +17509,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.4.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 289,
@@ -18500,8 +17519,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.4.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 290,
@@ -18511,8 +17529,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.4.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 291,
@@ -18522,8 +17539,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.4.06",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 292,
@@ -18533,8 +17549,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.4.07",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 293,
@@ -18544,8 +17559,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.4.08",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 294,
@@ -18555,8 +17569,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.4.09",
         "namaRuangan": "Ruang Penguji A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 295,
@@ -18566,8 +17579,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.4.10",
         "namaRuangan": "Ruang Micro Teaching A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 296,
@@ -18577,8 +17589,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.4.11",
         "namaRuangan": "Ruang Micro Teaching B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 297,
@@ -18588,8 +17599,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.4.12",
         "namaRuangan": "Ruang Penguji B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 298,
@@ -18599,8 +17609,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "004.4.13",
         "namaRuangan": "Ruang Penguji C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 299,
@@ -18610,8 +17619,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "004.4.14",
         "namaRuangan": "Ruang Microteaching C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 300,
@@ -18621,8 +17629,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "004.4.15",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 301,
@@ -18632,8 +17639,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "004.4.16",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 302,
@@ -18643,8 +17649,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.5.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 303,
@@ -18654,8 +17659,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.5.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 304,
@@ -18665,8 +17669,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.5.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 305,
@@ -18676,8 +17679,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.5.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 306,
@@ -18687,8 +17689,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.5.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 307,
@@ -18698,8 +17699,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.5.06",
         "namaRuangan": "Ruang Control",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 308,
@@ -18709,8 +17709,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.5.07",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 309,
@@ -18720,8 +17719,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.5.08",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 310,
@@ -18731,8 +17729,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.5.09",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 311,
@@ -18742,8 +17739,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.5.10",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 312,
@@ -18753,8 +17749,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.5.11",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 313,
@@ -18764,8 +17759,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.5.12",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 314,
@@ -18775,8 +17769,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.6.01",
         "namaRuangan": "Ruang Dosen A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 315,
@@ -18786,8 +17779,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.6.02",
         "namaRuangan": "Ruang Dosen B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 316,
@@ -18797,8 +17789,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.6.03",
         "namaRuangan": "Ruang Dosen C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 317,
@@ -18808,8 +17799,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.6.04",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 318,
@@ -18819,8 +17809,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.6.05",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 319,
@@ -18830,8 +17819,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.6.06",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 320,
@@ -18841,8 +17829,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.6.07",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 321,
@@ -18852,8 +17839,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.6.08",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 322,
@@ -18863,8 +17849,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.6.09",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 323,
@@ -18874,8 +17859,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.6.10",
         "namaRuangan": "Ruang Dosen D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 324,
@@ -18885,8 +17869,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.6.11",
         "namaRuangan": "Ruang Dosen E",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 325,
@@ -18896,8 +17879,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.6.12",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 326,
@@ -18907,8 +17889,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "004.6.13",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 327,
@@ -18918,8 +17899,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.7.01",
         "namaRuangan": "Ruang Dosen A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 328,
@@ -18929,8 +17909,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.7.02",
         "namaRuangan": "Ruang Dosen B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 329,
@@ -18940,8 +17919,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.7.03",
         "namaRuangan": "Ruang Dosen C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 330,
@@ -18951,8 +17929,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.7.04",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 331,
@@ -18962,8 +17939,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.7.05",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 332,
@@ -18973,8 +17949,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "004.7.06",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 333,
@@ -18984,8 +17959,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "004.7.07",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 334,
@@ -18995,8 +17969,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "004.7.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 335,
@@ -19006,8 +17979,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "004.7.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 336,
@@ -19017,8 +17989,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "004.7.10",
         "namaRuangan": "Toilet Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 337,
@@ -19028,8 +17999,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "004.7.11",
         "namaRuangan": "Ruang Dosen D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 338,
@@ -19039,8 +18009,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "004.7.12",
         "namaRuangan": "Ruang Dosen E",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 339,
@@ -19050,8 +18019,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "004.7.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 340,
@@ -19061,8 +18029,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "004.7.14",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 341,
@@ -19072,8 +18039,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "004.8.01",
         "namaRuangan": "Ruang Komunitas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 342,
@@ -19083,8 +18049,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "004.8.02",
         "namaRuangan": "Ruang Pre Function",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 343,
@@ -19094,8 +18059,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "004.8.03",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 344,
@@ -19105,8 +18069,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "004.8.04",
         "namaRuangan": "Ruang Serbaguna",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 345,
@@ -19116,8 +18079,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "004.8.05",
         "namaRuangan": "Lift",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -19125,7 +18087,6 @@ export const dataGedung = {
     "kodeGedung": "005",
     "namaGedung": "Gedung Biologi",
     "namaSingkat": "Biologi",
-    "fakultas": "FMIPA",
     "sheetName": "005 Biologi",
     "totalLantai": 10,
     "daftarLantai": [
@@ -19151,8 +18112,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.1.01",
         "namaRuangan": "Ruang Administrasi Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 347,
@@ -19162,8 +18122,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.1.02",
         "namaRuangan": "Ruang Tunggu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 348,
@@ -19173,8 +18132,7 @@ export const dataGedung = {
         "ruangan": "02.1",
         "kodeRuangan": "005.1.02.1",
         "namaRuangan": "Ruang Sekretaris Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 349,
@@ -19184,8 +18142,7 @@ export const dataGedung = {
         "ruangan": "02.2",
         "kodeRuangan": "005.1.02.2",
         "namaRuangan": "Ruang Ketua Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 350,
@@ -19195,8 +18152,7 @@ export const dataGedung = {
         "ruangan": "02.3",
         "kodeRuangan": "005.1.02.3",
         "namaRuangan": "Ruang Rapat Fungsionaris",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 351,
@@ -19206,8 +18162,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.1.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 352,
@@ -19217,8 +18172,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.1.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 353,
@@ -19228,8 +18182,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.1.05",
         "namaRuangan": "Toilet Dosen A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 354,
@@ -19239,8 +18192,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "005.1.06",
         "namaRuangan": "Toilet Dosen B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 355,
@@ -19250,8 +18202,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.1.07",
         "namaRuangan": "Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 356,
@@ -19261,8 +18212,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.1.08",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 357,
@@ -19272,8 +18222,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.1.09",
         "namaRuangan": "Ruang Control",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 358,
@@ -19283,8 +18232,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.1.10",
         "namaRuangan": "Ruang Kaprodi Pendidikan Biologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 359,
@@ -19294,8 +18242,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "005.1.11",
         "namaRuangan": "Ruang Kaprodi Pendidikan IPA",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 360,
@@ -19305,8 +18252,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "005.1.12",
         "namaRuangan": "Ruang Kaprodi Biologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 361,
@@ -19316,8 +18262,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "005.1.13",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 362,
@@ -19327,8 +18272,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "005.1.14",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 363,
@@ -19338,8 +18282,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "005.1.15",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 364,
@@ -19349,8 +18292,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.2.01",
         "namaRuangan": "Ruang Penguji A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 365,
@@ -19360,8 +18302,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.2.02",
         "namaRuangan": "Ruang Mikroteaching A",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 366,
@@ -19371,8 +18312,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.2.03",
         "namaRuangan": "Ruang Mikroteaching B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 367,
@@ -19382,8 +18322,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.2.04",
         "namaRuangan": "Ruang Penguji B",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 368,
@@ -19393,8 +18332,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.2.05",
         "namaRuangan": "Ruang Penguji C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 369,
@@ -19404,8 +18342,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "005.2.06",
         "namaRuangan": "Mikroteaching C",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 370,
@@ -19415,8 +18352,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.2.07",
         "namaRuangan": "Ruang Kaprodi S2 Pendidikan Biologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 371,
@@ -19426,8 +18362,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.2.08",
         "namaRuangan": "Ruang Baca",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 372,
@@ -19437,8 +18372,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.2.09",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 373,
@@ -19448,8 +18382,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.2.10",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 374,
@@ -19459,8 +18392,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "005.2.11",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 375,
@@ -19470,8 +18402,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "005.2.12",
         "namaRuangan": "Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 376,
@@ -19481,8 +18412,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "005.2.14",
         "namaRuangan": "Ruang Rapat Jurusan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 377,
@@ -19492,8 +18422,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "005.2.15",
         "namaRuangan": "Ruang Penguji D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 378,
@@ -19503,8 +18432,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "005.2.16",
         "namaRuangan": "Ruang Mikroteaching D",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 379,
@@ -19514,8 +18442,7 @@ export const dataGedung = {
         "ruangan": 17,
         "kodeRuangan": "005.2.17",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 380,
@@ -19525,8 +18452,7 @@ export const dataGedung = {
         "ruangan": 18,
         "kodeRuangan": "005.2.18",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 381,
@@ -19536,8 +18462,7 @@ export const dataGedung = {
         "ruangan": 19,
         "kodeRuangan": "005.2.19",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 382,
@@ -19547,8 +18472,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.3.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 383,
@@ -19558,8 +18482,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.3.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 384,
@@ -19569,8 +18492,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.3.03",
         "namaRuangan": "Toilet Cewek",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 385,
@@ -19580,8 +18502,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.3.04",
         "namaRuangan": "Toilet Cowok",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 386,
@@ -19591,8 +18512,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.3.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 387,
@@ -19602,8 +18522,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.3.07",
         "namaRuangan": "Toilet Difabel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 388,
@@ -19613,8 +18532,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.3.08",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 389,
@@ -19624,8 +18542,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.3.09",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 390,
@@ -19635,8 +18552,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.3.10",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 391,
@@ -19646,8 +18562,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "005.3.11",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 392,
@@ -19657,8 +18572,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.4.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 393,
@@ -19668,8 +18582,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.4.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 394,
@@ -19679,8 +18592,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.4.03",
         "namaRuangan": "Toilet Cewek",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 395,
@@ -19690,8 +18602,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.4.04",
         "namaRuangan": "Toilet Cowok",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 396,
@@ -19701,8 +18612,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.4.05",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 397,
@@ -19712,8 +18622,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "005.4.06",
         "namaRuangan": "Tempat Wudhu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 398,
@@ -19723,8 +18632,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.4.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 399,
@@ -19734,8 +18642,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.4.08",
         "namaRuangan": "Tangga Darurat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 400,
@@ -19745,8 +18652,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.4.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 401,
@@ -19756,8 +18662,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.4.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 402,
@@ -19767,8 +18672,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.5.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 403,
@@ -19778,8 +18682,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.5.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 404,
@@ -19789,8 +18692,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.5.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 405,
@@ -19800,8 +18702,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.5.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 406,
@@ -19811,8 +18712,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.5.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 407,
@@ -19822,8 +18722,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.5.08",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 408,
@@ -19833,8 +18732,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.5.09",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 409,
@@ -19844,8 +18742,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.5.10",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 410,
@@ -19855,8 +18752,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "005.5.11",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 411,
@@ -19866,8 +18762,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.6.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 412,
@@ -19877,8 +18772,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.6.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 413,
@@ -19888,8 +18782,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.6.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 414,
@@ -19899,8 +18792,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.6.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 415,
@@ -19910,8 +18802,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "005.6.06",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 416,
@@ -19921,8 +18812,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.6.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 417,
@@ -19932,8 +18822,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.6.08",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 418,
@@ -19943,8 +18832,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.6.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 419,
@@ -19954,8 +18842,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.6.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 420,
@@ -19965,8 +18852,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.7.01",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 421,
@@ -19976,8 +18862,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.7.02",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 422,
@@ -19987,8 +18872,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.7.03",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 423,
@@ -19998,8 +18882,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.7.04",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 424,
@@ -20009,8 +18892,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.7.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 425,
@@ -20020,8 +18902,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "005.7.07",
         "namaRuangan": "Ruang Kelas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 426,
@@ -20031,8 +18912,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "005.7.08",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 427,
@@ -20042,8 +18922,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "005.7.09",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 428,
@@ -20053,8 +18932,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "005.7.10",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 429,
@@ -20064,8 +18942,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.8.01",
         "namaRuangan": "Ruang Diskusi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 430,
@@ -20075,8 +18952,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.8.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 431,
@@ -20086,8 +18962,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.8.03",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 432,
@@ -20097,8 +18972,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.8.04",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 433,
@@ -20108,8 +18982,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.8.05",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 434,
@@ -20119,8 +18992,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.9.01",
         "namaRuangan": "Ruang Diskusi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 435,
@@ -20130,8 +19002,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.9.02",
         "namaRuangan": "Ruang Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 436,
@@ -20141,8 +19012,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.9.03",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 437,
@@ -20152,8 +19022,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.9.04",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 438,
@@ -20163,8 +19032,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.9.05",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 439,
@@ -20174,8 +19042,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "005.10.01",
         "namaRuangan": "Ruang Komunitas Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 440,
@@ -20185,8 +19052,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "005.10.02",
         "namaRuangan": "Ruang Pre Function",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 441,
@@ -20196,8 +19062,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "005.10.03",
         "namaRuangan": "Ruang Serbaguna",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 442,
@@ -20207,8 +19072,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "005.10.04",
         "namaRuangan": "Tangga",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 443,
@@ -20218,8 +19082,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "005.10.05",
         "namaRuangan": "Lift Mahasiswa",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 444,
@@ -20229,8 +19092,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "005.10.06",
         "namaRuangan": "Lift Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -20238,7 +19100,6 @@ export const dataGedung = {
     "kodeGedung": "006",
     "namaGedung": "Gedung Bilingual",
     "namaSingkat": "Bilingual",
-    "fakultas": "FMIPA",
     "sheetName": "006 Bilingual",
     "totalLantai": 2,
     "daftarLantai": [
@@ -20256,8 +19117,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "006.1.01 A",
         "namaRuangan": "Ruang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 446,
@@ -20267,8 +19127,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "006.1.03",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 447,
@@ -20278,8 +19137,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "006.1.04",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 448,
@@ -20289,8 +19147,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "006.1.05",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 449,
@@ -20300,8 +19157,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "006.1.05",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 450,
@@ -20311,8 +19167,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "006.1.06",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 451,
@@ -20322,8 +19177,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "006.1.07",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 452,
@@ -20333,8 +19187,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "006.1.08",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 453,
@@ -20344,8 +19197,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "006.1.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 454,
@@ -20355,8 +19207,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "006.1.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 455,
@@ -20366,8 +19217,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "006.2.01 A",
         "namaRuangan": "Billing Office",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 456,
@@ -20377,8 +19227,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "006.2.02",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 457,
@@ -20388,8 +19237,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "006.2.03",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 458,
@@ -20399,8 +19247,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "006.2.04",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 459,
@@ -20410,8 +19257,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "006.2.04",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 460,
@@ -20421,8 +19267,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "006.2.05",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 461,
@@ -20432,8 +19277,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "006.2.06",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 462,
@@ -20443,8 +19287,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "006.2.07",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 463,
@@ -20454,8 +19297,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "006.2.08",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 464,
@@ -20465,8 +19307,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "006.2.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 465,
@@ -20476,8 +19317,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "006.2.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -20485,7 +19325,6 @@ export const dataGedung = {
     "kodeGedung": "007",
     "namaGedung": "Gedung Lab Kimia",
     "namaSingkat": "Lab Kimia",
-    "fakultas": "FMIPA",
     "sheetName": "007 Lab Kimia",
     "totalLantai": 3,
     "daftarLantai": [
@@ -20504,8 +19343,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "007.1.01",
         "namaRuangan": "Ruang Penelitian Kimia Fisika dan Anorganik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 467,
@@ -20515,8 +19353,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "007.1.02",
         "namaRuangan": "Ruang Praktikum Kimia Umum",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 468,
@@ -20526,8 +19363,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "007.1.03",
         "namaRuangan": "Ruang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 469,
@@ -20537,8 +19373,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "007.1.06",
         "namaRuangan": "Ruang Persiapan Lt. 1 dan Dapur",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 470,
@@ -20548,8 +19383,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "007.1.08",
         "namaRuangan": "Ruang Praktikum Kimia Umum",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 471,
@@ -20559,8 +19393,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "007.1.11",
         "namaRuangan": "Ruang Seminar Lab Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 472,
@@ -20570,8 +19403,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "007.1.14",
         "namaRuangan": "Ruang Penelitian",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 473,
@@ -20581,8 +19413,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "007.1.15",
         "namaRuangan": "Ruang Instrumen AAS",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 474,
@@ -20592,8 +19423,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "007.1.16",
         "namaRuangan": "Ruang Asisten Praktikum Kimia Umum",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 475,
@@ -20603,8 +19433,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "007.1.xx",
         "namaRuangan": "Ruang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 476,
@@ -20614,8 +19443,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "007.1",
         "namaRuangan": "Hall",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 477,
@@ -20625,8 +19453,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "007.2.01",
         "namaRuangan": "Ruang Praktikum Kimia Fisika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 478,
@@ -20636,8 +19463,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "007.2.02",
         "namaRuangan": "Ruang Penelitian Kimia Komputasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 479,
@@ -20647,8 +19473,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "007.2.03",
         "namaRuangan": "Ruang Praktikum Komputer",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 480,
@@ -20658,8 +19483,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "007.2.07",
         "namaRuangan": "Ruang Persiapan Lt. 2",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 481,
@@ -20669,8 +19493,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "007.2.10",
         "namaRuangan": "Ruang Praktikum Biokimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 482,
@@ -20680,8 +19503,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "007.2.11",
         "namaRuangan": "Ruang Kepala Laboratorium",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 483,
@@ -20691,8 +19513,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "007.2.12",
         "namaRuangan": "Ruang Praktikum Kimia Anorganik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 484,
@@ -20702,8 +19523,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "007.2.14",
         "namaRuangan": "Ruang Instrumen GC dan HAL",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 485,
@@ -20713,8 +19533,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "007.2.15",
         "namaRuangan": "Ruang Asisten Praktikum Kimia Fisika dan Anorganik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 486,
@@ -20724,8 +19543,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "007.2.16",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 487,
@@ -20735,8 +19553,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "007.2.xx",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 488,
@@ -20746,8 +19563,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "007.2",
         "namaRuangan": "Hall",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 489,
@@ -20757,8 +19573,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "007.3.01",
         "namaRuangan": "Ruang Praktikum Kimia Analitik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 490,
@@ -20768,8 +19583,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "007.3.02",
         "namaRuangan": "Ruang Penelitian Kimia Organik Bahan Alam",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 491,
@@ -20779,8 +19593,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "007.3.03",
         "namaRuangan": "Ruang Penelitian Biokimia Kimia Organik dan Kimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 492,
@@ -20790,8 +19603,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "007.3.06",
         "namaRuangan": "Ruang Asisten Praktikum Kimia Organik Biokimia dan Kimia Analitik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 493,
@@ -20801,8 +19613,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "007.3.07",
         "namaRuangan": "Ruang Instrumen UV-Vis Spektrofotometer",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 494,
@@ -20812,8 +19623,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "007.3.09",
         "namaRuangan": "Ruang Instrumen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 495,
@@ -20823,8 +19633,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "007.3.11",
         "namaRuangan": "Ruang Praktikum Kimia Organik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 496,
@@ -20834,8 +19643,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "007.3.14",
         "namaRuangan": "Ruang Persiapan Lt. 3",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 497,
@@ -20845,8 +19653,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "007.3.15",
         "namaRuangan": "Ruang Persiapan Mikrobiologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 498,
@@ -20856,8 +19663,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "007.3.xx",
         "namaRuangan": "Ruang Admin Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 499,
@@ -20867,8 +19673,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "007.3",
         "namaRuangan": "Hall",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -20876,7 +19681,6 @@ export const dataGedung = {
     "kodeGedung": "008",
     "namaGedung": "Gedung Lab Fisika",
     "namaSingkat": "Lab Fisika",
-    "fakultas": "FMIPA",
     "sheetName": "008 Lab Fisika",
     "totalLantai": 4,
     "daftarLantai": [
@@ -20896,8 +19700,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "008.1.01",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 501,
@@ -20907,8 +19710,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "008.1.02",
         "namaRuangan": "Ruang Rapat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 502,
@@ -20918,8 +19720,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "008.1.03",
         "namaRuangan": "Ruang Penelitian SEM",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 503,
@@ -20929,8 +19730,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "008.1.04",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 504,
@@ -20940,8 +19740,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "008.1.05",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 505,
@@ -20951,8 +19750,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "008.1.06",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 506,
@@ -20962,8 +19760,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "008.1.07",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 507,
@@ -20973,8 +19770,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "008.1.09",
         "namaRuangan": "Ruang Baca",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 508,
@@ -20984,8 +19780,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "008.1.10",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 509,
@@ -20995,8 +19790,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "008.1",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 510,
@@ -21006,8 +19800,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "008.2.01",
         "namaRuangan": "Laboratorium Listrik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 511,
@@ -21017,8 +19810,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "008.2.03",
         "namaRuangan": "Laboratorium Media Pembelajaran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 512,
@@ -21028,8 +19820,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "008.2.03",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 513,
@@ -21039,8 +19830,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "008.2.04",
         "namaRuangan": "Laboratorium Komputer",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 514,
@@ -21050,8 +19840,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "008.2.05",
         "namaRuangan": "Laboratorium Fisika Bumi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 515,
@@ -21061,8 +19850,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "008.2.06",
         "namaRuangan": "Laboratorium Instrumentasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 516,
@@ -21072,8 +19860,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "008.2.07",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 517,
@@ -21083,8 +19870,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "008.2.08",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 518,
@@ -21094,8 +19880,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "008.2.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 519,
@@ -21105,8 +19890,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "008.2.10",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 520,
@@ -21116,8 +19900,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "008.2.11",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 521,
@@ -21127,8 +19910,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "008.2.12",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 522,
@@ -21138,8 +19920,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "008.2.13",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 523,
@@ -21149,8 +19930,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "008.2",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 524,
@@ -21160,8 +19940,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "008.3.01",
         "namaRuangan": "Ruang Laboratorium Optik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 525,
@@ -21171,8 +19950,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "008.3.02",
         "namaRuangan": "Ruang Asisten Lab",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 526,
@@ -21182,8 +19960,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "008.3.03",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 527,
@@ -21193,8 +19970,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "008.3.04",
         "namaRuangan": "Laboratorium Fisika Umum",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 528,
@@ -21204,8 +19980,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "008.3.05",
         "namaRuangan": "Gudang Bahan Habis Pakai",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 529,
@@ -21215,8 +19990,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "008.3.06",
         "namaRuangan": "Toilet Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 530,
@@ -21226,8 +20000,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "008.3.07",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 531,
@@ -21237,8 +20010,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "008.3.08",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 532,
@@ -21248,8 +20020,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "008.3.09",
         "namaRuangan": "Toilet Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 533,
@@ -21259,8 +20030,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "008.3.11",
         "namaRuangan": "Mushola",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 534,
@@ -21270,8 +20040,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "008.3.12",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 535,
@@ -21281,8 +20050,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "008.3.xx",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 536,
@@ -21292,8 +20060,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "008.3",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 537,
@@ -21303,8 +20070,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "008.4.01",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 538,
@@ -21314,8 +20080,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "008.4.02",
         "namaRuangan": "Ground Tank",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 539,
@@ -21325,8 +20090,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "008.4.03",
         "namaRuangan": "Ruang Observasi Bintang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 540,
@@ -21336,8 +20100,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "008.4.04",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 541,
@@ -21347,8 +20110,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "008.4.05",
         "namaRuangan": "Toilet",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 542,
@@ -21358,8 +20120,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "008.4.06",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 543,
@@ -21369,8 +20130,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "008.4.07",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 544,
@@ -21380,8 +20140,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "008.4.08",
         "namaRuangan": "Hall Luar",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 545,
@@ -21391,8 +20150,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "008.4",
         "namaRuangan": "Koridor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -21400,7 +20158,6 @@ export const dataGedung = {
     "kodeGedung": "009",
     "namaGedung": "Gedung Lab Komputer",
     "namaSingkat": "Lab Komputer",
-    "fakultas": "FMIPA",
     "sheetName": "009 Lab Komputer",
     "totalLantai": 3,
     "daftarLantai": [
@@ -21419,8 +20176,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "009.1.01",
         "namaRuangan": "Lab Jaringan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 547,
@@ -21430,8 +20186,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "009.1.02",
         "namaRuangan": "Ruang HMJ",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 548,
@@ -21441,8 +20196,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "009.1.03",
         "namaRuangan": "Ruang Pusat Bisnis",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 549,
@@ -21452,8 +20206,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "009.1.04",
         "namaRuangan": "Ruang Riset dan Pengabdian Masyarakat",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 550,
@@ -21463,8 +20216,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "009.1.05",
         "namaRuangan": "Ruang Prodi Ilkom",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 551,
@@ -21474,8 +20226,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "009.1.06",
         "namaRuangan": "Ruang Pusat Kreativitas",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 552,
@@ -21485,8 +20236,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "009.1.07",
         "namaRuangan": "Kamar Mandi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 553,
@@ -21496,8 +20246,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "009.1.08",
         "namaRuangan": "Lab Multimedia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 554,
@@ -21507,8 +20256,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "009.2.01",
         "namaRuangan": "Lab Komputasi dan AI",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 555,
@@ -21518,8 +20266,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "009.2.02",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 556,
@@ -21529,8 +20276,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "009.2.03",
         "namaRuangan": "Ruang Kepala Lab",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 557,
@@ -21540,8 +20286,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "009.2.04",
         "namaRuangan": "Ruang Penelitian",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 558,
@@ -21551,8 +20296,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "009.2.05",
         "namaRuangan": "Ruang Administrasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 559,
@@ -21562,8 +20306,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "009.2.06",
         "namaRuangan": "Kamar Mandi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 560,
@@ -21573,8 +20316,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "009.2.07",
         "namaRuangan": "Lab Pemrograman dan Komputasi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 561,
@@ -21584,8 +20326,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "009.2.08",
         "namaRuangan": "Lab R.Listrik & Fisika Modern",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 562,
@@ -21595,8 +20336,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "009.3.01",
         "namaRuangan": "Lab Jaringan Komputer dan Rekayasa Lunak",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 563,
@@ -21606,8 +20346,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "009.3.02",
         "namaRuangan": "Lab Matematika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 564,
@@ -21617,8 +20356,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "009.3.03",
         "namaRuangan": "Gudang Inventaris",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 565,
@@ -21628,8 +20366,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "009.3.04",
         "namaRuangan": "Kamar Perpustakaan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 566,
@@ -21639,8 +20376,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "009.3.05",
         "namaRuangan": "Mushalla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 567,
@@ -21650,8 +20386,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "009.3.06",
         "namaRuangan": "Gudang Bahan 1",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 568,
@@ -21661,8 +20396,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "009.3.07",
         "namaRuangan": "Gudang Bahan 2",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 569,
@@ -21672,8 +20406,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "009.3.08",
         "namaRuangan": "Kamar Mandi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 570,
@@ -21683,8 +20416,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "009.3.09",
         "namaRuangan": "Ruang Multimedia dan Game Development",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -21692,7 +20424,6 @@ export const dataGedung = {
     "kodeGedung": "010",
     "namaGedung": "Gedung Lab Biologi",
     "namaSingkat": "Lab Biologi",
-    "fakultas": "FMIPA",
     "sheetName": "010 Lab Biologi",
     "totalLantai": 3,
     "daftarLantai": [
@@ -21711,8 +20442,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "010.1.01",
         "namaRuangan": "Lab Mikrobiologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 572,
@@ -21722,8 +20452,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "010.1.03",
         "namaRuangan": "Ruang Furnace",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 573,
@@ -21733,8 +20462,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "010.1.04",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 574,
@@ -21744,8 +20472,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "010.1.05",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 575,
@@ -21755,8 +20482,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "010.1.06",
         "namaRuangan": "Pantry",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 576,
@@ -21766,8 +20492,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "010.1.07",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 577,
@@ -21777,8 +20502,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "010.1.08",
         "namaRuangan": "Lab Biokimia",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 578,
@@ -21788,8 +20512,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "010.1",
         "namaRuangan": "Koridor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 579,
@@ -21799,8 +20522,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "010.2.01",
         "namaRuangan": "Lab Mikroteknik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 580,
@@ -21810,8 +20532,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "010.2.02",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 581,
@@ -21821,8 +20542,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "010.2.03",
         "namaRuangan": "Gudang Bahan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 582,
@@ -21832,8 +20552,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "010.2.04",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 583,
@@ -21843,8 +20562,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "010.2.05",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 584,
@@ -21854,8 +20572,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "010.2.06",
         "namaRuangan": "Gudang Bahan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 585,
@@ -21865,8 +20582,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "010.2.07",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 586,
@@ -21876,8 +20592,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "010.2.08",
         "namaRuangan": "Lab Struktur dan Perkembangan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 587,
@@ -21887,8 +20602,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "010.2",
         "namaRuangan": "Koridor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 588,
@@ -21898,8 +20612,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "010.3.01",
         "namaRuangan": "Lab Penelitian GCMS",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 589,
@@ -21909,8 +20622,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "010.3.02",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 590,
@@ -21920,8 +20632,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "010.3.04",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 591,
@@ -21931,8 +20642,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "010.3.05",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 592,
@@ -21942,8 +20652,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "010.3.06",
         "namaRuangan": "R. Perpustakaan Biologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 593,
@@ -21953,8 +20662,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "010.3.07",
         "namaRuangan": "Lab Komputer",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 594,
@@ -21964,8 +20672,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "010.3",
         "namaRuangan": "Koridor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -21973,7 +20680,6 @@ export const dataGedung = {
     "kodeGedung": "011",
     "namaGedung": "Gedung Lab Bio",
     "namaSingkat": "Lab Bio",
-    "fakultas": "FMIPA",
     "sheetName": "011 Lab Bio",
     "totalLantai": 4,
     "daftarLantai": [
@@ -21993,8 +20699,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "011.1.01",
         "namaRuangan": "Ruang Klinik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 596,
@@ -22004,8 +20709,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "011.1.02",
         "namaRuangan": "Lab Genetika",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 597,
@@ -22015,8 +20719,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "011.1.03",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 598,
@@ -22026,8 +20729,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "011.1.04",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 599,
@@ -22037,8 +20739,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "011.1.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 600,
@@ -22048,8 +20749,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.1.06",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 601,
@@ -22059,8 +20759,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.1.06",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 602,
@@ -22070,8 +20769,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "011.1.07",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 603,
@@ -22081,8 +20779,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "011.1.08",
         "namaRuangan": "Kamar Mandi Difabel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 604,
@@ -22092,8 +20789,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "011.1.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 605,
@@ -22103,8 +20799,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "011.1.10",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 606,
@@ -22114,8 +20809,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "011.1.11",
         "namaRuangan": "Lab Fisiologi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 607,
@@ -22125,8 +20819,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "011.1",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 608,
@@ -22136,8 +20829,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "011.2.01",
         "namaRuangan": "Ruang Kepala Lab",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 609,
@@ -22147,8 +20839,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "011.2.02",
         "namaRuangan": "Lab Biosistematik",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 610,
@@ -22158,8 +20849,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "011.2.03",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 611,
@@ -22169,8 +20859,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "011.2.04",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 612,
@@ -22180,8 +20869,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "011.2.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 613,
@@ -22191,8 +20879,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.2.06",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 614,
@@ -22202,8 +20889,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.2.06",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 615,
@@ -22213,8 +20899,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "011.2.07",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 616,
@@ -22224,8 +20909,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "011.2.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 617,
@@ -22235,8 +20919,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "011.2.10",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 618,
@@ -22246,8 +20929,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "011.2.11",
         "namaRuangan": "Lab Taksonomi Hewan Vertebrata",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 619,
@@ -22257,8 +20939,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "011.2",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 620,
@@ -22268,8 +20949,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "011.3.01",
         "namaRuangan": "Ruang Mikrofotografi",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 621,
@@ -22279,8 +20959,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "011.3.02",
         "namaRuangan": "Lab Kultur Jaringan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 622,
@@ -22290,8 +20969,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "011.3.03",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 623,
@@ -22301,8 +20979,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "011.3.04",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 624,
@@ -22312,8 +20989,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "011.3.05",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 625,
@@ -22323,8 +20999,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.3.06",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 626,
@@ -22334,8 +21009,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.3.06",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 627,
@@ -22345,8 +21019,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "011.3.07",
         "namaRuangan": "Kamar Mandi Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 628,
@@ -22356,8 +21029,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "011.3.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 629,
@@ -22367,8 +21039,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "011.3.10",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 630,
@@ -22378,8 +21049,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "011.3.11",
         "namaRuangan": "Lab Biologi Sel dan Molekuler",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 631,
@@ -22389,8 +21059,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "011.3",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 632,
@@ -22400,8 +21069,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "011.4.01",
         "namaRuangan": "Ruang Rapat Dosen",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 633,
@@ -22411,8 +21079,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "011.4.02",
         "namaRuangan": "Ruang Laboran",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 634,
@@ -22422,8 +21089,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "011.4.03",
         "namaRuangan": "Lab Biologi Umum",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 635,
@@ -22433,8 +21099,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "011.4.04",
         "namaRuangan": "Musholla",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 636,
@@ -22444,8 +21109,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "011.4.05",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 637,
@@ -22455,8 +21119,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.4.06",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 638,
@@ -22466,8 +21129,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "011.4.06",
         "namaRuangan": "Janitor",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 639,
@@ -22477,8 +21139,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "011.4.09",
         "namaRuangan": "Ruang Panel",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 640,
@@ -22488,8 +21149,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "011.4.09",
         "namaRuangan": "Lab IPA Terpadu",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 641,
@@ -22499,8 +21159,7 @@ export const dataGedung = {
         "ruangan": null,
         "kodeRuangan": "011.4",
         "namaRuangan": "Lobby",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -22508,7 +21167,6 @@ export const dataGedung = {
     "kodeGedung": "012",
     "namaGedung": "Gedung Bersama 12",
     "namaSingkat": "Bersama 12",
-    "fakultas": "FMIPA",
     "sheetName": "012 Bersama 12",
     "totalLantai": 2,
     "daftarLantai": [
@@ -22526,8 +21184,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "012.1.01",
         "namaRuangan": "Ruang Tanpa Nama",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 643,
@@ -22537,8 +21194,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "012.1.02",
         "namaRuangan": "Perpustakaan FMIPA",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 644,
@@ -22548,8 +21204,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "012.1.07",
         "namaRuangan": "Kantor Dekan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 645,
@@ -22559,8 +21214,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "012.1.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 646,
@@ -22570,8 +21224,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "012.1.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 647,
@@ -22581,8 +21234,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "012.1.11",
         "namaRuangan": "Perpustakaan FT",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 648,
@@ -22592,8 +21244,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "012.1.13",
         "namaRuangan": "Kantor Jurusan PKK",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 649,
@@ -22603,8 +21254,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "012.1.14",
         "namaRuangan": "Kantor Jurusan Mesin",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 650,
@@ -22614,8 +21264,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "012.1.15",
         "namaRuangan": "Kantor Wakil Dekan FT",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 651,
@@ -22625,8 +21274,7 @@ export const dataGedung = {
         "ruangan": 16,
         "kodeRuangan": "012.1.16",
         "namaRuangan": "Kantor Tata Usaha",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 652,
@@ -22636,8 +21284,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Kamar Mandi Pria",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 653,
@@ -22647,8 +21294,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Kamar Mandi Wanita",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 654,
@@ -22658,8 +21304,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Kamar Mandi Dekan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 655,
@@ -22669,8 +21314,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Gudang",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 656,
@@ -22680,8 +21324,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Toilet Khusus Wakil Dekan & Tenaga Kependidikan",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 657,
@@ -22691,8 +21334,7 @@ export const dataGedung = {
         "ruangan": "xx",
         "kodeRuangan": "012.1.xx",
         "namaRuangan": "Kantin",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 658,
@@ -22702,8 +21344,7 @@ export const dataGedung = {
         "ruangan": 1,
         "kodeRuangan": "012.2.01",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 659,
@@ -22713,8 +21354,7 @@ export const dataGedung = {
         "ruangan": 2,
         "kodeRuangan": "012.2.02",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 660,
@@ -22724,8 +21364,7 @@ export const dataGedung = {
         "ruangan": 3,
         "kodeRuangan": "012.2.03",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 661,
@@ -22735,8 +21374,7 @@ export const dataGedung = {
         "ruangan": 4,
         "kodeRuangan": "012.2.04",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 662,
@@ -22746,8 +21384,7 @@ export const dataGedung = {
         "ruangan": 5,
         "kodeRuangan": "012.2.05",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 663,
@@ -22757,8 +21394,7 @@ export const dataGedung = {
         "ruangan": 6,
         "kodeRuangan": "012.2.06",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 664,
@@ -22768,8 +21404,7 @@ export const dataGedung = {
         "ruangan": 7,
         "kodeRuangan": "012.2.07",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 665,
@@ -22779,8 +21414,7 @@ export const dataGedung = {
         "ruangan": 8,
         "kodeRuangan": "012.2.08",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 666,
@@ -22790,8 +21424,7 @@ export const dataGedung = {
         "ruangan": 9,
         "kodeRuangan": "012.2.09",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 667,
@@ -22801,8 +21434,7 @@ export const dataGedung = {
         "ruangan": 10,
         "kodeRuangan": "012.2.10",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 668,
@@ -22812,8 +21444,7 @@ export const dataGedung = {
         "ruangan": 11,
         "kodeRuangan": "012.2.11",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 669,
@@ -22823,8 +21454,7 @@ export const dataGedung = {
         "ruangan": 12,
         "kodeRuangan": "012.2.12",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 670,
@@ -22834,8 +21464,7 @@ export const dataGedung = {
         "ruangan": 13,
         "kodeRuangan": "012.2.13",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 671,
@@ -22845,8 +21474,7 @@ export const dataGedung = {
         "ruangan": 14,
         "kodeRuangan": "012.2.14",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       },
       {
         "id": 672,
@@ -22856,8 +21484,7 @@ export const dataGedung = {
         "ruangan": 15,
         "kodeRuangan": "012.2.15",
         "namaRuangan": "Ruang Kuliah",
-        "koordinat": null,
-        "fakultas": "FMIPA"
+        "koordinat": null
       }
     ]
   },
@@ -22865,7 +21492,6 @@ export const dataGedung = {
     "kodeGedung": "017",
     "namaGedung": "Gedung Gizi",
     "namaSingkat": "Gizi",
-    "fakultas": "FT",
     "sheetName": "FT",
     "totalLantai": 2,
     "daftarLantai": [
@@ -22877,7 +21503,6 @@ export const dataGedung = {
     "ruangan": [
       {
         "id": 673,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22888,7 +21513,6 @@ export const dataGedung = {
       },
       {
         "id": 674,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22899,7 +21523,6 @@ export const dataGedung = {
       },
       {
         "id": 675,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22910,7 +21533,6 @@ export const dataGedung = {
       },
       {
         "id": 676,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22921,7 +21543,6 @@ export const dataGedung = {
       },
       {
         "id": 677,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22932,7 +21553,6 @@ export const dataGedung = {
       },
       {
         "id": 678,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22943,7 +21563,6 @@ export const dataGedung = {
       },
       {
         "id": 679,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22954,7 +21573,6 @@ export const dataGedung = {
       },
       {
         "id": 680,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22965,7 +21583,6 @@ export const dataGedung = {
       },
       {
         "id": 681,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 1,
@@ -22976,7 +21593,6 @@ export const dataGedung = {
       },
       {
         "id": 682,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -22987,7 +21603,6 @@ export const dataGedung = {
       },
       {
         "id": 683,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -22998,7 +21613,6 @@ export const dataGedung = {
       },
       {
         "id": 684,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23009,7 +21623,6 @@ export const dataGedung = {
       },
       {
         "id": 685,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23020,7 +21633,6 @@ export const dataGedung = {
       },
       {
         "id": 686,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23031,7 +21643,6 @@ export const dataGedung = {
       },
       {
         "id": 687,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23042,7 +21653,6 @@ export const dataGedung = {
       },
       {
         "id": 688,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23053,7 +21663,6 @@ export const dataGedung = {
       },
       {
         "id": 689,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23064,7 +21673,6 @@ export const dataGedung = {
       },
       {
         "id": 690,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23075,7 +21683,6 @@ export const dataGedung = {
       },
       {
         "id": 691,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23086,7 +21693,6 @@ export const dataGedung = {
       },
       {
         "id": 692,
-        "fakultas": "FT",
         "kodeGedung": "017",
         "namaGedung": "Gedung Gizi",
         "lantai": 2,
@@ -23097,11 +21703,688 @@ export const dataGedung = {
       }
     ]
   },
+  "019": {
+    "kodeGedung": "019",
+    "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+    "namaSingkat": "Pendidikan Teknik Bangunan",
+    "sheetName": "FT",
+    "totalLantai": 5,
+    "daftarLantai": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "totalRuangan": 66,
+    "koordinat": null,
+    "ruangan": [
+      {
+        "id": 693,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 1,
+        "kodeRuangan": "019.1.01",
+        "namaRuangan": "Ruang Utama Lobby",
+        "koordinat": null
+      },
+      {
+        "id": 694,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 3,
+        "kodeRuangan": "019.1.03",
+        "namaRuangan": "Ruang Rapat",
+        "koordinat": null
+      },
+      {
+        "id": 695,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 12,
+        "kodeRuangan": "019.1.12",
+        "namaRuangan": "Selasar Darurat",
+        "koordinat": null
+      },
+      {
+        "id": 696,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 4,
+        "kodeRuangan": "019.1.04",
+        "namaRuangan": "Ruang Penanggung Jawab Gedung",
+        "koordinat": null
+      },
+      {
+        "id": 697,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 5,
+        "kodeRuangan": "019.1.05",
+        "namaRuangan": "Pantry",
+        "koordinat": null
+      },
+      {
+        "id": 698,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 8,
+        "kodeRuangan": "019.1.08",
+        "namaRuangan": "Janitor",
+        "koordinat": null
+      },
+      {
+        "id": 699,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 7,
+        "kodeRuangan": "019.1.07",
+        "namaRuangan": "Toilet Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 700,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 9,
+        "kodeRuangan": "019.1.09",
+        "namaRuangan": "Toilet Pria",
+        "koordinat": null
+      },
+      {
+        "id": 701,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 6,
+        "kodeRuangan": "019.1.06",
+        "namaRuangan": "Toilet Difabel",
+        "koordinat": null
+      },
+      {
+        "id": 702,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 10,
+        "kodeRuangan": "019.1.10",
+        "namaRuangan": "Laktasi",
+        "koordinat": null
+      },
+      {
+        "id": 703,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 1,
+        "ruangan": 11,
+        "kodeRuangan": "019.1.11",
+        "namaRuangan": "Ruang Panel",
+        "koordinat": null
+      },
+      {
+        "id": 704,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 13,
+        "kodeRuangan": "019.2.13",
+        "namaRuangan": "Ruang Server",
+        "koordinat": null
+      },
+      {
+        "id": 705,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 1,
+        "kodeRuangan": "019.2.01",
+        "namaRuangan": "Lobby",
+        "koordinat": null
+      },
+      {
+        "id": 706,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 16,
+        "kodeRuangan": "019.2.16",
+        "namaRuangan": "Mushola",
+        "koordinat": null
+      },
+      {
+        "id": 707,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 3,
+        "kodeRuangan": "019.2.03",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 708,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 12,
+        "kodeRuangan": "019.2.12",
+        "namaRuangan": "Gudang",
+        "koordinat": null
+      },
+      {
+        "id": 709,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 10,
+        "kodeRuangan": "019.2.10",
+        "namaRuangan": "Janitor",
+        "koordinat": null
+      },
+      {
+        "id": 710,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 9,
+        "kodeRuangan": "019.2.09",
+        "namaRuangan": "Toilet Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 711,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 11,
+        "kodeRuangan": "019.2.11",
+        "namaRuangan": "Toilet Pria",
+        "koordinat": null
+      },
+      {
+        "id": 712,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 8,
+        "kodeRuangan": "019.2.08",
+        "namaRuangan": "Toilet Difabel",
+        "koordinat": null
+      },
+      {
+        "id": 713,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 2,
+        "kodeRuangan": "019.2.02",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 714,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 4,
+        "kodeRuangan": "019.2.04",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 715,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 5,
+        "kodeRuangan": "019.2.05",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 716,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 6,
+        "kodeRuangan": "019.2.06",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 717,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 2,
+        "ruangan": 7,
+        "kodeRuangan": "019.2.07",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 718,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 1,
+        "kodeRuangan": "019.3.01",
+        "namaRuangan": "Lobby",
+        "koordinat": null
+      },
+      {
+        "id": 719,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 11,
+        "kodeRuangan": "019.3.11",
+        "namaRuangan": "Toilet Pria",
+        "koordinat": null
+      },
+      {
+        "id": 720,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 10,
+        "kodeRuangan": "019.3.10",
+        "namaRuangan": "Janitor",
+        "koordinat": null
+      },
+      {
+        "id": 721,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 9,
+        "kodeRuangan": "019.3.09",
+        "namaRuangan": "Toilet Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 722,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 8,
+        "kodeRuangan": "019.3.08",
+        "namaRuangan": "Toilet Difabel",
+        "koordinat": null
+      },
+      {
+        "id": 723,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 2,
+        "kodeRuangan": "019.3.02",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 724,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 3,
+        "kodeRuangan": "019.3.03",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 725,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 4,
+        "kodeRuangan": "019.3.04",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 726,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 5,
+        "kodeRuangan": "019.3.05",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 727,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 6,
+        "kodeRuangan": "019.3.06",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 728,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 3,
+        "ruangan": 7,
+        "kodeRuangan": "019.3.07",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 729,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 1,
+        "kodeRuangan": "019.4.01",
+        "namaRuangan": "Lobby",
+        "koordinat": null
+      },
+      {
+        "id": 730,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 2,
+        "kodeRuangan": "019.4.02",
+        "namaRuangan": "Ruang Kuliah",
+        "koordinat": null
+      },
+      {
+        "id": 731,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 13,
+        "kodeRuangan": "019.4.13",
+        "namaRuangan": "Ruang Panel",
+        "koordinat": null
+      },
+      {
+        "id": 732,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 3,
+        "kodeRuangan": "019.4.03",
+        "namaRuangan": "Ruang Lab Komputer 2",
+        "koordinat": null
+      },
+      {
+        "id": 733,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 2,
+        "kodeRuangan": "019.4.02",
+        "namaRuangan": "Ruang Lab Komputer 1",
+        "koordinat": null
+      },
+      {
+        "id": 734,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 8,
+        "kodeRuangan": "019.4.08",
+        "namaRuangan": "Toilet Difabel",
+        "koordinat": null
+      },
+      {
+        "id": 735,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 12,
+        "kodeRuangan": "019.4.12",
+        "namaRuangan": "Gudang",
+        "koordinat": null
+      },
+      {
+        "id": 736,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 9,
+        "kodeRuangan": "019.4.09",
+        "namaRuangan": "Toilet Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 737,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 11,
+        "kodeRuangan": "019.4.11",
+        "namaRuangan": "Toilet Pria",
+        "koordinat": null
+      },
+      {
+        "id": 738,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 4,
+        "kodeRuangan": "019.4.04",
+        "namaRuangan": "Ruang Studio Digital Arsitektur",
+        "koordinat": null
+      },
+      {
+        "id": 739,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 16,
+        "kodeRuangan": "019.4.16",
+        "namaRuangan": "Mushola",
+        "koordinat": null
+      },
+      {
+        "id": 740,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 14,
+        "kodeRuangan": "019.4.14",
+        "namaRuangan": "Wudhu Pria",
+        "koordinat": null
+      },
+      {
+        "id": 741,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 15,
+        "kodeRuangan": "019.4.15",
+        "namaRuangan": "Wudhu Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 742,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 5,
+        "kodeRuangan": "019.4.05",
+        "namaRuangan": "Ruang Lab Komputer 4",
+        "koordinat": null
+      },
+      {
+        "id": 743,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 6,
+        "kodeRuangan": "019.4.06",
+        "namaRuangan": "Ruang Lab Studio Gambar 1",
+        "koordinat": null
+      },
+      {
+        "id": 744,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 4,
+        "ruangan": 7,
+        "kodeRuangan": "019.4.07",
+        "namaRuangan": "Ruang Lab Studio Gambar 2",
+        "koordinat": null
+      },
+      {
+        "id": 745,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 1,
+        "kodeRuangan": "019.5.01",
+        "namaRuangan": "Lobby",
+        "koordinat": null
+      },
+      {
+        "id": 746,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 2,
+        "kodeRuangan": "019.5.02",
+        "namaRuangan": "Lab Micro Teaching 1",
+        "koordinat": null
+      },
+      {
+        "id": 747,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 3,
+        "kodeRuangan": "019.5.03",
+        "namaRuangan": "Lab Micro Teaching 2",
+        "koordinat": null
+      },
+      {
+        "id": 748,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 4,
+        "kodeRuangan": "019.5.04",
+        "namaRuangan": "Ruang Multimedia 1",
+        "koordinat": null
+      },
+      {
+        "id": 749,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 13,
+        "kodeRuangan": "019.5.13",
+        "namaRuangan": "Ruang Panel",
+        "koordinat": null
+      },
+      {
+        "id": 750,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 8,
+        "kodeRuangan": "019.5.08",
+        "namaRuangan": "Toilet Difabel",
+        "koordinat": null
+      },
+      {
+        "id": 751,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 9,
+        "kodeRuangan": "019.5.09",
+        "namaRuangan": "Toilet Wanita",
+        "koordinat": null
+      },
+      {
+        "id": 752,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 12,
+        "kodeRuangan": "019.5.12",
+        "namaRuangan": "Gudang",
+        "koordinat": null
+      },
+      {
+        "id": 753,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 11,
+        "kodeRuangan": "019.5.11",
+        "namaRuangan": "Toilet Pria",
+        "koordinat": null
+      },
+      {
+        "id": 754,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 10,
+        "kodeRuangan": "019.5.10",
+        "namaRuangan": "Janitor",
+        "koordinat": null
+      },
+      {
+        "id": 755,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 14,
+        "kodeRuangan": "019.5.14",
+        "namaRuangan": "Area Tunggu",
+        "koordinat": null
+      },
+      {
+        "id": 756,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 5,
+        "kodeRuangan": "019.5.05",
+        "namaRuangan": "Ruang Multimedia 2",
+        "koordinat": null
+      },
+      {
+        "id": 757,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 6,
+        "kodeRuangan": "019.5.06",
+        "namaRuangan": "Ruang Auditorium",
+        "koordinat": null
+      },
+      {
+        "id": 758,
+        "kodeGedung": "019",
+        "namaGedung": "Gedung Pendidikan Teknik Bangunan",
+        "lantai": 5,
+        "ruangan": 7,
+        "kodeRuangan": "019.5.07",
+        "namaRuangan": "Ruang Sidang",
+        "koordinat": null
+      }
+    ]
+  },
   "020": {
     "kodeGedung": "020",
     "namaGedung": "FBS Bagian Seni",
-    "namaSingkat": "FBS Seni",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Bagian Seni",
     "sheetName": "FBS",
     "totalLantai": 3,
     "daftarLantai": [
@@ -23113,8 +22396,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 859,
-        "fakultas": "FBS",
+        "id": 759,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23124,8 +22406,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 860,
-        "fakultas": "FBS",
+        "id": 760,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23135,8 +22416,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 861,
-        "fakultas": "FBS",
+        "id": 761,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23146,8 +22426,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 862,
-        "fakultas": "FBS",
+        "id": 762,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23157,8 +22436,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 863,
-        "fakultas": "FBS",
+        "id": 763,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23168,8 +22446,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 864,
-        "fakultas": "FBS",
+        "id": 764,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23179,8 +22456,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 865,
-        "fakultas": "FBS",
+        "id": 765,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23190,8 +22466,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 866,
-        "fakultas": "FBS",
+        "id": 766,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23201,8 +22476,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 867,
-        "fakultas": "FBS",
+        "id": 767,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23212,8 +22486,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 868,
-        "fakultas": "FBS",
+        "id": 768,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23223,8 +22496,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 869,
-        "fakultas": "FBS",
+        "id": 769,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23234,8 +22506,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 870,
-        "fakultas": "FBS",
+        "id": 770,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23245,8 +22516,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 871,
-        "fakultas": "FBS",
+        "id": 771,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23256,8 +22526,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 872,
-        "fakultas": "FBS",
+        "id": 772,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23267,8 +22536,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 873,
-        "fakultas": "FBS",
+        "id": 773,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23278,8 +22546,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 874,
-        "fakultas": "FBS",
+        "id": 774,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23289,8 +22556,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 875,
-        "fakultas": "FBS",
+        "id": 775,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23300,8 +22566,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 876,
-        "fakultas": "FBS",
+        "id": 776,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23311,8 +22576,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 877,
-        "fakultas": "FBS",
+        "id": 777,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 1,
@@ -23322,8 +22586,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 878,
-        "fakultas": "FBS",
+        "id": 778,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23333,8 +22596,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 879,
-        "fakultas": "FBS",
+        "id": 779,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23344,8 +22606,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 880,
-        "fakultas": "FBS",
+        "id": 780,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23355,8 +22616,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 881,
-        "fakultas": "FBS",
+        "id": 781,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23366,8 +22626,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 882,
-        "fakultas": "FBS",
+        "id": 782,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23377,8 +22636,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 883,
-        "fakultas": "FBS",
+        "id": 783,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23388,8 +22646,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 884,
-        "fakultas": "FBS",
+        "id": 784,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23399,8 +22656,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 885,
-        "fakultas": "FBS",
+        "id": 785,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23410,8 +22666,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 886,
-        "fakultas": "FBS",
+        "id": 786,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23421,8 +22676,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 887,
-        "fakultas": "FBS",
+        "id": 787,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23432,8 +22686,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 888,
-        "fakultas": "FBS",
+        "id": 788,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23443,8 +22696,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 889,
-        "fakultas": "FBS",
+        "id": 789,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23454,8 +22706,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 890,
-        "fakultas": "FBS",
+        "id": 790,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23465,8 +22716,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 891,
-        "fakultas": "FBS",
+        "id": 791,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23476,8 +22726,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 892,
-        "fakultas": "FBS",
+        "id": 792,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23487,8 +22736,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 893,
-        "fakultas": "FBS",
+        "id": 793,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23498,8 +22746,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 894,
-        "fakultas": "FBS",
+        "id": 794,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 2,
@@ -23509,8 +22756,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 895,
-        "fakultas": "FBS",
+        "id": 795,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23520,8 +22766,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 896,
-        "fakultas": "FBS",
+        "id": 796,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23531,8 +22776,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 897,
-        "fakultas": "FBS",
+        "id": 797,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23542,8 +22786,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 898,
-        "fakultas": "FBS",
+        "id": 798,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23553,8 +22796,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 899,
-        "fakultas": "FBS",
+        "id": 799,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23564,8 +22806,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 900,
-        "fakultas": "FBS",
+        "id": 800,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23575,8 +22816,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 901,
-        "fakultas": "FBS",
+        "id": 801,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23586,8 +22826,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 902,
-        "fakultas": "FBS",
+        "id": 802,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23597,8 +22836,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 903,
-        "fakultas": "FBS",
+        "id": 803,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23608,8 +22846,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 904,
-        "fakultas": "FBS",
+        "id": 804,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23619,8 +22856,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 905,
-        "fakultas": "FBS",
+        "id": 805,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23630,8 +22866,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 906,
-        "fakultas": "FBS",
+        "id": 806,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23641,8 +22876,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 907,
-        "fakultas": "FBS",
+        "id": 807,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23652,8 +22886,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 908,
-        "fakultas": "FBS",
+        "id": 808,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23663,8 +22896,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 909,
-        "fakultas": "FBS",
+        "id": 809,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23674,8 +22906,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 910,
-        "fakultas": "FBS",
+        "id": 810,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23685,8 +22916,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 911,
-        "fakultas": "FBS",
+        "id": 811,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23696,8 +22926,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 912,
-        "fakultas": "FBS",
+        "id": 812,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23707,8 +22936,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 913,
-        "fakultas": "FBS",
+        "id": 813,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23718,8 +22946,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 914,
-        "fakultas": "FBS",
+        "id": 814,
         "kodeGedung": "020",
         "namaGedung": "FBS Bagian Seni",
         "lantai": 3,
@@ -23733,8 +22960,7 @@ export const dataGedung = {
   "021": {
     "kodeGedung": "021",
     "namaGedung": "FBS Gedung S2",
-    "namaSingkat": "FBS S2",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Gedung S2",
     "sheetName": "FBS",
     "totalLantai": 3,
     "daftarLantai": [
@@ -23746,8 +22972,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 915,
-        "fakultas": "FBS",
+        "id": 815,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23757,8 +22982,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 916,
-        "fakultas": "FBS",
+        "id": 816,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23768,8 +22992,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 917,
-        "fakultas": "FBS",
+        "id": 817,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23779,8 +23002,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 918,
-        "fakultas": "FBS",
+        "id": 818,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23790,8 +23012,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 919,
-        "fakultas": "FBS",
+        "id": 819,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23801,8 +23022,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 920,
-        "fakultas": "FBS",
+        "id": 820,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23812,8 +23032,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 921,
-        "fakultas": "FBS",
+        "id": 821,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23823,8 +23042,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 922,
-        "fakultas": "FBS",
+        "id": 822,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23834,8 +23052,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 923,
-        "fakultas": "FBS",
+        "id": 823,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23845,8 +23062,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 924,
-        "fakultas": "FBS",
+        "id": 824,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23856,8 +23072,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 925,
-        "fakultas": "FBS",
+        "id": 825,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23867,8 +23082,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 926,
-        "fakultas": "FBS",
+        "id": 826,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 1,
@@ -23878,8 +23092,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 927,
-        "fakultas": "FBS",
+        "id": 827,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 2,
@@ -23889,8 +23102,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 928,
-        "fakultas": "FBS",
+        "id": 828,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 2,
@@ -23900,8 +23112,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 929,
-        "fakultas": "FBS",
+        "id": 829,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 2,
@@ -23911,8 +23122,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 930,
-        "fakultas": "FBS",
+        "id": 830,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23922,8 +23132,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 931,
-        "fakultas": "FBS",
+        "id": 831,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23933,8 +23142,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 932,
-        "fakultas": "FBS",
+        "id": 832,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23944,8 +23152,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 933,
-        "fakultas": "FBS",
+        "id": 833,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23955,8 +23162,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 934,
-        "fakultas": "FBS",
+        "id": 834,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23966,8 +23172,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 935,
-        "fakultas": "FBS",
+        "id": 835,
         "kodeGedung": "021",
         "namaGedung": "FBS Gedung S2",
         "lantai": 3,
@@ -23981,8 +23186,7 @@ export const dataGedung = {
   "022": {
     "kodeGedung": "022",
     "namaGedung": "FBS Bagian Bahasa",
-    "namaSingkat": "FBS Bahasa",
-    "fakultas": "FBS",
+    "namaSingkat": "FBS Bagian Bahasa",
     "sheetName": "FBS",
     "totalLantai": 3,
     "daftarLantai": [
@@ -23994,8 +23198,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 936,
-        "fakultas": "FBS",
+        "id": 836,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24005,8 +23208,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 937,
-        "fakultas": "FBS",
+        "id": 837,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24016,8 +23218,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 938,
-        "fakultas": "FBS",
+        "id": 838,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24027,8 +23228,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 939,
-        "fakultas": "FBS",
+        "id": 839,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24038,8 +23238,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 940,
-        "fakultas": "FBS",
+        "id": 840,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24049,8 +23248,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 941,
-        "fakultas": "FBS",
+        "id": 841,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24060,8 +23258,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 942,
-        "fakultas": "FBS",
+        "id": 842,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24071,8 +23268,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 943,
-        "fakultas": "FBS",
+        "id": 843,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24082,8 +23278,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 944,
-        "fakultas": "FBS",
+        "id": 844,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24093,8 +23288,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 945,
-        "fakultas": "FBS",
+        "id": 845,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24104,8 +23298,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 946,
-        "fakultas": "FBS",
+        "id": 846,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24115,8 +23308,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 947,
-        "fakultas": "FBS",
+        "id": 847,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 1,
@@ -24126,8 +23318,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 948,
-        "fakultas": "FBS",
+        "id": 848,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24137,8 +23328,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 949,
-        "fakultas": "FBS",
+        "id": 849,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24148,8 +23338,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 950,
-        "fakultas": "FBS",
+        "id": 850,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24159,8 +23348,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 951,
-        "fakultas": "FBS",
+        "id": 851,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24170,8 +23358,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 952,
-        "fakultas": "FBS",
+        "id": 852,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24181,8 +23368,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 953,
-        "fakultas": "FBS",
+        "id": 853,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24192,8 +23378,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 954,
-        "fakultas": "FBS",
+        "id": 854,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24203,8 +23388,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 955,
-        "fakultas": "FBS",
+        "id": 855,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24214,8 +23398,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 956,
-        "fakultas": "FBS",
+        "id": 856,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24225,8 +23408,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 957,
-        "fakultas": "FBS",
+        "id": 857,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24236,8 +23418,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 958,
-        "fakultas": "FBS",
+        "id": 858,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24247,8 +23428,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 959,
-        "fakultas": "FBS",
+        "id": 859,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24258,8 +23438,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 960,
-        "fakultas": "FBS",
+        "id": 860,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24269,8 +23448,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 961,
-        "fakultas": "FBS",
+        "id": 861,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24280,8 +23458,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 962,
-        "fakultas": "FBS",
+        "id": 862,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24291,8 +23468,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 963,
-        "fakultas": "FBS",
+        "id": 863,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24302,8 +23478,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 964,
-        "fakultas": "FBS",
+        "id": 864,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 2,
@@ -24313,8 +23488,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 965,
-        "fakultas": "FBS",
+        "id": 865,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24324,8 +23498,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 966,
-        "fakultas": "FBS",
+        "id": 866,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24335,8 +23508,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 967,
-        "fakultas": "FBS",
+        "id": 867,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24346,8 +23518,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 968,
-        "fakultas": "FBS",
+        "id": 868,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24357,8 +23528,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 969,
-        "fakultas": "FBS",
+        "id": 869,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24368,8 +23538,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 970,
-        "fakultas": "FBS",
+        "id": 870,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24379,8 +23548,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 971,
-        "fakultas": "FBS",
+        "id": 871,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24390,8 +23558,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 972,
-        "fakultas": "FBS",
+        "id": 872,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24401,8 +23568,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 973,
-        "fakultas": "FBS",
+        "id": 873,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24412,8 +23578,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 974,
-        "fakultas": "FBS",
+        "id": 874,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24423,8 +23588,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 975,
-        "fakultas": "FBS",
+        "id": 875,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24434,8 +23598,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 976,
-        "fakultas": "FBS",
+        "id": 876,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24445,8 +23608,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 977,
-        "fakultas": "FBS",
+        "id": 877,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24456,8 +23618,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 978,
-        "fakultas": "FBS",
+        "id": 878,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24467,8 +23628,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 979,
-        "fakultas": "FBS",
+        "id": 879,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24478,8 +23638,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 980,
-        "fakultas": "FBS",
+        "id": 880,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24489,8 +23648,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 981,
-        "fakultas": "FBS",
+        "id": 881,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24500,8 +23658,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 982,
-        "fakultas": "FBS",
+        "id": 882,
         "kodeGedung": "022",
         "namaGedung": "FBS Bagian Bahasa",
         "lantai": 3,
@@ -24515,8 +23672,7 @@ export const dataGedung = {
   "026": {
     "kodeGedung": "026",
     "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
-    "namaSingkat": "PPKn & Geo",
-    "fakultas": "FIS",
+    "namaSingkat": "PPKn, Sejarah, Antropologi dan Geo",
     "sheetName": "FIS",
     "totalLantai": 3,
     "daftarLantai": [
@@ -24528,8 +23684,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 983,
-        "fakultas": "FIS",
+        "id": 883,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24539,8 +23694,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 984,
-        "fakultas": "FIS",
+        "id": 884,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24550,8 +23704,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 985,
-        "fakultas": "FIS",
+        "id": 885,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24561,8 +23714,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 986,
-        "fakultas": "FIS",
+        "id": 886,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24572,8 +23724,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 987,
-        "fakultas": "FIS",
+        "id": 887,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24583,8 +23734,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 988,
-        "fakultas": "FIS",
+        "id": 888,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24594,8 +23744,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 989,
-        "fakultas": "FIS",
+        "id": 889,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24605,8 +23754,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 990,
-        "fakultas": "FIS",
+        "id": 890,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24616,19 +23764,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 991,
-        "fakultas": "FIS",
+        "id": 891,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
         "ruangan": 7,
         "kodeRuangan": "026.1.07",
-        "namaRuangan": "Ruang Laboratorium MT Ppkn",
+        "namaRuangan": "Ruang Laboratorium MT PPKn",
         "koordinat": null
       },
       {
-        "id": 992,
-        "fakultas": "FIS",
+        "id": 892,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24638,8 +23784,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 993,
-        "fakultas": "FIS",
+        "id": 893,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24649,8 +23794,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 994,
-        "fakultas": "FIS",
+        "id": 894,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24660,8 +23804,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 995,
-        "fakultas": "FIS",
+        "id": 895,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24671,8 +23814,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 996,
-        "fakultas": "FIS",
+        "id": 896,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24682,8 +23824,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 997,
-        "fakultas": "FIS",
+        "id": 897,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24693,8 +23834,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 998,
-        "fakultas": "FIS",
+        "id": 898,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24704,19 +23844,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 999,
-        "fakultas": "FIS",
+        "id": 899,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
         "ruangan": 16,
         "kodeRuangan": "026.1.16",
-        "namaRuangan": "Ruang Laboratorium Ppkn",
+        "namaRuangan": "Ruang Laboratorium PPKn",
         "koordinat": null
       },
       {
-        "id": 1000,
-        "fakultas": "FIS",
+        "id": 900,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24726,8 +23864,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1001,
-        "fakultas": "FIS",
+        "id": 901,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24737,8 +23874,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1002,
-        "fakultas": "FIS",
+        "id": 902,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 1,
@@ -24748,8 +23884,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1003,
-        "fakultas": "FIS",
+        "id": 903,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24759,8 +23894,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1004,
-        "fakultas": "FIS",
+        "id": 904,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24770,8 +23904,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1005,
-        "fakultas": "FIS",
+        "id": 905,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24781,8 +23914,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1006,
-        "fakultas": "FIS",
+        "id": 906,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24792,8 +23924,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1007,
-        "fakultas": "FIS",
+        "id": 907,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24803,8 +23934,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1008,
-        "fakultas": "FIS",
+        "id": 908,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24814,8 +23944,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1009,
-        "fakultas": "FIS",
+        "id": 909,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24825,8 +23954,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1010,
-        "fakultas": "FIS",
+        "id": 910,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24836,8 +23964,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1011,
-        "fakultas": "FIS",
+        "id": 911,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24847,8 +23974,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1012,
-        "fakultas": "FIS",
+        "id": 912,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24858,8 +23984,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1013,
-        "fakultas": "FIS",
+        "id": 913,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24869,8 +23994,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1014,
-        "fakultas": "FIS",
+        "id": 914,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24880,8 +24004,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1015,
-        "fakultas": "FIS",
+        "id": 915,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 2,
@@ -24891,8 +24014,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1016,
-        "fakultas": "FIS",
+        "id": 916,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24902,8 +24024,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1017,
-        "fakultas": "FIS",
+        "id": 917,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24913,19 +24034,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1018,
-        "fakultas": "FIS",
+        "id": 918,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
         "ruangan": 3,
         "kodeRuangan": "026.3.03",
-        "namaRuangan": "Ruang Taskforce Sejarah",
+        "namaRuangan": "Ruang Taskfoce Sejarah",
         "koordinat": null
       },
       {
-        "id": 1019,
-        "fakultas": "FIS",
+        "id": 919,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24935,8 +24054,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1020,
-        "fakultas": "FIS",
+        "id": 920,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24946,8 +24064,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1021,
-        "fakultas": "FIS",
+        "id": 921,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24957,8 +24074,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1022,
-        "fakultas": "FIS",
+        "id": 922,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24968,8 +24084,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1023,
-        "fakultas": "FIS",
+        "id": 923,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24979,8 +24094,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1024,
-        "fakultas": "FIS",
+        "id": 924,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -24990,8 +24104,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1025,
-        "fakultas": "FIS",
+        "id": 925,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -25001,8 +24114,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1026,
-        "fakultas": "FIS",
+        "id": 926,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -25012,8 +24124,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1027,
-        "fakultas": "FIS",
+        "id": 927,
         "kodeGedung": "026",
         "namaGedung": "Gedung PPKn, Sejarah, Antropologi dan Geo",
         "lantai": 3,
@@ -25027,8 +24138,7 @@ export const dataGedung = {
   "027": {
     "kodeGedung": "027",
     "namaGedung": "Gedung FIS (027)",
-    "namaSingkat": "FIS 027",
-    "fakultas": "FIS",
+    "namaSingkat": "FIS (027)",
     "sheetName": "FIS",
     "totalLantai": 2,
     "daftarLantai": [
@@ -25039,8 +24149,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1028,
-        "fakultas": "FIS",
+        "id": 928,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25050,8 +24159,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1029,
-        "fakultas": "FIS",
+        "id": 929,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25061,8 +24169,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1030,
-        "fakultas": "FIS",
+        "id": 930,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25072,8 +24179,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1031,
-        "fakultas": "FIS",
+        "id": 931,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25083,19 +24189,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1032,
-        "fakultas": "FIS",
+        "id": 932,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
         "ruangan": 3,
         "kodeRuangan": "027.1.03",
-        "namaRuangan": "Ruang Kajur Geografi",
+        "namaRuangan": "Ruang Kajur Georgafi",
         "koordinat": null
       },
       {
-        "id": 1033,
-        "fakultas": "FIS",
+        "id": 933,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25105,8 +24209,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1034,
-        "fakultas": "FIS",
+        "id": 934,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25116,8 +24219,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1035,
-        "fakultas": "FIS",
+        "id": 935,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25127,8 +24229,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1036,
-        "fakultas": "FIS",
+        "id": 936,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25138,8 +24239,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1037,
-        "fakultas": "FIS",
+        "id": 937,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25149,8 +24249,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1038,
-        "fakultas": "FIS",
+        "id": 938,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25160,8 +24259,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1039,
-        "fakultas": "FIS",
+        "id": 939,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 1,
@@ -25171,8 +24269,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1040,
-        "fakultas": "FIS",
+        "id": 940,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25182,8 +24279,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1041,
-        "fakultas": "FIS",
+        "id": 941,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25193,8 +24289,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1042,
-        "fakultas": "FIS",
+        "id": 942,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25204,8 +24299,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1043,
-        "fakultas": "FIS",
+        "id": 943,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25215,8 +24309,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1044,
-        "fakultas": "FIS",
+        "id": 944,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25226,8 +24319,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1045,
-        "fakultas": "FIS",
+        "id": 945,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25237,8 +24329,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1046,
-        "fakultas": "FIS",
+        "id": 946,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25248,8 +24339,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1047,
-        "fakultas": "FIS",
+        "id": 947,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25259,8 +24349,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1048,
-        "fakultas": "FIS",
+        "id": 948,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25270,8 +24359,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1049,
-        "fakultas": "FIS",
+        "id": 949,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25281,8 +24369,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1050,
-        "fakultas": "FIS",
+        "id": 950,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25292,8 +24379,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1051,
-        "fakultas": "FIS",
+        "id": 951,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25303,8 +24389,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1052,
-        "fakultas": "FIS",
+        "id": 952,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25314,8 +24399,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1053,
-        "fakultas": "FIS",
+        "id": 953,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25325,8 +24409,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1054,
-        "fakultas": "FIS",
+        "id": 954,
         "kodeGedung": "027",
         "namaGedung": "Gedung FIS (027)",
         "lantai": 2,
@@ -25340,8 +24423,7 @@ export const dataGedung = {
   "028": {
     "kodeGedung": "028",
     "namaGedung": "Gedung FIS (028)",
-    "namaSingkat": "FIS 028",
-    "fakultas": "FIS",
+    "namaSingkat": "FIS (028)",
     "sheetName": "FIS",
     "totalLantai": 2,
     "daftarLantai": [
@@ -25352,8 +24434,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1055,
-        "fakultas": "FIS",
+        "id": 955,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25363,8 +24444,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1056,
-        "fakultas": "FIS",
+        "id": 956,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25374,8 +24454,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1057,
-        "fakultas": "FIS",
+        "id": 957,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25385,8 +24464,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1058,
-        "fakultas": "FIS",
+        "id": 958,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25396,8 +24474,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1059,
-        "fakultas": "FIS",
+        "id": 959,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25407,8 +24484,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1060,
-        "fakultas": "FIS",
+        "id": 960,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25418,8 +24494,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1061,
-        "fakultas": "FIS",
+        "id": 961,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25429,8 +24504,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1062,
-        "fakultas": "FIS",
+        "id": 962,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25440,8 +24514,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1063,
-        "fakultas": "FIS",
+        "id": 963,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25451,8 +24524,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1064,
-        "fakultas": "FIS",
+        "id": 964,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25462,8 +24534,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1065,
-        "fakultas": "FIS",
+        "id": 965,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25473,8 +24544,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1066,
-        "fakultas": "FIS",
+        "id": 966,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25484,8 +24554,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1067,
-        "fakultas": "FIS",
+        "id": 967,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25495,8 +24564,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1068,
-        "fakultas": "FIS",
+        "id": 968,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25506,8 +24574,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1069,
-        "fakultas": "FIS",
+        "id": 969,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 1,
@@ -25517,8 +24584,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1070,
-        "fakultas": "FIS",
+        "id": 970,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25528,8 +24594,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1071,
-        "fakultas": "FIS",
+        "id": 971,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25539,8 +24604,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1072,
-        "fakultas": "FIS",
+        "id": 972,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25550,8 +24614,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1073,
-        "fakultas": "FIS",
+        "id": 973,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25561,8 +24624,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1074,
-        "fakultas": "FIS",
+        "id": 974,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25572,8 +24634,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1075,
-        "fakultas": "FIS",
+        "id": 975,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25583,8 +24644,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1076,
-        "fakultas": "FIS",
+        "id": 976,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25594,8 +24654,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1077,
-        "fakultas": "FIS",
+        "id": 977,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25605,8 +24664,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1078,
-        "fakultas": "FIS",
+        "id": 978,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25616,8 +24674,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1079,
-        "fakultas": "FIS",
+        "id": 979,
         "kodeGedung": "028",
         "namaGedung": "Gedung FIS (028)",
         "lantai": 2,
@@ -25631,8 +24688,7 @@ export const dataGedung = {
   "031": {
     "kodeGedung": "031",
     "namaGedung": "Kantor Dekan dan Tata Usaha",
-    "namaSingkat": "Dekanat FIKK",
-    "fakultas": "FIKK",
+    "namaSingkat": "Kantor Dekan dan Tata Usaha",
     "sheetName": "FIKK",
     "totalLantai": 3,
     "daftarLantai": [
@@ -25644,8 +24700,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 747,
-        "fakultas": "FIKK",
+        "id": 980,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25655,8 +24710,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 748,
-        "fakultas": "FIKK",
+        "id": 981,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25666,8 +24720,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 749,
-        "fakultas": "FIKK",
+        "id": 982,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25677,8 +24730,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 750,
-        "fakultas": "FIKK",
+        "id": 983,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25688,8 +24740,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 751,
-        "fakultas": "FIKK",
+        "id": 984,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25699,8 +24750,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 752,
-        "fakultas": "FIKK",
+        "id": 985,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25710,8 +24760,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 753,
-        "fakultas": "FIKK",
+        "id": 986,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25721,8 +24770,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 754,
-        "fakultas": "FIKK",
+        "id": 987,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25732,19 +24780,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 755,
-        "fakultas": "FIKK",
+        "id": 988,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
         "ruangan": "06.2",
         "kodeRuangan": "031.1.06.2",
-        "namaRuangan": "Toilet",
+        "namaRuangan": "Toilt",
         "koordinat": null
       },
       {
-        "id": 756,
-        "fakultas": "FIKK",
+        "id": 989,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25754,19 +24800,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 757,
-        "fakultas": "FIKK",
+        "id": 990,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
         "ruangan": 8,
         "kodeRuangan": "031.1.08",
-        "namaRuangan": "Sport smart",
+        "namaRuangan": "Sport Smart",
         "koordinat": null
       },
       {
-        "id": 758,
-        "fakultas": "FIKK",
+        "id": 991,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25776,8 +24820,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 759,
-        "fakultas": "FIKK",
+        "id": 992,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25787,8 +24830,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 760,
-        "fakultas": "FIKK",
+        "id": 993,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25798,8 +24840,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 761,
-        "fakultas": "FIKK",
+        "id": 994,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25809,8 +24850,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 762,
-        "fakultas": "FIKK",
+        "id": 995,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25820,8 +24860,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 763,
-        "fakultas": "FIKK",
+        "id": 996,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 1,
@@ -25831,8 +24870,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 764,
-        "fakultas": "FIKK",
+        "id": 997,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25842,8 +24880,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 765,
-        "fakultas": "FIKK",
+        "id": 998,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25853,8 +24890,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 766,
-        "fakultas": "FIKK",
+        "id": 999,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25864,8 +24900,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 767,
-        "fakultas": "FIKK",
+        "id": 1000,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25875,8 +24910,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 768,
-        "fakultas": "FIKK",
+        "id": 1001,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25886,8 +24920,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 769,
-        "fakultas": "FIKK",
+        "id": 1002,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25897,8 +24930,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 770,
-        "fakultas": "FIKK",
+        "id": 1003,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25908,8 +24940,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 771,
-        "fakultas": "FIKK",
+        "id": 1004,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25919,8 +24950,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 772,
-        "fakultas": "FIKK",
+        "id": 1005,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25930,8 +24960,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 773,
-        "fakultas": "FIKK",
+        "id": 1006,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25941,8 +24970,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 774,
-        "fakultas": "FIKK",
+        "id": 1007,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25952,8 +24980,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 775,
-        "fakultas": "FIKK",
+        "id": 1008,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25963,8 +24990,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 776,
-        "fakultas": "FIKK",
+        "id": 1009,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25974,8 +25000,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 777,
-        "fakultas": "FIKK",
+        "id": 1010,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25985,8 +25010,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 778,
-        "fakultas": "FIKK",
+        "id": 1011,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -25996,8 +25020,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 779,
-        "fakultas": "FIKK",
+        "id": 1012,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -26007,8 +25030,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 780,
-        "fakultas": "FIKK",
+        "id": 1013,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -26018,8 +25040,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 781,
-        "fakultas": "FIKK",
+        "id": 1014,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 2,
@@ -26029,8 +25050,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 782,
-        "fakultas": "FIKK",
+        "id": 1015,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26040,8 +25060,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 783,
-        "fakultas": "FIKK",
+        "id": 1016,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26051,8 +25070,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 784,
-        "fakultas": "FIKK",
+        "id": 1017,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26062,8 +25080,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 785,
-        "fakultas": "FIKK",
+        "id": 1018,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26073,8 +25090,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 786,
-        "fakultas": "FIKK",
+        "id": 1019,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26084,8 +25100,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 787,
-        "fakultas": "FIKK",
+        "id": 1020,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26095,8 +25110,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 788,
-        "fakultas": "FIKK",
+        "id": 1021,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26106,8 +25120,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 789,
-        "fakultas": "FIKK",
+        "id": 1022,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26117,8 +25130,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 790,
-        "fakultas": "FIKK",
+        "id": 1023,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26128,8 +25140,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 791,
-        "fakultas": "FIKK",
+        "id": 1024,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26139,8 +25150,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 792,
-        "fakultas": "FIKK",
+        "id": 1025,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26150,8 +25160,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 793,
-        "fakultas": "FIKK",
+        "id": 1026,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26161,8 +25170,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 794,
-        "fakultas": "FIKK",
+        "id": 1027,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26172,8 +25180,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 795,
-        "fakultas": "FIKK",
+        "id": 1028,
         "kodeGedung": "031",
         "namaGedung": "Kantor Dekan dan Tata Usaha",
         "lantai": 3,
@@ -26187,8 +25194,7 @@ export const dataGedung = {
   "032": {
     "kodeGedung": "032",
     "namaGedung": "Laboratorium",
-    "namaSingkat": "Lab FIKK",
-    "fakultas": "FIKK",
+    "namaSingkat": "Laboratorium",
     "sheetName": "FIKK",
     "totalLantai": 3,
     "daftarLantai": [
@@ -26200,8 +25206,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 796,
-        "fakultas": "FIKK",
+        "id": 1029,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26211,8 +25216,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 797,
-        "fakultas": "FIKK",
+        "id": 1030,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26222,8 +25226,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 798,
-        "fakultas": "FIKK",
+        "id": 1031,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26233,8 +25236,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 799,
-        "fakultas": "FIKK",
+        "id": 1032,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26244,8 +25246,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 800,
-        "fakultas": "FIKK",
+        "id": 1033,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26255,8 +25256,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 801,
-        "fakultas": "FIKK",
+        "id": 1034,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26266,8 +25266,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 802,
-        "fakultas": "FIKK",
+        "id": 1035,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26277,8 +25276,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 803,
-        "fakultas": "FIKK",
+        "id": 1036,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26288,8 +25286,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 804,
-        "fakultas": "FIKK",
+        "id": 1037,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26299,8 +25296,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 805,
-        "fakultas": "FIKK",
+        "id": 1038,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26310,8 +25306,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 806,
-        "fakultas": "FIKK",
+        "id": 1039,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26321,8 +25316,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 807,
-        "fakultas": "FIKK",
+        "id": 1040,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26332,8 +25326,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 808,
-        "fakultas": "FIKK",
+        "id": 1041,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 1,
@@ -26343,8 +25336,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 809,
-        "fakultas": "FIKK",
+        "id": 1042,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26354,8 +25346,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 810,
-        "fakultas": "FIKK",
+        "id": 1043,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26365,8 +25356,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 811,
-        "fakultas": "FIKK",
+        "id": 1044,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26376,8 +25366,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 812,
-        "fakultas": "FIKK",
+        "id": 1045,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26387,8 +25376,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 813,
-        "fakultas": "FIKK",
+        "id": 1046,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26398,8 +25386,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 814,
-        "fakultas": "FIKK",
+        "id": 1047,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26409,8 +25396,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 815,
-        "fakultas": "FIKK",
+        "id": 1048,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26420,8 +25406,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 816,
-        "fakultas": "FIKK",
+        "id": 1049,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26431,8 +25416,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 817,
-        "fakultas": "FIKK",
+        "id": 1050,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26442,8 +25426,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 818,
-        "fakultas": "FIKK",
+        "id": 1051,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26453,8 +25436,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 819,
-        "fakultas": "FIKK",
+        "id": 1052,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26464,8 +25446,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 820,
-        "fakultas": "FIKK",
+        "id": 1053,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26475,8 +25456,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 821,
-        "fakultas": "FIKK",
+        "id": 1054,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 2,
@@ -26486,8 +25466,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 822,
-        "fakultas": "FIKK",
+        "id": 1055,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26497,8 +25476,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 823,
-        "fakultas": "FIKK",
+        "id": 1056,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26508,8 +25486,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 824,
-        "fakultas": "FIKK",
+        "id": 1057,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26519,8 +25496,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 825,
-        "fakultas": "FIKK",
+        "id": 1058,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26530,8 +25506,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 826,
-        "fakultas": "FIKK",
+        "id": 1059,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26541,8 +25516,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 827,
-        "fakultas": "FIKK",
+        "id": 1060,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26552,8 +25526,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 828,
-        "fakultas": "FIKK",
+        "id": 1061,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26563,8 +25536,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 829,
-        "fakultas": "FIKK",
+        "id": 1062,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26574,8 +25546,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 830,
-        "fakultas": "FIKK",
+        "id": 1063,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26585,8 +25556,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 831,
-        "fakultas": "FIKK",
+        "id": 1064,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26596,8 +25566,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 832,
-        "fakultas": "FIKK",
+        "id": 1065,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26607,8 +25576,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 833,
-        "fakultas": "FIKK",
+        "id": 1066,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26618,8 +25586,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 834,
-        "fakultas": "FIKK",
+        "id": 1067,
         "kodeGedung": "032",
         "namaGedung": "Laboratorium",
         "lantai": 3,
@@ -26632,9 +25599,8 @@ export const dataGedung = {
   },
   "033": {
     "kodeGedung": "033",
-    "namaGedung": "Gedung 33 (PKO)",
+    "namaGedung": "Gedung 33",
     "namaSingkat": "Gedung 33",
-    "fakultas": "FIKK",
     "sheetName": "FIKK",
     "totalLantai": 1,
     "daftarLantai": [
@@ -26644,10 +25610,9 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 835,
-        "fakultas": "FIKK",
+        "id": 1068,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 1,
         "kodeRuangan": "033.3.01",
@@ -26655,10 +25620,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 836,
-        "fakultas": "FIKK",
+        "id": 1069,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 2,
         "kodeRuangan": "033.3.02",
@@ -26666,10 +25630,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 837,
-        "fakultas": "FIKK",
+        "id": 1070,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 3,
         "kodeRuangan": "033.3.03",
@@ -26677,10 +25640,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 838,
-        "fakultas": "FIKK",
+        "id": 1071,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 4,
         "kodeRuangan": "033.3.04",
@@ -26688,21 +25650,19 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 839,
-        "fakultas": "FIKK",
+        "id": 1072,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": "04.1",
         "kodeRuangan": "033.3.04.1",
-        "namaRuangan": "Kamar Mandi Sekjur",
+        "namaRuangan": "Kamar Mandi Sekhur",
         "koordinat": null
       },
       {
-        "id": 840,
-        "fakultas": "FIKK",
+        "id": 1073,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 5,
         "kodeRuangan": "033.3.05",
@@ -26710,10 +25670,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 841,
-        "fakultas": "FIKK",
+        "id": 1074,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 6,
         "kodeRuangan": "033.3.06",
@@ -26721,10 +25680,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 842,
-        "fakultas": "FIKK",
+        "id": 1075,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": "06.1",
         "kodeRuangan": "033.3.06.1",
@@ -26732,10 +25690,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 843,
-        "fakultas": "FIKK",
+        "id": 1076,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 7,
         "kodeRuangan": "033.3.07",
@@ -26743,10 +25700,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 844,
-        "fakultas": "FIKK",
+        "id": 1077,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 8,
         "kodeRuangan": "033.3.08",
@@ -26754,10 +25710,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 845,
-        "fakultas": "FIKK",
+        "id": 1078,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": "08.1",
         "kodeRuangan": "033.3.08.1",
@@ -26765,10 +25720,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 846,
-        "fakultas": "FIKK",
+        "id": 1079,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 9,
         "kodeRuangan": "033.3.09",
@@ -26776,10 +25730,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 847,
-        "fakultas": "FIKK",
+        "id": 1080,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 10,
         "kodeRuangan": "033.3.10",
@@ -26787,10 +25740,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 848,
-        "fakultas": "FIKK",
+        "id": 1081,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 11,
         "kodeRuangan": "033.3.11",
@@ -26798,10 +25750,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 849,
-        "fakultas": "FIKK",
+        "id": 1082,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 12,
         "kodeRuangan": "033.3.12",
@@ -26809,10 +25760,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 850,
-        "fakultas": "FIKK",
+        "id": 1083,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 13,
         "kodeRuangan": "033.3.13",
@@ -26820,10 +25770,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 851,
-        "fakultas": "FIKK",
+        "id": 1084,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 14,
         "kodeRuangan": "033.3.14",
@@ -26831,10 +25780,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 852,
-        "fakultas": "FIKK",
+        "id": 1085,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 15,
         "kodeRuangan": "033.3.15",
@@ -26842,10 +25790,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 853,
-        "fakultas": "FIKK",
+        "id": 1086,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 16,
         "kodeRuangan": "033.3.16",
@@ -26853,10 +25800,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 854,
-        "fakultas": "FIKK",
+        "id": 1087,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 17,
         "kodeRuangan": "033.3.17",
@@ -26864,10 +25810,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 855,
-        "fakultas": "FIKK",
+        "id": 1088,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 18,
         "kodeRuangan": "033.3.18",
@@ -26875,10 +25820,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 856,
-        "fakultas": "FIKK",
+        "id": 1089,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 19,
         "kodeRuangan": "033.3.19",
@@ -26886,10 +25830,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 857,
-        "fakultas": "FIKK",
+        "id": 1090,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 20,
         "kodeRuangan": "033.3.20",
@@ -26897,10 +25840,9 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 858,
-        "fakultas": "FIKK",
+        "id": 1091,
         "kodeGedung": "033",
-        "namaGedung": "Gedung 33 (PKO)",
+        "namaGedung": "Gedung 33",
         "lantai": 3,
         "ruangan": 21,
         "kodeRuangan": "033.3.21",
@@ -26912,8 +25854,7 @@ export const dataGedung = {
   "035": {
     "kodeGedung": "035",
     "namaGedung": "Gedung 35",
-    "namaSingkat": "FEB 35",
-    "fakultas": "FEB",
+    "namaSingkat": "Gedung 35",
     "sheetName": "FEB",
     "totalLantai": 3,
     "daftarLantai": [
@@ -26925,8 +25866,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1158,
-        "fakultas": "FEB",
+        "id": 1092,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26936,8 +25876,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1159,
-        "fakultas": "FEB",
+        "id": 1093,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26947,8 +25886,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1160,
-        "fakultas": "FEB",
+        "id": 1094,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26958,8 +25896,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1161,
-        "fakultas": "FEB",
+        "id": 1095,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26969,8 +25906,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1162,
-        "fakultas": "FEB",
+        "id": 1096,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26980,8 +25916,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1163,
-        "fakultas": "FEB",
+        "id": 1097,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -26991,8 +25926,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1164,
-        "fakultas": "FEB",
+        "id": 1098,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27002,8 +25936,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1165,
-        "fakultas": "FEB",
+        "id": 1099,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27013,8 +25946,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1166,
-        "fakultas": "FEB",
+        "id": 1100,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27024,8 +25956,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1167,
-        "fakultas": "FEB",
+        "id": 1101,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27035,8 +25966,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1168,
-        "fakultas": "FEB",
+        "id": 1102,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27046,8 +25976,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1169,
-        "fakultas": "FEB",
+        "id": 1103,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27057,19 +25986,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1170,
-        "fakultas": "FEB",
+        "id": 1104,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
         "ruangan": 13,
         "kodeRuangan": "035.1.13",
-        "namaRuangan": "Ruang Prof/guru Besar",
+        "namaRuangan": "Ruang Prof/Guru Besar",
         "koordinat": null
       },
       {
-        "id": 1171,
-        "fakultas": "FEB",
+        "id": 1105,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27079,8 +26006,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1172,
-        "fakultas": "FEB",
+        "id": 1106,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27090,8 +26016,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1173,
-        "fakultas": "FEB",
+        "id": 1107,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27101,8 +26026,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1174,
-        "fakultas": "FEB",
+        "id": 1108,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27112,8 +26036,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1175,
-        "fakultas": "FEB",
+        "id": 1109,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27123,8 +26046,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1176,
-        "fakultas": "FEB",
+        "id": 1110,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27134,8 +26056,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1177,
-        "fakultas": "FEB",
+        "id": 1111,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 1,
@@ -27145,8 +26066,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1178,
-        "fakultas": "FEB",
+        "id": 1112,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27156,8 +26076,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1179,
-        "fakultas": "FEB",
+        "id": 1113,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27167,8 +26086,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1180,
-        "fakultas": "FEB",
+        "id": 1114,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27178,8 +26096,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1181,
-        "fakultas": "FEB",
+        "id": 1115,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27189,8 +26106,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1182,
-        "fakultas": "FEB",
+        "id": 1116,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27200,8 +26116,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1183,
-        "fakultas": "FEB",
+        "id": 1117,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27211,8 +26126,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1184,
-        "fakultas": "FEB",
+        "id": 1118,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27222,8 +26136,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1185,
-        "fakultas": "FEB",
+        "id": 1119,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27233,8 +26146,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1186,
-        "fakultas": "FEB",
+        "id": 1120,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27244,8 +26156,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1187,
-        "fakultas": "FEB",
+        "id": 1121,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27255,8 +26166,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1188,
-        "fakultas": "FEB",
+        "id": 1122,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27266,8 +26176,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1189,
-        "fakultas": "FEB",
+        "id": 1123,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27277,8 +26186,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1190,
-        "fakultas": "FEB",
+        "id": 1124,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27288,8 +26196,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1191,
-        "fakultas": "FEB",
+        "id": 1125,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27299,8 +26206,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1192,
-        "fakultas": "FEB",
+        "id": 1126,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 2,
@@ -27310,8 +26216,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1193,
-        "fakultas": "FEB",
+        "id": 1127,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27321,8 +26226,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1194,
-        "fakultas": "FEB",
+        "id": 1128,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27332,8 +26236,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1195,
-        "fakultas": "FEB",
+        "id": 1129,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27343,8 +26246,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1196,
-        "fakultas": "FEB",
+        "id": 1130,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27354,8 +26256,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1197,
-        "fakultas": "FEB",
+        "id": 1131,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27365,8 +26266,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1198,
-        "fakultas": "FEB",
+        "id": 1132,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27376,8 +26276,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1199,
-        "fakultas": "FEB",
+        "id": 1133,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27387,8 +26286,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1200,
-        "fakultas": "FEB",
+        "id": 1134,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27398,8 +26296,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1201,
-        "fakultas": "FEB",
+        "id": 1135,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27409,8 +26306,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1202,
-        "fakultas": "FEB",
+        "id": 1136,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27420,8 +26316,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1203,
-        "fakultas": "FEB",
+        "id": 1137,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27431,8 +26326,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1204,
-        "fakultas": "FEB",
+        "id": 1138,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27442,8 +26336,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1205,
-        "fakultas": "FEB",
+        "id": 1139,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27453,8 +26346,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1206,
-        "fakultas": "FEB",
+        "id": 1140,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27464,8 +26356,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1207,
-        "fakultas": "FEB",
+        "id": 1141,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27475,8 +26366,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1208,
-        "fakultas": "FEB",
+        "id": 1142,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27486,8 +26376,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1209,
-        "fakultas": "FEB",
+        "id": 1143,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27497,8 +26386,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1210,
-        "fakultas": "FEB",
+        "id": 1144,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27508,8 +26396,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1211,
-        "fakultas": "FEB",
+        "id": 1145,
         "kodeGedung": "035",
         "namaGedung": "Gedung 35",
         "lantai": 3,
@@ -27523,8 +26410,7 @@ export const dataGedung = {
   "036": {
     "kodeGedung": "036",
     "namaGedung": "Gedung 36",
-    "namaSingkat": "FEB 36",
-    "fakultas": "FEB",
+    "namaSingkat": "Gedung 36",
     "sheetName": "FEB",
     "totalLantai": 3,
     "daftarLantai": [
@@ -27536,8 +26422,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1080,
-        "fakultas": "FEB",
+        "id": 1146,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27547,8 +26432,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1081,
-        "fakultas": "FEB",
+        "id": 1147,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27558,8 +26442,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1082,
-        "fakultas": "FEB",
+        "id": 1148,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27569,8 +26452,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1083,
-        "fakultas": "FEB",
+        "id": 1149,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27580,8 +26462,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1084,
-        "fakultas": "FEB",
+        "id": 1150,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27591,8 +26472,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1085,
-        "fakultas": "FEB",
+        "id": 1151,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27602,8 +26482,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1086,
-        "fakultas": "FEB",
+        "id": 1152,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27613,8 +26492,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1087,
-        "fakultas": "FEB",
+        "id": 1153,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27624,8 +26502,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1088,
-        "fakultas": "FEB",
+        "id": 1154,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27635,8 +26512,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1089,
-        "fakultas": "FEB",
+        "id": 1155,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27646,8 +26522,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1090,
-        "fakultas": "FEB",
+        "id": 1156,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27657,8 +26532,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1091,
-        "fakultas": "FEB",
+        "id": 1157,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27668,8 +26542,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1092,
-        "fakultas": "FEB",
+        "id": 1158,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27679,8 +26552,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1093,
-        "fakultas": "FEB",
+        "id": 1159,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27690,8 +26562,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1094,
-        "fakultas": "FEB",
+        "id": 1160,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27701,8 +26572,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1095,
-        "fakultas": "FEB",
+        "id": 1161,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27712,8 +26582,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1096,
-        "fakultas": "FEB",
+        "id": 1162,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27723,8 +26592,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1097,
-        "fakultas": "FEB",
+        "id": 1163,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27734,8 +26602,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1098,
-        "fakultas": "FEB",
+        "id": 1164,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27745,8 +26612,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1099,
-        "fakultas": "FEB",
+        "id": 1165,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27756,8 +26622,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1100,
-        "fakultas": "FEB",
+        "id": 1166,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27767,8 +26632,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1101,
-        "fakultas": "FEB",
+        "id": 1167,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27778,8 +26642,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1102,
-        "fakultas": "FEB",
+        "id": 1168,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27789,8 +26652,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1103,
-        "fakultas": "FEB",
+        "id": 1169,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27800,8 +26662,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1104,
-        "fakultas": "FEB",
+        "id": 1170,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 1,
@@ -27811,8 +26672,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1105,
-        "fakultas": "FEB",
+        "id": 1171,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27822,8 +26682,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1106,
-        "fakultas": "FEB",
+        "id": 1172,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27833,8 +26692,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1107,
-        "fakultas": "FEB",
+        "id": 1173,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27844,8 +26702,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1108,
-        "fakultas": "FEB",
+        "id": 1174,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27855,8 +26712,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1109,
-        "fakultas": "FEB",
+        "id": 1175,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27866,8 +26722,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1110,
-        "fakultas": "FEB",
+        "id": 1176,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27877,8 +26732,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1111,
-        "fakultas": "FEB",
+        "id": 1177,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27888,8 +26742,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1112,
-        "fakultas": "FEB",
+        "id": 1178,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27899,8 +26752,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1113,
-        "fakultas": "FEB",
+        "id": 1179,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27910,8 +26762,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1114,
-        "fakultas": "FEB",
+        "id": 1180,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27921,8 +26772,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1115,
-        "fakultas": "FEB",
+        "id": 1181,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27932,8 +26782,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1116,
-        "fakultas": "FEB",
+        "id": 1182,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27943,8 +26792,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1117,
-        "fakultas": "FEB",
+        "id": 1183,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27954,8 +26802,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1118,
-        "fakultas": "FEB",
+        "id": 1184,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27965,8 +26812,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1119,
-        "fakultas": "FEB",
+        "id": 1185,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27976,8 +26822,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1120,
-        "fakultas": "FEB",
+        "id": 1186,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27987,8 +26832,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1121,
-        "fakultas": "FEB",
+        "id": 1187,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -27998,8 +26842,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1122,
-        "fakultas": "FEB",
+        "id": 1188,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -28009,8 +26852,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1123,
-        "fakultas": "FEB",
+        "id": 1189,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -28020,8 +26862,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1124,
-        "fakultas": "FEB",
+        "id": 1190,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -28031,8 +26872,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1125,
-        "fakultas": "FEB",
+        "id": 1191,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -28042,8 +26882,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1126,
-        "fakultas": "FEB",
+        "id": 1192,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 2,
@@ -28053,8 +26892,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1127,
-        "fakultas": "FEB",
+        "id": 1193,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28064,8 +26902,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1128,
-        "fakultas": "FEB",
+        "id": 1194,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28075,8 +26912,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1129,
-        "fakultas": "FEB",
+        "id": 1195,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28086,8 +26922,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1130,
-        "fakultas": "FEB",
+        "id": 1196,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28097,8 +26932,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1131,
-        "fakultas": "FEB",
+        "id": 1197,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28108,8 +26942,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1132,
-        "fakultas": "FEB",
+        "id": 1198,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28119,8 +26952,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1133,
-        "fakultas": "FEB",
+        "id": 1199,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28130,8 +26962,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1134,
-        "fakultas": "FEB",
+        "id": 1200,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28141,8 +26972,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1135,
-        "fakultas": "FEB",
+        "id": 1201,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28152,8 +26982,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1136,
-        "fakultas": "FEB",
+        "id": 1202,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28163,8 +26992,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1137,
-        "fakultas": "FEB",
+        "id": 1203,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28174,8 +27002,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1138,
-        "fakultas": "FEB",
+        "id": 1204,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28185,8 +27012,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1139,
-        "fakultas": "FEB",
+        "id": 1205,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28196,8 +27022,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1140,
-        "fakultas": "FEB",
+        "id": 1206,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28207,8 +27032,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1141,
-        "fakultas": "FEB",
+        "id": 1207,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28218,8 +27042,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1142,
-        "fakultas": "FEB",
+        "id": 1208,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28229,8 +27052,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1143,
-        "fakultas": "FEB",
+        "id": 1209,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28240,8 +27062,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1144,
-        "fakultas": "FEB",
+        "id": 1210,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28251,8 +27072,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1145,
-        "fakultas": "FEB",
+        "id": 1211,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28262,8 +27082,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1146,
-        "fakultas": "FEB",
+        "id": 1212,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28273,8 +27092,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1147,
-        "fakultas": "FEB",
+        "id": 1213,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28284,8 +27102,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1148,
-        "fakultas": "FEB",
+        "id": 1214,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28295,8 +27112,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1149,
-        "fakultas": "FEB",
+        "id": 1215,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28306,8 +27122,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1150,
-        "fakultas": "FEB",
+        "id": 1216,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28317,8 +27132,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1151,
-        "fakultas": "FEB",
+        "id": 1217,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28328,8 +27142,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1152,
-        "fakultas": "FEB",
+        "id": 1218,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28339,8 +27152,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1153,
-        "fakultas": "FEB",
+        "id": 1219,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28350,8 +27162,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1154,
-        "fakultas": "FEB",
+        "id": 1220,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28361,8 +27172,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1155,
-        "fakultas": "FEB",
+        "id": 1221,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28372,8 +27182,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1156,
-        "fakultas": "FEB",
+        "id": 1222,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28383,8 +27192,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1157,
-        "fakultas": "FEB",
+        "id": 1223,
         "kodeGedung": "036",
         "namaGedung": "Gedung 36",
         "lantai": 3,
@@ -28398,8 +27206,7 @@ export const dataGedung = {
   "037": {
     "kodeGedung": "037",
     "namaGedung": "Gedung 37",
-    "namaSingkat": "FIP 37",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 37",
     "sheetName": "FIP",
     "totalLantai": 3,
     "daftarLantai": [
@@ -28411,8 +27218,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1212,
-        "fakultas": "FIP",
+        "id": 1224,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28422,8 +27228,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1213,
-        "fakultas": "FIP",
+        "id": 1225,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28433,8 +27238,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1214,
-        "fakultas": "FIP",
+        "id": 1226,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28444,8 +27248,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1215,
-        "fakultas": "FIP",
+        "id": 1227,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28455,8 +27258,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1216,
-        "fakultas": "FIP",
+        "id": 1228,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28466,8 +27268,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1217,
-        "fakultas": "FIP",
+        "id": 1229,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28477,8 +27278,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1218,
-        "fakultas": "FIP",
+        "id": 1230,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 1,
@@ -28488,8 +27288,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1219,
-        "fakultas": "FIP",
+        "id": 1231,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28499,8 +27298,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1220,
-        "fakultas": "FIP",
+        "id": 1232,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28510,8 +27308,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1221,
-        "fakultas": "FIP",
+        "id": 1233,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28521,8 +27318,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1222,
-        "fakultas": "FIP",
+        "id": 1234,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28532,8 +27328,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1223,
-        "fakultas": "FIP",
+        "id": 1235,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28543,8 +27338,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1224,
-        "fakultas": "FIP",
+        "id": 1236,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28554,8 +27348,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1225,
-        "fakultas": "FIP",
+        "id": 1237,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28565,19 +27358,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1226,
-        "fakultas": "FIP",
+        "id": 1238,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
         "ruangan": 6,
         "kodeRuangan": "037.2.06",
-        "namaRuangan": "Toilet WD I Dan WD III",
+        "namaRuangan": "Toilet WD I dan WD III",
         "koordinat": null
       },
       {
-        "id": 1227,
-        "fakultas": "FIP",
+        "id": 1239,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28587,8 +27378,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1228,
-        "fakultas": "FIP",
+        "id": 1240,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28598,8 +27388,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1229,
-        "fakultas": "FIP",
+        "id": 1241,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28609,8 +27398,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1230,
-        "fakultas": "FIP",
+        "id": 1242,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28620,8 +27408,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1231,
-        "fakultas": "FIP",
+        "id": 1243,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28631,8 +27418,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1232,
-        "fakultas": "FIP",
+        "id": 1244,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28642,8 +27428,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1233,
-        "fakultas": "FIP",
+        "id": 1245,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28653,8 +27438,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1234,
-        "fakultas": "FIP",
+        "id": 1246,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 2,
@@ -28664,19 +27448,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1235,
-        "fakultas": "FIP",
+        "id": 1247,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 3,
         "ruangan": 1,
         "kodeRuangan": "037.3.01",
-        "namaRuangan": "Toilet Wanita (barat)",
+        "namaRuangan": "Toilet Wanita (Barat)",
         "koordinat": null
       },
       {
-        "id": 1236,
-        "fakultas": "FIP",
+        "id": 1248,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 3,
@@ -28686,19 +27468,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1237,
-        "fakultas": "FIP",
+        "id": 1249,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 3,
         "ruangan": 3,
         "kodeRuangan": "037.3.03",
-        "namaRuangan": "Toilet Pria (barat)",
+        "namaRuangan": "Toilet Pria (Barat)",
         "koordinat": null
       },
       {
-        "id": 1238,
-        "fakultas": "FIP",
+        "id": 1250,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 3,
@@ -28708,8 +27488,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1239,
-        "fakultas": "FIP",
+        "id": 1251,
         "kodeGedung": "037",
         "namaGedung": "Gedung 37",
         "lantai": 3,
@@ -28723,8 +27502,7 @@ export const dataGedung = {
   "038": {
     "kodeGedung": "038",
     "namaGedung": "Gedung 38",
-    "namaSingkat": "FIP 38",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 38",
     "sheetName": "FIP",
     "totalLantai": 3,
     "daftarLantai": [
@@ -28736,8 +27514,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1240,
-        "fakultas": "FIP",
+        "id": 1252,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28747,8 +27524,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1241,
-        "fakultas": "FIP",
+        "id": 1253,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28758,8 +27534,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1242,
-        "fakultas": "FIP",
+        "id": 1254,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28769,8 +27544,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1243,
-        "fakultas": "FIP",
+        "id": 1255,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28780,8 +27554,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1244,
-        "fakultas": "FIP",
+        "id": 1256,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28791,8 +27564,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1245,
-        "fakultas": "FIP",
+        "id": 1257,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28802,8 +27574,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1246,
-        "fakultas": "FIP",
+        "id": 1258,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28813,8 +27584,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1247,
-        "fakultas": "FIP",
+        "id": 1259,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28824,8 +27594,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1248,
-        "fakultas": "FIP",
+        "id": 1260,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28835,8 +27604,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1249,
-        "fakultas": "FIP",
+        "id": 1261,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28846,8 +27614,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1250,
-        "fakultas": "FIP",
+        "id": 1262,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28857,8 +27624,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1251,
-        "fakultas": "FIP",
+        "id": 1263,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28868,8 +27634,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1252,
-        "fakultas": "FIP",
+        "id": 1264,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28879,8 +27644,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1253,
-        "fakultas": "FIP",
+        "id": 1265,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28890,8 +27654,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1254,
-        "fakultas": "FIP",
+        "id": 1266,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28901,8 +27664,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1255,
-        "fakultas": "FIP",
+        "id": 1267,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 1,
@@ -28912,8 +27674,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1256,
-        "fakultas": "FIP",
+        "id": 1268,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28923,8 +27684,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1257,
-        "fakultas": "FIP",
+        "id": 1269,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28934,8 +27694,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1258,
-        "fakultas": "FIP",
+        "id": 1270,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28945,8 +27704,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1259,
-        "fakultas": "FIP",
+        "id": 1271,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28956,8 +27714,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1260,
-        "fakultas": "FIP",
+        "id": 1272,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28967,8 +27724,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1261,
-        "fakultas": "FIP",
+        "id": 1273,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28978,8 +27734,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1262,
-        "fakultas": "FIP",
+        "id": 1274,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -28989,8 +27744,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1263,
-        "fakultas": "FIP",
+        "id": 1275,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29000,8 +27754,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1264,
-        "fakultas": "FIP",
+        "id": 1276,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29011,8 +27764,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1265,
-        "fakultas": "FIP",
+        "id": 1277,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29022,8 +27774,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1266,
-        "fakultas": "FIP",
+        "id": 1278,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29033,8 +27784,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1267,
-        "fakultas": "FIP",
+        "id": 1279,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29044,8 +27794,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1268,
-        "fakultas": "FIP",
+        "id": 1280,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29055,8 +27804,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1269,
-        "fakultas": "FIP",
+        "id": 1281,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29066,8 +27814,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1270,
-        "fakultas": "FIP",
+        "id": 1282,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29077,8 +27824,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1271,
-        "fakultas": "FIP",
+        "id": 1283,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29088,8 +27834,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1272,
-        "fakultas": "FIP",
+        "id": 1284,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29099,8 +27844,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1273,
-        "fakultas": "FIP",
+        "id": 1285,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29110,8 +27854,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1274,
-        "fakultas": "FIP",
+        "id": 1286,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29121,8 +27864,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1275,
-        "fakultas": "FIP",
+        "id": 1287,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 2,
@@ -29132,8 +27874,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1276,
-        "fakultas": "FIP",
+        "id": 1288,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29143,8 +27884,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1277,
-        "fakultas": "FIP",
+        "id": 1289,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29154,8 +27894,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1278,
-        "fakultas": "FIP",
+        "id": 1290,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29165,8 +27904,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1279,
-        "fakultas": "FIP",
+        "id": 1291,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29176,8 +27914,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1280,
-        "fakultas": "FIP",
+        "id": 1292,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29187,8 +27924,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1281,
-        "fakultas": "FIP",
+        "id": 1293,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29198,8 +27934,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1282,
-        "fakultas": "FIP",
+        "id": 1294,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29209,8 +27944,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1283,
-        "fakultas": "FIP",
+        "id": 1295,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29220,8 +27954,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1284,
-        "fakultas": "FIP",
+        "id": 1296,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29231,8 +27964,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1285,
-        "fakultas": "FIP",
+        "id": 1297,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29242,8 +27974,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1286,
-        "fakultas": "FIP",
+        "id": 1298,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29253,8 +27984,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1287,
-        "fakultas": "FIP",
+        "id": 1299,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29264,8 +27994,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1288,
-        "fakultas": "FIP",
+        "id": 1300,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29275,8 +28004,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1289,
-        "fakultas": "FIP",
+        "id": 1301,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29286,8 +28014,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1290,
-        "fakultas": "FIP",
+        "id": 1302,
         "kodeGedung": "038",
         "namaGedung": "Gedung 38",
         "lantai": 3,
@@ -29301,8 +28028,7 @@ export const dataGedung = {
   "039": {
     "kodeGedung": "039",
     "namaGedung": "Gedung 39",
-    "namaSingkat": "FIP 39",
-    "fakultas": "FIP",
+    "namaSingkat": "Gedung 39",
     "sheetName": "FIP",
     "totalLantai": 3,
     "daftarLantai": [
@@ -29314,8 +28040,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1291,
-        "fakultas": "FIP",
+        "id": 1303,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29325,8 +28050,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1292,
-        "fakultas": "FIP",
+        "id": 1304,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29336,8 +28060,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1293,
-        "fakultas": "FIP",
+        "id": 1305,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29347,8 +28070,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1294,
-        "fakultas": "FIP",
+        "id": 1306,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29358,8 +28080,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1295,
-        "fakultas": "FIP",
+        "id": 1307,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29369,8 +28090,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1296,
-        "fakultas": "FIP",
+        "id": 1308,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29380,8 +28100,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1297,
-        "fakultas": "FIP",
+        "id": 1309,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29391,8 +28110,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1298,
-        "fakultas": "FIP",
+        "id": 1310,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29402,8 +28120,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1299,
-        "fakultas": "FIP",
+        "id": 1311,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29413,8 +28130,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1300,
-        "fakultas": "FIP",
+        "id": 1312,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29424,8 +28140,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1301,
-        "fakultas": "FIP",
+        "id": 1313,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29435,8 +28150,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1302,
-        "fakultas": "FIP",
+        "id": 1314,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29446,8 +28160,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1303,
-        "fakultas": "FIP",
+        "id": 1315,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 1,
@@ -29457,8 +28170,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1304,
-        "fakultas": "FIP",
+        "id": 1316,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29468,8 +28180,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1305,
-        "fakultas": "FIP",
+        "id": 1317,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29479,8 +28190,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1306,
-        "fakultas": "FIP",
+        "id": 1318,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29490,8 +28200,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1307,
-        "fakultas": "FIP",
+        "id": 1319,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29501,8 +28210,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1308,
-        "fakultas": "FIP",
+        "id": 1320,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29512,8 +28220,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1309,
-        "fakultas": "FIP",
+        "id": 1321,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29523,8 +28230,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1310,
-        "fakultas": "FIP",
+        "id": 1322,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29534,8 +28240,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1311,
-        "fakultas": "FIP",
+        "id": 1323,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29545,8 +28250,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1312,
-        "fakultas": "FIP",
+        "id": 1324,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29556,8 +28260,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1313,
-        "fakultas": "FIP",
+        "id": 1325,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29567,8 +28270,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1314,
-        "fakultas": "FIP",
+        "id": 1326,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 2,
@@ -29578,8 +28280,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1315,
-        "fakultas": "FIP",
+        "id": 1327,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29589,8 +28290,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1316,
-        "fakultas": "FIP",
+        "id": 1328,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29600,8 +28300,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1317,
-        "fakultas": "FIP",
+        "id": 1329,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29611,8 +28310,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1318,
-        "fakultas": "FIP",
+        "id": 1330,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29622,8 +28320,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1319,
-        "fakultas": "FIP",
+        "id": 1331,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29633,8 +28330,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1320,
-        "fakultas": "FIP",
+        "id": 1332,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29644,8 +28340,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1321,
-        "fakultas": "FIP",
+        "id": 1333,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29655,8 +28350,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1322,
-        "fakultas": "FIP",
+        "id": 1334,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29666,8 +28360,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1323,
-        "fakultas": "FIP",
+        "id": 1335,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29677,8 +28370,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1324,
-        "fakultas": "FIP",
+        "id": 1336,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29688,8 +28380,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1325,
-        "fakultas": "FIP",
+        "id": 1337,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29699,8 +28390,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1326,
-        "fakultas": "FIP",
+        "id": 1338,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29710,8 +28400,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1327,
-        "fakultas": "FIP",
+        "id": 1339,
         "kodeGedung": "039",
         "namaGedung": "Gedung 39",
         "lantai": 3,
@@ -29725,8 +28414,7 @@ export const dataGedung = {
   "076": {
     "kodeGedung": "076",
     "namaGedung": "Praktikum Teknik Mesin",
-    "namaSingkat": "Teknik Mesin",
-    "fakultas": "FT",
+    "namaSingkat": "Praktikum Teknik Mesin",
     "sheetName": "FT",
     "totalLantai": 1,
     "daftarLantai": [
@@ -29736,8 +28424,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 693,
-        "fakultas": "FT",
+        "id": 1340,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29747,8 +28434,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 694,
-        "fakultas": "FT",
+        "id": 1341,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29758,8 +28444,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 695,
-        "fakultas": "FT",
+        "id": 1342,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29769,8 +28454,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 696,
-        "fakultas": "FT",
+        "id": 1343,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29780,8 +28464,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 697,
-        "fakultas": "FT",
+        "id": 1344,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29791,8 +28474,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 698,
-        "fakultas": "FT",
+        "id": 1345,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29802,8 +28484,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 699,
-        "fakultas": "FT",
+        "id": 1346,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29813,8 +28494,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 700,
-        "fakultas": "FT",
+        "id": 1347,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29824,8 +28504,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 701,
-        "fakultas": "FT",
+        "id": 1348,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29835,8 +28514,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 702,
-        "fakultas": "FT",
+        "id": 1349,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29846,8 +28524,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 703,
-        "fakultas": "FT",
+        "id": 1350,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29857,8 +28534,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 704,
-        "fakultas": "FT",
+        "id": 1351,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29868,8 +28544,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 705,
-        "fakultas": "FT",
+        "id": 1352,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29879,8 +28554,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 706,
-        "fakultas": "FT",
+        "id": 1353,
         "kodeGedung": "076",
         "namaGedung": "Praktikum Teknik Mesin",
         "lantai": 1,
@@ -29895,7 +28569,6 @@ export const dataGedung = {
     "kodeGedung": "077",
     "namaGedung": "Gedung Elektro",
     "namaSingkat": "Elektro",
-    "fakultas": "FT",
     "sheetName": "FT",
     "totalLantai": 3,
     "daftarLantai": [
@@ -29907,8 +28580,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 707,
-        "fakultas": "FT",
+        "id": 1354,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29918,8 +28590,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 708,
-        "fakultas": "FT",
+        "id": 1355,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29929,8 +28600,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 709,
-        "fakultas": "FT",
+        "id": 1356,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29940,8 +28610,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 710,
-        "fakultas": "FT",
+        "id": 1357,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29951,8 +28620,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 711,
-        "fakultas": "FT",
+        "id": 1358,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29962,8 +28630,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 712,
-        "fakultas": "FT",
+        "id": 1359,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29973,8 +28640,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 713,
-        "fakultas": "FT",
+        "id": 1360,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29984,8 +28650,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 714,
-        "fakultas": "FT",
+        "id": 1361,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -29995,8 +28660,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 715,
-        "fakultas": "FT",
+        "id": 1362,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -30006,8 +28670,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 716,
-        "fakultas": "FT",
+        "id": 1363,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -30017,8 +28680,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 717,
-        "fakultas": "FT",
+        "id": 1364,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -30028,8 +28690,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 718,
-        "fakultas": "FT",
+        "id": 1365,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 1,
@@ -30039,8 +28700,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 719,
-        "fakultas": "FT",
+        "id": 1366,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30050,8 +28710,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 720,
-        "fakultas": "FT",
+        "id": 1367,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30061,19 +28720,17 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 721,
-        "fakultas": "FT",
+        "id": 1368,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
         "ruangan": 4,
         "kodeRuangan": "077.2.04",
-        "namaRuangan": "Ruang Ka.Prodi TE",
+        "namaRuangan": "Ruang Ka. Prodi TE",
         "koordinat": null
       },
       {
-        "id": 722,
-        "fakultas": "FT",
+        "id": 1369,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30083,8 +28740,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 723,
-        "fakultas": "FT",
+        "id": 1370,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30094,8 +28750,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 724,
-        "fakultas": "FT",
+        "id": 1371,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30105,8 +28760,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 725,
-        "fakultas": "FT",
+        "id": 1372,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30116,8 +28770,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 726,
-        "fakultas": "FT",
+        "id": 1373,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30127,8 +28780,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 727,
-        "fakultas": "FT",
+        "id": 1374,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30138,8 +28790,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 728,
-        "fakultas": "FT",
+        "id": 1375,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30149,8 +28800,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 729,
-        "fakultas": "FT",
+        "id": 1376,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30160,8 +28810,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 730,
-        "fakultas": "FT",
+        "id": 1377,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30171,8 +28820,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 731,
-        "fakultas": "FT",
+        "id": 1378,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30182,8 +28830,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 732,
-        "fakultas": "FT",
+        "id": 1379,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 2,
@@ -30193,8 +28840,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 733,
-        "fakultas": "FT",
+        "id": 1380,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30204,8 +28850,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 734,
-        "fakultas": "FT",
+        "id": 1381,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30215,8 +28860,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 735,
-        "fakultas": "FT",
+        "id": 1382,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30226,8 +28870,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 736,
-        "fakultas": "FT",
+        "id": 1383,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30237,8 +28880,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 737,
-        "fakultas": "FT",
+        "id": 1384,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30248,8 +28890,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 738,
-        "fakultas": "FT",
+        "id": 1385,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30259,8 +28900,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 739,
-        "fakultas": "FT",
+        "id": 1386,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30270,8 +28910,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 740,
-        "fakultas": "FT",
+        "id": 1387,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30281,8 +28920,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 741,
-        "fakultas": "FT",
+        "id": 1388,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30292,8 +28930,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 742,
-        "fakultas": "FT",
+        "id": 1389,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30303,8 +28940,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 743,
-        "fakultas": "FT",
+        "id": 1390,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30314,8 +28950,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 744,
-        "fakultas": "FT",
+        "id": 1391,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30325,8 +28960,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 745,
-        "fakultas": "FT",
+        "id": 1392,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30336,8 +28970,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 746,
-        "fakultas": "FT",
+        "id": 1393,
         "kodeGedung": "077",
         "namaGedung": "Gedung Elektro",
         "lantai": 3,
@@ -30351,8 +28984,7 @@ export const dataGedung = {
   "190": {
     "kodeGedung": "190",
     "namaGedung": "Gedung Kuliah Bersama H. Anif",
-    "namaSingkat": "GKB H. Anif",
-    "fakultas": "FIP",
+    "namaSingkat": "Kuliah Bersama H. Anif",
     "sheetName": "FIP",
     "totalLantai": 1,
     "daftarLantai": [
@@ -30362,8 +28994,7 @@ export const dataGedung = {
     "koordinat": null,
     "ruangan": [
       {
-        "id": 1328,
-        "fakultas": "FIP",
+        "id": 1394,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30373,8 +29004,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1329,
-        "fakultas": "FIP",
+        "id": 1395,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30384,8 +29014,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1330,
-        "fakultas": "FIP",
+        "id": 1396,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30395,8 +29024,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1331,
-        "fakultas": "FIP",
+        "id": 1397,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30406,8 +29034,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1332,
-        "fakultas": "FIP",
+        "id": 1398,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30417,8 +29044,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1333,
-        "fakultas": "FIP",
+        "id": 1399,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30428,8 +29054,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1334,
-        "fakultas": "FIP",
+        "id": 1400,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30439,8 +29064,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1335,
-        "fakultas": "FIP",
+        "id": 1401,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30450,8 +29074,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1336,
-        "fakultas": "FIP",
+        "id": 1402,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30461,8 +29084,7 @@ export const dataGedung = {
         "koordinat": null
       },
       {
-        "id": 1337,
-        "fakultas": "FIP",
+        "id": 1403,
         "kodeGedung": "190",
         "namaGedung": "Gedung Kuliah Bersama H. Anif",
         "lantai": 1,
@@ -30476,178 +29098,73 @@ export const dataGedung = {
 };
 
 /**
- * Cari ruangan berdasarkan query pencarian (nama ruangan, kode ruangan, nama gedung, atau fakultas)
- * @param {string} keyword - Kata kunci pencarian
- * @returns {Array<Object>} Daftar ruangan yang cocok
- */
-export function cariRuanganByQuery(keyword) {
-  if (!keyword || typeof keyword !== 'string') return [];
-  const q = keyword.toLowerCase().trim();
-  if (!q) return [];
-  return dataRuangan.filter(r =>
-    (r.namaRuangan && r.namaRuangan.toLowerCase().includes(q)) ||
-    (r.kodeRuangan && r.kodeRuangan.toLowerCase().includes(q)) ||
-    (r.namaGedung && r.namaGedung.toLowerCase().includes(q)) ||
-    (r.fakultas && r.fakultas.toLowerCase().includes(q))
-  );
-}
-
-/**
- * Alias fungsi cariRuangan untuk kompatibilitas penuh dengan sistem eksisting FMIPA.js
- * @param {string} keyword - Kata kunci pencarian
- * @returns {Array<Object>}
- */
-export function cariRuangan(keyword) {
-  return cariRuanganByQuery(keyword);
-}
-
-/**
- * Filter ruangan berdasarkan fakultas
- * @param {string} fakultas - Kode fakultas ('FMIPA', 'FT', 'FIKK', 'FBS', 'FIS', 'FEB', 'FIP') atau nama fakultas
- * @returns {Array<Object>} Daftar ruangan pada fakultas tersebut
- */
-export function filterByFakultas(fakultas) {
-  if (!fakultas || typeof fakultas !== 'string') return [];
-  const target = fakultas.toLowerCase().trim();
-  return dataRuangan.filter(r => {
-    if (!r.fakultas) return false;
-    const fakCode = r.fakultas.toLowerCase();
-    const fullName = (daftarFakultas[r.fakultas] || '').toLowerCase();
-    return fakCode === target || fullName.includes(target);
-  });
-}
-
-/**
- * Filter ruangan berdasarkan gedung dan lantai
- * @param {string} gedung - Kode gedung (misal: '001', '017') atau nama gedung
- * @param {number|string} lantai - Nomor lantai
- * @returns {Array<Object>} Daftar ruangan pada gedung dan lantai tersebut
- */
-export function filterByGedungDanLantai(gedung, lantai) {
-  if (!gedung) return [];
-  const gTarget = String(gedung).toLowerCase().trim();
-  const ltNum = Number(lantai);
-  return dataRuangan.filter(r => {
-    const matchGedung = (
-      r.kodeGedung.toLowerCase() === gTarget ||
-      r.namaGedung.toLowerCase().includes(gTarget)
-    );
-    const matchLantai = isNaN(ltNum) ? true : r.lantai === ltNum;
-    return matchGedung && matchLantai;
-  });
-}
-
-/**
  * Ambil daftar ruangan berdasarkan kode gedung
- * @param {string} kodeGedung - Kode gedung (misal: '001', '017', dst.)
- * @returns {Array<Object>} Daftar ruangan milik gedung tersebut
+ * @param {string} kodeGedung - Contoh: '001', '002', dst.
+ * @returns {Array} Array ruangan milik gedung tersebut
  */
 export function getRuanganByGedung(kodeGedung) {
-  if (!kodeGedung) return [];
-  const kode = String(kodeGedung).toLowerCase().trim();
-  return dataRuangan.filter(r =>
-    r.kodeGedung.toLowerCase() === kode ||
-    r.namaGedung.toLowerCase() === kode
-  );
+  const kode = String(kodeGedung).trim();
+  return dataRuangan.filter(r => r.kodeGedung === kode);
 }
 
 /**
- * Ambil daftar ruangan berdasarkan kode gedung dan lantai (kompatibilitas FMIPA.js)
- * @param {string} kodeGedung - Kode gedung
+ * Ambil daftar ruangan berdasarkan kode gedung dan lantai
+ * @param {string} kodeGedung - Contoh: '001', '002', dst.
  * @param {number|string} lantai - Nomor lantai
- * @returns {Array<Object>}
+ * @returns {Array} Array ruangan pada lantai dan gedung tersebut
  */
 export function getRuanganByLantai(kodeGedung, lantai) {
-  return filterByGedungDanLantai(kodeGedung, lantai);
+  const kode = String(kodeGedung).trim();
+  const lt = Number(lantai);
+  return dataRuangan.filter(r => r.kodeGedung === kode && r.lantai === lt);
 }
 
 /**
  * Ambil metadata satu gedung berdasarkan kode gedung
- * @param {string} kodeGedung - Kode gedung
- * @returns {Object|null} Informasi gedung
+ * @param {string} kodeGedung - Contoh: '001', '002', dst.
+ * @returns {Object|null} Objek informasi gedung
  */
 export function getGedungByKode(kodeGedung) {
-  if (!kodeGedung) return null;
-  const kode = String(kodeGedung).toLowerCase().trim();
-  return daftarGedung.find(g =>
-    g.kodeGedung.toLowerCase() === kode ||
-    g.namaGedung.toLowerCase() === kode ||
-    g.namaSingkat.toLowerCase() === kode
-  ) || null;
+  const kode = String(kodeGedung).trim();
+  return daftarGedung.find(g => g.kodeGedung === kode) || null;
 }
 
 /**
- * Ambil daftar gedung berdasarkan fakultas
- * @param {string} fakultas - Kode atau nama fakultas
- * @returns {Array<Object>}
+ * Cari ruangan berdasarkan kata kunci (nama ruangan atau kode ruangan)
+ * @param {string} keyword - Kata kunci pencarian
+ * @returns {Array} Array ruangan yang cocok
  */
-export function getGedungByFakultas(fakultas) {
-  if (!fakultas || typeof fakultas !== 'string') return [];
-  const target = fakultas.toLowerCase().trim();
-  return daftarGedung.filter(g => {
-    const fakCode = g.fakultas.toLowerCase();
-    const fullName = (daftarFakultas[g.fakultas] || '').toLowerCase();
-    return fakCode === target || fullName.includes(target);
-  });
-}
-
-/**
- * Ambil ringkasan statistik dataset
- * @returns {Object}
- */
-export function getStatistik() {
-  const perFakultas = {};
-  for (const [code, name] of Object.entries(daftarFakultas)) {
-    const rooms = dataRuangan.filter(r => r.fakultas === code);
-    const buildings = daftarGedung.filter(g => g.fakultas === code);
-    perFakultas[code] = {
-      namaFakultas: name,
-      totalGedung: buildings.length,
-      totalRuangan: rooms.length,
-      gedung: buildings.map(b => b.kodeGedung)
-    };
-  }
-  return {
-    totalRuangan: dataRuangan.length,
-    totalGedung: daftarGedung.length,
-    totalFakultas: Object.keys(daftarFakultas).length,
-    perFakultas
-  };
+export function cariRuangan(keyword) {
+  if (!keyword) return [];
+  const q = String(keyword).toLowerCase().trim();
+  return dataRuangan.filter(r =>
+    r.namaRuangan.toLowerCase().includes(q) ||
+    r.kodeRuangan.toLowerCase().includes(q) ||
+    r.namaGedung.toLowerCase().includes(q)
+  );
 }
 
 // Browser Window Global Compatibility
 if (typeof window !== 'undefined') {
-  window.daftarFakultas = daftarFakultas;
-  window.daftarGedung = daftarGedung;
   window.dataRuangan = dataRuangan;
+  window.daftarGedung = daftarGedung;
   window.dataGedung = dataGedung;
-  window.cariRuanganByQuery = cariRuanganByQuery;
-  window.cariRuangan = cariRuangan;
-  window.filterByFakultas = filterByFakultas;
-  window.filterByGedungDanLantai = filterByGedungDanLantai;
   window.getRuanganByGedung = getRuanganByGedung;
   window.getRuanganByLantai = getRuanganByLantai;
   window.getGedungByKode = getGedungByKode;
-  window.getGedungByFakultas = getGedungByFakultas;
-  window.getStatistik = getStatistik;
+  window.cariRuangan = cariRuangan;
 }
 
 // CommonJS compatibility (Node.js)
 if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
   module.exports = {
-    daftarFakultas,
-    daftarGedung,
     dataRuangan,
+    daftarGedung,
     dataGedung,
-    cariRuanganByQuery,
-    cariRuangan,
-    filterByFakultas,
-    filterByGedungDanLantai,
     getRuanganByGedung,
     getRuanganByLantai,
     getGedungByKode,
-    getGedungByFakultas,
-    getStatistik,
+    cariRuangan,
     default: dataRuangan
   };
 }
