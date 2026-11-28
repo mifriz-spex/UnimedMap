@@ -29155,19 +29155,5 @@ if (typeof window !== 'undefined') {
   window.cariRuangan = cariRuangan;
 }
 
-// CommonJS compatibility (Node.js)
-if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
-  module.exports = {
-    dataRuangan,
-    daftarGedung,
-    dataGedung,
-    getRuanganByGedung,
-    getRuanganByLantai,
-    getGedungByKode,
-    cariRuangan,
-    default: dataRuangan
-  };
-}
-
 // Default export untuk ES Module
 export default dataRuangan;

@@ -20,8 +20,12 @@ export default function DetailTempat({ tempat, indeks, graph, ruangan, aturan, o
     setTerhubungTerbuka(false)
   }
 
-  const isi = useMemo(() => ringkasanIsi(ruangan, tempat.id), [ruangan, tempat.id])
-  const lantai = useMemo(() => ruanganPerLantai(ruangan, tempat.id), [ruangan, tempat.id])
+  const isi = useMemo(() => ringkasanIsi(ruangan, tempat), [ruangan, tempat])
+  const lantai = useMemo(() => ruanganPerLantai(ruangan, tempat), [ruangan, tempat])
+  const gedungTampil = useMemo(
+    () => (tempat.gedung?.length ? tempat.gedung : (tempat.tempatInduk && indeks.byId.get(tempat.tempatInduk)?.gedung) || []),
+    [tempat, indeks]
+  )
   const terhubung = useMemo(() => tempatTerhubung(indeks, graph, tempat.id), [indeks, graph, tempat.id])
 
   const pusat = useMemo(
@@ -101,7 +105,7 @@ export default function DetailTempat({ tempat, indeks, graph, ruangan, aturan, o
         )}
         <p className="mt-1 text-sm text-slate-800">
           {rel ? `Di ${rel.arah} ${pusat.nama}, sekitar ${formatJarak(rel.jarak)} dari pusat kampus.` : 'Berada di pusat kawasan kampus.'}
-          {tempat.gedung.length > 0 && ` Kode gedung ${tempat.gedung.map((g) => g.kode).join(' dan ')}.`}
+          {gedungTampil.length > 0 && ` Kode gedung ${gedungTampil.map((g) => g.kode).join(' dan ')}.`}
         </p>
       </header>
 

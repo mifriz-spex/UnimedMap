@@ -213,10 +213,6 @@
     ],
     "gedung": [
       {
-        "kode": "010",
-        "lantai": 4
-      },
-      {
         "kode": "011",
         "lantai": 4
       }
@@ -261,7 +257,12 @@
       "lab biologi lama fmipa",
       "fmipa"
     ],
-    "gedung": [],
+    "gedung": [
+      {
+        "kode": "010",
+        "lantai": 3
+      }
+    ],
     "titik": [
       15
     ],

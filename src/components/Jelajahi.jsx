@@ -21,15 +21,27 @@ export default function Jelajahi({ orientasi, indeks, ruangan, pilihanCepat, onB
   const [filterFak, setFilterFak] = useState('SEMUA')
   const pusat = orientasi?.pusat
 
-  // Hitung jumlah ruangan per tempatId sekali saja (O(N)) agar render cepat
+  // Hitung jumlah ruangan per tempat secara akurat (termasuk marker sayap gedung yang memakai tempatInduk)
   const jumlahRuanganPerTempat = useMemo(() => {
-    const map = new Map()
+    const byId = new Map()
+    const byKode = new Map()
     for (const r of ruangan) {
-      if (!r.tempatId) continue
-      map.set(r.tempatId, (map.get(r.tempatId) || 0) + 1)
+      if (r.tempatId) byId.set(r.tempatId, (byId.get(r.tempatId) || 0) + 1)
+      if (r.kodeGedung) byKode.set(r.kodeGedung, (byKode.get(r.kodeGedung) || 0) + 1)
+    }
+    const map = new Map()
+    for (const t of indeks.daftar) {
+      const targetId = t.tempatInduk || t.id
+      const dariId = byId.get(targetId) ?? byId.get(t.id)
+      if (dariId !== undefined) {
+        map.set(t.id, dariId)
+        continue
+      }
+      const kodeTotal = (t.gedung || []).reduce((sum, g) => sum + (byKode.get(g.kode) || 0), 0)
+      map.set(t.id, kodeTotal)
     }
     return map
-  }, [ruangan])
+  }, [ruangan, indeks.daftar])
 
   // Daftar fakultas yang tersedia di tempat.json sesuai urutan rapi
   const daftarFakultasTersedia = useMemo(() => {
@@ -119,7 +131,8 @@ export default function Jelajahi({ orientasi, indeks, ruangan, pilihanCepat, onB
               {items.map((t) => {
                 const rel = pusat && t.id !== pusat.id ? posisiRelatif(indeks, pusat.id, t.id) : null
                 const jumlah = jumlahRuanganPerTempat.get(t.id) || 0
-                const lantai = Math.max(0, ...(t.gedung || []).map((g) => g.lantai || 0))
+                const gedungInfo = t.gedung?.length ? t.gedung : (t.tempatInduk && indeks.byId.get(t.tempatInduk)?.gedung) || []
+                const lantai = Math.max(0, ...gedungInfo.map((g) => g.lantai || 0))
                 const warna = KELOMPOK[t.kelompok]?.warna || '#0284c7'
 
                 return (

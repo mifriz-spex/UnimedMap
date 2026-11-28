@@ -6,7 +6,7 @@ import { findNearestPoint, findNearestPointForPlace, findPlaceContainingPoint, g
 import { susunHasil, pilihanCepat } from './lib/hasilCari'
 import { bangunKosakata } from './lib/search'
 import { geometriRute, hitungRute, jarakKeSemuaTempat, langkahRute } from './lib/routing'
-import { cariRuanganDariKunci, kunciRuangan } from './lib/rooms'
+import { cariRuanganDariKunci, kunciRuangan, ruanganUntukTempat } from './lib/rooms'
 import { bangunIndeksTempat, ringkasOrientasi } from './lib/places'
 import { bacaUrl, tulisUrl } from './lib/urlState'
 import CardGedung from './components/CardGedung'
@@ -271,8 +271,8 @@ export default function App() {
   const tempatDetail = detail ? indeks.byId.get(detail) : null
   const tempatPratinjau = gedungPratinjau ? indeks.byId.get(gedungPratinjau) : null
   const jumlahRuanganPratinjau = useMemo(
-    () => (gedungPratinjau ? daftarRuangan.filter((r) => r.tempatId === gedungPratinjau).length : 0),
-    [gedungPratinjau, daftarRuangan]
+    () => (tempatPratinjau ? ruanganUntukTempat(daftarRuangan, tempatPratinjau).length : 0),
+    [tempatPratinjau, daftarRuangan]
   )
 
   const mulaiSentuh = (e) => { awalSentuh.current = e.touches[0].clientY }

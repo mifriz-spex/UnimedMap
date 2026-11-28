@@ -35,7 +35,7 @@ describe('Kategori dan normalisasi ruangan', () => {
     expect(normalisasiRuangan({ kode: '003.1.01', kodeGedung: '003', lantai: 1, nama: 'X', status: 'kode_sementara' }, 0, peta).kodeTampil).toBe('')
     expect(normalisasiRuangan({ kode: '', kodeGedung: '001', lantai: null, nama: 'Dekan' }, 0, peta).lantai).toBeNull()
     expect(normalisasiRuangan({ kode: 'x', kodeGedung: '999', lantai: 1, nama: 'Y' }, 0, peta).tempatId).toBeNull()
-    expect(peta.get('010')).toBe('lab-biologi')
+    expect(peta.get('010')).toBe('lab-biologi-lama')
     expect(peta.get('011')).toBe('lab-biologi')
     expect(peta.get('010/011?')).toBe('lab-biologi')
   })

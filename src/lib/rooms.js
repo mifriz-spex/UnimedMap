@@ -34,22 +34,35 @@ export function kategoriDariNama(nama) {
 /** Kategori yang tidak berguna sebagai tujuan pencarian (tetap tampil di daftar isi gedung). */
 export const KATEGORI_TERSEMBUNYI = new Set(['utilitas', 'gudang'])
 
-/** Bangun peta kode gedung kampus -> tempat. */
+/** Normalisasi kode gedung 1-3 digit menjadi 3 digit nol di depan ("1" -> "001"). */
+export function normalisasiKodeGedung(kode) {
+  const teks = String(kode ?? '').trim()
+  if (!teks) return ''
+  return /^\d{1,3}$/.test(teks) ? teks.padStart(3, '0') : teks
+}
+
+/** Bangun peta kode gedung kampus -> tempat. Entri pertama bersifat kanonik dan tidak ditimpa. */
 export function petaKodeKeTempat(daftarTempat) {
   const peta = new Map()
   for (const tempat of daftarTempat) {
-    for (const g of tempat.gedung) peta.set(String(g.kode), tempat.id)
-    for (const k of tempat.kodeTambahan || []) peta.set(String(k), tempat.id)
+    for (const g of tempat.gedung || []) {
+      const kode = normalisasiKodeGedung(g.kode)
+      if (kode && !peta.has(kode)) peta.set(kode, tempat.id)
+    }
+    for (const k of tempat.kodeTambahan || []) {
+      const kode = normalisasiKodeGedung(k)
+      if (kode && !peta.has(kode)) peta.set(kode, tempat.id)
+    }
   }
   return peta
 }
 
 /**
- * Ubah satu baris data mentah (rooms.json atau tabel Supabase) menjadi ruangan siap pakai.
+ * Ubah satu baris data mentah (ruangan_unimed.js atau tabel Supabase) menjadi ruangan siap pakai.
  * Menerima bentuk lokal { kodeGedung, ... } maupun Supabase { gedung_id, ... }.
  */
 export function normalisasiRuangan(raw, index, kodeKeTempat) {
-  const kodeGedung = String(raw.kodeGedung ?? raw.gedung_id ?? '')
+  const kodeGedung = normalisasiKodeGedung(raw.kodeGedung ?? raw.gedung_id ?? '')
   const lantaiAngka = Number(raw.lantai)
   const lantai = raw.lantai === null || raw.lantai === undefined || raw.lantai === '' || !Number.isInteger(lantaiAngka) ? null : lantaiAngka
   const kode = String(raw.kode ?? '').trim()
@@ -61,6 +74,7 @@ export function normalisasiRuangan(raw, index, kodeKeTempat) {
     kodeTampil: resmi ? kode : '',
     kodeGedung,
     tempatId: kodeKeTempat.get(kodeGedung) || null,
+    fakultas: String(raw.fakultas ?? '').trim(),
     lantai,
     nomor: String(raw.nomor ?? ''),
     nama,
@@ -74,6 +88,27 @@ export function normalisasiSemua(rawList, daftarTempat) {
   return rawList.map((r, i) => normalisasiRuangan(r, i, peta)).filter((r) => r.nama)
 }
 
+/** Ambil daftar ruangan milik suatu tempat (menerima objek `tempat` lengkap maupun string `tempatId`). */
+export function ruanganUntukTempat(daftar, tempatAtauId) {
+  if (!tempatAtauId) return []
+  if (typeof tempatAtauId === 'string') {
+    return daftar.filter((r) => r.tempatId === tempatAtauId)
+  }
+  const targetId = tempatAtauId.tempatInduk || tempatAtauId.id
+  const kodeSet = new Set(
+    [
+      ...(tempatAtauId.gedung || []).map((g) => normalisasiKodeGedung(g.kode)),
+      ...(tempatAtauId.kodeTambahan || []).map((k) => normalisasiKodeGedung(k)),
+    ].filter(Boolean)
+  )
+  return daftar.filter(
+    (r) =>
+      r.tempatId === tempatAtauId.id ||
+      r.tempatId === targetId ||
+      (kodeSet.size > 0 && kodeSet.has(normalisasiKodeGedung(r.kodeGedung)))
+  )
+}
+
 /** Kunci stabil untuk membagikan ruangan lewat tautan. */
 export function kunciRuangan(ruangan) {
   return `${ruangan.tempatId}|${ruangan.lantai ?? '-'}|${normalizeText(ruangan.nama).replace(/ /g, '-')}`
@@ -84,10 +119,9 @@ export function cariRuanganDariKunci(daftar, kunci) {
 }
 
 /** Ruangan sebuah tempat, dikelompokkan per lantai (lantai null di paling akhir). */
-export function ruanganPerLantai(daftar, tempatId) {
+export function ruanganPerLantai(daftar, tempatAtauId) {
   const peta = new Map()
-  for (const r of daftar) {
-    if (r.tempatId !== tempatId) continue
+  for (const r of ruanganUntukTempat(daftar, tempatAtauId)) {
     const kunci = r.lantai ?? 0
     if (!peta.has(kunci)) peta.set(kunci, [])
     peta.get(kunci).push(r)
@@ -110,8 +144,8 @@ const PENTING = [
 ]
 
 /** Ringkasan "yang ada di sini" dihitung dari data ruangan, bukan ditulis tangan. */
-export function ringkasanIsi(daftar, tempatId) {
-  const milik = daftar.filter((r) => r.tempatId === tempatId)
+export function ringkasanIsi(daftar, tempatAtauId) {
+  const milik = ruanganUntukTempat(daftar, tempatAtauId)
   const hitung = (kat) => milik.filter((r) => r.kategori === kat).length
   const fasilitas = [
     ['toilet', 'toilet', hitung('toilet')],
