@@ -10,6 +10,7 @@ import { cariRuanganDariKunci, kunciRuangan, ruanganUntukTempat } from './lib/ro
 import { bangunIndeksTempat, ringkasOrientasi } from './lib/places'
 import { bacaUrl, tulisUrl } from './lib/urlState'
 import CardGedung from './components/CardGedung'
+import DetailRuangan from './components/DetailRuangan'
 import DetailTempat from './components/DetailTempat'
 import FormRute from './components/FormRute'
 import { IkonBantuan, IkonBawah, IkonPanah } from './components/Ikon'
@@ -51,6 +52,7 @@ export default function App() {
 
   const [tab, setTab] = useState('rute')
   const [detail, setDetail] = useState(null)
+  const [ruanganPratinjau, setRuanganPratinjau] = useState(null)
   const [gedungPratinjau, setGedungPratinjau] = useState(null)
   const [dari, setDari] = useState(awal.dari)
   const [asalGps, setAsalGps] = useState(null)
@@ -150,6 +152,7 @@ export default function App() {
     setPesanBagikan('')
     setTab('rute')
     setDetail(null)
+    setRuanganPratinjau(null)
     setGedungPratinjau(null)
     setPanel('mid')
     setPanelTersembunyi(false)
@@ -165,10 +168,19 @@ export default function App() {
     setPesanBagikan('')
     setTab('rute')
     setDetail(null)
+    setRuanganPratinjau(null)
     setGedungPratinjau(null)
     setPanel('mid')
     setPanelTersembunyi(false)
   }
+
+  const bukaDetailRuangan = useCallback((ruangan) => {
+    if (!ruangan) return
+    setRuanganPratinjau(ruangan)
+    setGedungPratinjau(null)
+    setPanelTersembunyi(false)
+    setPanel((p) => (p === 'min' ? 'mid' : p))
+  }, [])
 
   const bersihkanRute = () => {
     setDari('')
@@ -183,6 +195,7 @@ export default function App() {
     setModeAsal('menu')
     setStatusGps(STATUS_GPS_KOSONG)
     setPilihPeta(null)
+    setRuanganPratinjau(null)
     setGedungPratinjau(null)
     setPesanBagikan('')
     setResetPeta((v) => v + 1)
@@ -269,6 +282,9 @@ export default function App() {
 
   const kunciRuteAtur = rute?.found ? `${rute.startId}-${rute.targetId}` : asalGps ? 'gps' : `kosong-${resetPeta}`
   const tempatDetail = detail ? indeks.byId.get(detail) : null
+  const tempatRuanganPratinjau = ruanganPratinjau
+    ? ((tab === 'jelajah' && tempatDetail) || indeks.byId.get(ruanganPratinjau.tempatId) || null)
+    : null
   const tempatPratinjau = gedungPratinjau ? indeks.byId.get(gedungPratinjau) : null
   const jumlahRuanganPratinjau = useMemo(
     () => (tempatPratinjau ? ruanganUntukTempat(daftarRuangan, tempatPratinjau).length : 0),
@@ -357,7 +373,7 @@ export default function App() {
               id={`tab-${id}`}
               aria-selected={tab === id}
               aria-controls={`isi-${id}`}
-              onClick={() => { setTab(id); setDetail(null); if (panel === 'min') setPanel('mid') }}
+              onClick={() => { setTab(id); setDetail(null); setRuanganPratinjau(null); if (panel === 'min') setPanel('mid') }}
               className={`min-h-[44px] -mb-px border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
                 tab === id
                   ? 'border-[#064E3B] text-[#064E3B]'
@@ -375,117 +391,140 @@ export default function App() {
           id={`isi-${tab}`}
           aria-labelledby={`tab-${tab}`}
         >
-          {tab === 'rute' && (
-            <div key="tab-rute" className="animasi-tab space-y-5">
-              {galatData && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Data ruangan terbaru belum bisa dimuat ({galatData}). Yang tampil adalah data bawaan.</p>}
-              <FormRute
-                tujuan={tujuan}
-                asal={asal}
-                bukaTujuan={bukaTujuan}
-                bukaAsal={bukaAsal}
-                modeAsal={modeAsal}
-                setModeAsal={setModeAsal}
-                kueriTujuan={kueriTujuan}
-                setKueriTujuan={setKueriTujuan}
-                kueriAsal={kueriAsal}
-                setKueriAsal={setKueriAsal}
-                hasilTujuan={hasilTujuan}
-                hasilAsal={hasilAsal}
-                namaTempat={namaTampil}
-                adaJarak={titikAsal.length > 0}
-                onPilihTujuanTempat={(t) => setTujuanTempat(t.id)}
-                onPilihTujuanRuangan={(r) => setTujuanTempat(r.tempatId, r)}
-                onPilihAsalTempat={(t) => setAsalTempat(t.id)}
-                onPilihAsalRuangan={(r) => setAsalTempat(r.tempatId, r)}
-                onUbahTujuan={() => { setBukaTujuan(true); setKueriTujuan('') }}
-                onBatalUbahTujuan={() => { setBukaTujuan(false); setKueriTujuan('') }}
-                onUbahAsal={() => { setBukaAsal(true); setModeAsal('menu') }}
-                onBatalUbahAsal={() => { setBukaAsal(false); setKueriAsal('') }}
-                onGps={pakaiGps}
-                statusGps={statusGps}
-                onPilihDiPeta={() => mulaiPilihDiPeta('asal')}
-                onTukar={tukar}
-                onBersihkan={bersihkanRute}
-              />
+          {ruanganPratinjau ? (
+            <DetailRuangan
+              key={ruanganPratinjau.id}
+              ruangan={ruanganPratinjau}
+              tempat={tempatRuanganPratinjau}
+              labelKembali={tab === 'jelajah' ? 'Kembali ke daftar ruangan' : 'Kembali ke pencarian'}
+              onKembali={() => setRuanganPratinjau(null)}
+              onRuteKe={(r) => r.tempatId && setTujuanTempat(r.tempatId, r)}
+              onRuteDari={(r) => r.tempatId && setAsalTempat(r.tempatId, r)}
+              onBukaGedung={
+                tab === 'rute'
+                  ? (tempatId) => {
+                      setRuanganPratinjau(null)
+                      setDetail(tempatId)
+                      setTab('jelajah')
+                    }
+                  : undefined
+              }
+            />
+          ) : (
+            <>
+              {tab === 'rute' && (
+                <div key="tab-rute" className="animasi-tab space-y-5">
+                  {galatData && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Data ruangan terbaru belum bisa dimuat ({galatData}). Yang tampil adalah data bawaan.</p>}
+                  <FormRute
+                    tujuan={tujuan}
+                    asal={asal}
+                    bukaTujuan={bukaTujuan}
+                    bukaAsal={bukaAsal}
+                    modeAsal={modeAsal}
+                    setModeAsal={setModeAsal}
+                    kueriTujuan={kueriTujuan}
+                    setKueriTujuan={setKueriTujuan}
+                    kueriAsal={kueriAsal}
+                    setKueriAsal={setKueriAsal}
+                    hasilTujuan={hasilTujuan}
+                    hasilAsal={hasilAsal}
+                    namaTempat={namaTampil}
+                    adaJarak={titikAsal.length > 0}
+                    onPilihTujuanTempat={(t) => setTujuanTempat(t.id)}
+                    onPilihTujuanRuangan={bukaDetailRuangan}
+                    onPilihAsalTempat={(t) => setAsalTempat(t.id)}
+                    onPilihAsalRuangan={bukaDetailRuangan}
+                    onUbahTujuan={() => { setBukaTujuan(true); setKueriTujuan('') }}
+                    onBatalUbahTujuan={() => { setBukaTujuan(false); setKueriTujuan('') }}
+                    onUbahAsal={() => { setBukaAsal(true); setModeAsal('menu') }}
+                    onBatalUbahAsal={() => { setBukaAsal(false); setKueriAsal('') }}
+                    onGps={pakaiGps}
+                    statusGps={statusGps}
+                    onPilihDiPeta={() => mulaiPilihDiPeta('asal')}
+                    onTukar={tukar}
+                    onBersihkan={bersihkanRute}
+                  />
 
-              {!tujuan && !kueriTujuan.trim() && (
-                <section aria-label="Pencarian cepat" className="space-y-3">
-                  {cepat.length > 0 && (
-                    <div>
-                      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600">Cari cepat</h3>
-                      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1">
-                        {cepat.map((p) => (
-                          <button
-                            key={p.kueri}
-                            type="button"
-                            onClick={() => setKueriTujuan(p.kueri)}
-                            className="min-h-[44px] flex-none whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:border-[#047857] hover:bg-emerald-50 active:bg-emerald-100"
-                          >
-                            {p.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                  {!tujuan && !kueriTujuan.trim() && (
+                    <section aria-label="Pencarian cepat" className="space-y-3">
+                      {cepat.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600">Cari cepat</h3>
+                          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1">
+                            {cepat.map((p) => (
+                              <button
+                                key={p.kueri}
+                                type="button"
+                                onClick={() => setKueriTujuan(p.kueri)}
+                                className="min-h-[44px] flex-none whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:border-[#047857] hover:bg-emerald-50 active:bg-emerald-100"
+                              >
+                                {p.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <button type="button" onClick={() => setTab('jelajah')} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-left text-[#0F172A] transition-colors hover:border-[#047857] hover:bg-emerald-50/60 active:bg-emerald-100/70">
+                        <span>
+                          <span className="block font-semibold text-[#0F172A]">Baru di Unimed?</span>
+                          <span className="block text-sm text-slate-600">Jelajahi {tempat.length} lokasi di {jumlahFakultas} fakultas &amp; fasilitas kampus.</span>
+                        </span>
+                        <IkonBawah ukuran={20} className="-rotate-90 flex-none text-[#064E3B]" />
+                      </button>
+                    </section>
                   )}
-                  <button type="button" onClick={() => setTab('jelajah')} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-left text-[#0F172A] transition-colors hover:border-[#047857] hover:bg-emerald-50/60 active:bg-emerald-100/70">
-                    <span>
-                      <span className="block font-semibold text-[#0F172A]">Baru di Unimed?</span>
-                      <span className="block text-sm text-slate-600">Jelajahi {tempat.length} lokasi di {jumlahFakultas} fakultas &amp; fasilitas kampus.</span>
-                    </span>
-                    <IkonBawah ukuran={20} className="-rotate-90 flex-none text-[#064E3B]" />
-                  </button>
-                </section>
+
+                  {tujuan && !asal && (
+                    <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-950">Pilih titik awal di atas untuk melihat rute ke <b>{tujuan.tempat.nama}</b>.</p>
+                  )}
+
+                  {rute && tujuan && asal && !bukaTujuan && (
+                    <KartuRute
+                      rute={rute}
+                      ruteTanpaAturan={ruteTanpaAturan}
+                      aturan={aturanJalur}
+                      langkah={langkah}
+                      tujuan={tujuan}
+                      asal={asal}
+                      indeks={indeks}
+                      graphData={graphData}
+                      onBagikan={bagikan}
+                      pesanBagikan={pesanBagikan}
+                      onBersihkan={bersihkanRute}
+                    />
+                  )}
+                </div>
               )}
 
-              {tujuan && !asal && (
-                <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-950">Pilih titik awal di atas untuk melihat rute ke <b>{tujuan.tempat.nama}</b>.</p>
+              {tab === 'jelajah' && (
+                <div key="tab-jelajah" className="animasi-tab">
+                  {tempatDetail ? (
+                    <DetailTempat
+                      key={tempatDetail.id}
+                      tempat={tempatDetail}
+                      indeks={indeks}
+                      graph={graphData.graph}
+                      ruangan={daftarRuangan}
+                      aturan={aturanJalur}
+                      onKembali={() => setDetail(null)}
+                      onBuka={setDetail}
+                      onRuteKe={(id) => setTujuanTempat(id)}
+                      onRuteDari={(id) => setAsalTempat(id)}
+                      onPilihRuangan={bukaDetailRuangan}
+                    />
+                  ) : (
+                    <Jelajahi
+                      orientasi={orientasi}
+                      indeks={indeks}
+                      ruangan={daftarRuangan}
+                      pilihanCepat={cepat}
+                      onBuka={setDetail}
+                      onCari={(q) => { setTab('rute'); setKueriTujuan(q); setBukaTujuan(true) }}
+                    />
+                  )}
+                </div>
               )}
-
-              {rute && tujuan && asal && !bukaTujuan && (
-                <KartuRute
-                  rute={rute}
-                  ruteTanpaAturan={ruteTanpaAturan}
-                  aturan={aturanJalur}
-                  langkah={langkah}
-                  tujuan={tujuan}
-                  asal={asal}
-                  indeks={indeks}
-                  graphData={graphData}
-                  onBagikan={bagikan}
-                  pesanBagikan={pesanBagikan}
-                  onBersihkan={bersihkanRute}
-                />
-              )}
-            </div>
-          )}
-
-          {tab === 'jelajah' && (
-            <div key="tab-jelajah" className="animasi-tab">
-              {tempatDetail ? (
-                <DetailTempat
-                  key={tempatDetail.id}
-                  tempat={tempatDetail}
-                  indeks={indeks}
-                  graph={graphData.graph}
-                  ruangan={daftarRuangan}
-                  aturan={aturanJalur}
-                  onKembali={() => setDetail(null)}
-                  onBuka={setDetail}
-                  onRuteKe={(id) => setTujuanTempat(id)}
-                  onRuteDari={(id) => setAsalTempat(id)}
-                  onPilihRuangan={(r) => r.tempatId && setTujuanTempat(r.tempatId, r)}
-                />
-              ) : (
-                <Jelajahi
-                  orientasi={orientasi}
-                  indeks={indeks}
-                  ruangan={daftarRuangan}
-                  pilihanCepat={cepat}
-                  onBuka={setDetail}
-                  onCari={(q) => { setTab('rute'); setKueriTujuan(q); setBukaTujuan(true) }}
-                />
-              )}
-            </div>
+            </>
           )}
 
           <footer className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-600">
@@ -519,7 +558,7 @@ export default function App() {
           asal={asal && { ...asal, titikId: rute?.found ? rute.startId : titikAsal[0], tempatId: asal.tempat?.id }}
           tujuan={rute?.found ? rute.targetId : null}
           tujuanTempatId={rute?.found ? ke : null}
-          terpilih={tempatDetail?.id || tempatPratinjau?.id}
+          terpilih={tempatDetail?.id || tempatPratinjau?.id || ruanganPratinjau?.tempatId}
           posisiPengguna={posisiPengguna}
           pilihPeta={pilihPeta}
           onPilihTempat={klikPeta}
@@ -537,6 +576,7 @@ export default function App() {
             onRuteDari={(id) => setAsalTempat(id)}
             onBukaDetail={(id) => {
               setGedungPratinjau(null)
+              setRuanganPratinjau(null)
               setDetail(id)
               setTab('jelajah')
               setPanel('mid')

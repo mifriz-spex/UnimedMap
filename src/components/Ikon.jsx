@@ -24,3 +24,5 @@ export const IkonKembali = (p) => (<Svg {...p}><path d="m15 18-6-6 6-6" /></Svg>
 export const IkonJalan = (p) => (<Svg {...p}><circle cx="13" cy="4" r="2" /><path d="m9 21 2-6-3-3 2-4 3 1 2 3 3 1M11 15l3 2 1 4" /></Svg>)
 export const IkonInfo = (p) => (<Svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></Svg>)
 export const IkonHapus = (p) => (<Svg {...p}><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" /></Svg>)
+export const IkonKamera = (p) => (<Svg {...p}><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></Svg>)
+export const IkonPerbesar = (p) => (<Svg {...p}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></Svg>)

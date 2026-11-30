@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import HasilPencarian from './HasilPencarian'
 import { IkonCari, IkonHapus, IkonKembali, IkonLokasi, IkonPeta, IkonTukar, IkonTutup } from './Ikon'
 import { kapital, teksLantai } from '../lib/format'
+import { getFotoRuangan } from '../lib/fotoRuangan'
 
 const inputKelas = 'w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-11 text-base text-[#0F172A] placeholder:text-slate-500 focus:border-[#047857] min-h-[48px]'
 
@@ -47,10 +48,17 @@ function KotakCari({ id, label, nilai, onUbah, placeholder, onEnter, autoFokus }
   )
 }
 
-function KartuPilihan({ judul, utama, tambahan, onUbah, warna, onTukar }) {
+function KartuPilihan({ judul, utama, tambahan, fotoUrl, altFoto, onUbah, warna, onTukar }) {
   return (
     <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pl-3 pr-1.5 min-h-[52px]">
       <span className={`flex h-7 w-7 flex-none items-center justify-center rounded-full text-xs font-bold text-white ${warna}`}>{judul}</span>
+      {fotoUrl && (
+        <img
+          src={fotoUrl}
+          alt={altFoto || ''}
+          className="h-9 w-9 flex-none rounded-lg border border-slate-200 object-cover"
+        />
+      )}
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-slate-900">{utama}</span>
         {tambahan && <span className="block truncate text-xs text-slate-600">{tambahan}</span>}
@@ -83,6 +91,8 @@ export default function FormRute({
   const tampilTujuan = Boolean(tujuan) && !bukaTujuan
   const tampilAsal = Boolean(asal) && !bukaAsal
   const bisaBersihkan = Boolean(onBersihkan && (tujuan || asal || kueriTujuan.trim() || kueriAsal.trim()))
+  const fotoTujuanRuang = tujuan?.ruangan ? getFotoRuangan(tujuan.ruangan.kode)[0] || null : null
+  const fotoAsalRuang = asal?.jenis !== 'gps' && asal?.ruangan ? getFotoRuangan(asal.ruangan.kode)[0] || null : null
 
   return (
     <section aria-label="Pilih tujuan dan titik awal" className="space-y-3">
@@ -109,6 +119,8 @@ export default function FormRute({
               warna="bg-red-600"
               utama={tujuan.ruangan ? tujuan.ruangan.nama : tujuan.tempat.nama}
               tambahan={tujuan.ruangan ? `${tujuan.tempat.nama} · ${teksLantai(tujuan.ruangan.lantai)}` : 'Tujuan'}
+              fotoUrl={fotoTujuanRuang}
+              altFoto={tujuan.ruangan ? `Foto ruangan ${tujuan.ruangan.nama}` : ''}
               onUbah={onUbahTujuan}
             />
           </>
@@ -172,6 +184,8 @@ export default function FormRute({
                     : `Di jalur antar gedung (±${Math.round(asal.jarak)} m dari jalur terdekat)`)
                 : (asal.ruangan ? `${asal.tempat?.nama} · ${teksLantai(asal.ruangan.lantai)}` : 'Titik awal')
             }
+            fotoUrl={fotoAsalRuang}
+            altFoto={asal.ruangan ? `Foto ruangan ${asal.ruangan.nama}` : ''}
             onUbah={onUbahAsal}
             onTukar={tampilTujuan && asal.jenis === 'tempat' ? onTukar : undefined}
           />
