@@ -6,6 +6,7 @@ import { namaTitik } from '../lib/places'
 import { KELOMPOK } from '../lib/peta'
 import { tentukanNavigasiLantai } from '../lib/navigasiLantai'
 import { ambilFotoTempat } from '../lib/foto'
+import { getFotoRuangan } from '../lib/fotoRuangan'
 
 function Perbandingan({ rute, graphData, indeks, aturan }) {
   const [validasi, setValidasi] = useState(null)
@@ -48,6 +49,27 @@ function Perbandingan({ rute, graphData, indeks, aturan }) {
         </p>
       )}
     </details>
+  )
+}
+
+function KartuRuanganRute({ label, ruangan, namaGedung, fotoUrl, kelasKotak, kelasJudul, kelasSub, kelasGambar }) {
+  return (
+    <div className={`flex items-center gap-3 rounded-xl border p-3 text-sm ${kelasKotak}`}>
+      {fotoUrl && (
+        <img
+          src={fotoUrl}
+          alt={`Foto ruangan ${ruangan.nama}`}
+          className={`h-12 w-16 flex-none rounded-lg border object-cover ${kelasGambar}`}
+        />
+      )}
+      <div className="min-w-0 flex-1">
+        <p className={`font-semibold ${kelasJudul}`}>{label}: {ruangan.nama}</p>
+        <p className={kelasSub}>
+          {namaGedung} · {teksLantai(ruangan.lantai)}
+          {ruangan.kodeTampil ? ` · kode ${ruangan.kodeTampil}` : ''}
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -99,6 +121,8 @@ export default function KartuRute({ rute, ruteTanpaAturan, aturan, langkah, tuju
   const namaTujuan = tujuan.tempat.nama
   const navigasiLantai = tentukanNavigasiLantai(asal, tujuan)
   const fotoTujuan = tujuan?.tempat?.id ? ambilFotoTempat(tujuan.tempat.id) : null
+  const fotoRuanganAsal = asal?.ruangan ? getFotoRuangan(asal.ruangan.kode)[0] || null : null
+  const fotoRuanganTujuan = tujuan?.ruangan ? getFotoRuangan(tujuan.ruangan.kode)[0] || null : null
   const warnaKelompok = KELOMPOK[tujuan.tempat.kelompok]?.warna || '#047857'
   const labelKelompok = tujuan.tempat.fakultas || KELOMPOK[tujuan.tempat.kelompok]?.nama || 'Gedung Kampus'
 
@@ -140,23 +164,29 @@ export default function KartuRute({ rute, ruteTanpaAturan, aturan, langkah, tuju
       )}
 
       {asal.ruangan && (
-        <div className="rounded-xl border border-lime-200 bg-lime-50 p-3 text-sm text-lime-950">
-          <p className="font-semibold text-lime-900">Titik berangkat: {asal.ruangan.nama}</p>
-          <p className="text-lime-800">
-            {asal.tempat.nama} · {teksLantai(asal.ruangan.lantai)}
-            {asal.ruangan.kodeTampil ? ` · kode ${asal.ruangan.kodeTampil}` : ''}
-          </p>
-        </div>
+        <KartuRuanganRute
+          label="Titik berangkat"
+          ruangan={asal.ruangan}
+          namaGedung={asal.tempat.nama}
+          fotoUrl={fotoRuanganAsal}
+          kelasKotak="border-lime-200 bg-lime-50 text-lime-950"
+          kelasJudul="text-lime-900"
+          kelasSub="text-lime-800"
+          kelasGambar="border-lime-200"
+        />
       )}
 
       {tujuan.ruangan && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950">
-          <p className="font-semibold text-emerald-900">Tujuan ruangan: {tujuan.ruangan.nama}</p>
-          <p className="text-emerald-800">
-            {namaTujuan} · {teksLantai(tujuan.ruangan.lantai)}
-            {tujuan.ruangan.kodeTampil ? ` · kode ${tujuan.ruangan.kodeTampil}` : ''}
-          </p>
-        </div>
+        <KartuRuanganRute
+          label="Tujuan ruangan"
+          ruangan={tujuan.ruangan}
+          namaGedung={namaTujuan}
+          fotoUrl={fotoRuanganTujuan}
+          kelasKotak="border-emerald-200 bg-emerald-50 text-emerald-950"
+          kelasJudul="text-emerald-900"
+          kelasSub="text-emerald-800"
+          kelasGambar="border-emerald-200"
+        />
       )}
 
       {navigasiLantai.langkah.length > 0 && (

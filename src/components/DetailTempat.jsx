@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import { IkonBawah, IkonKembali, IkonTutup } from './Ikon'
+import { IkonBawah, IkonKamera, IkonKembali, IkonTutup } from './Ikon'
 import { KELOMPOK } from '../lib/peta'
 import { formatJarak, teksLantai } from '../lib/format'
 import { posisiRelatif, tempatTerhubung } from '../lib/places'
 import { ringkasanIsi, ruanganPerLantai } from '../lib/rooms'
 import { kebutuhanKueri, cocokKebutuhan, normalizeText } from '../lib/search'
 import { ambilFotoTempat } from '../lib/foto'
+import { hasFotoRuangan } from '../lib/fotoRuangan'
 
 export default function DetailTempat({ tempat, indeks, graph, ruangan, aturan, onKembali, onRuteKe, onRuteDari, onBuka, onPilihRuangan }) {
   const [saring, setSaring] = useState('')
@@ -241,18 +242,30 @@ export default function DetailTempat({ tempat, indeks, graph, ruangan, aturan, o
                     <IkonBawah ukuran={18} />
                   </summary>
                   <ul className="divide-y divide-slate-100 border-t border-slate-100">
-                    {l.ruangan.map((r) => (
-                      <li key={r.id}>
-                        <button
-                          type="button"
-                          onClick={() => onPilihRuangan(r)}
-                          className="min-h-[44px] flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm hover:bg-emerald-50 active:bg-emerald-100"
-                        >
-                          <span className="text-slate-900">{r.nama}</span>
-                          {r.kodeTampil && <span className="flex-none text-xs text-slate-600">{r.kodeTampil}</span>}
-                        </button>
-                      </li>
-                    ))}
+                    {l.ruangan.map((r) => {
+                      const adaFoto = hasFotoRuangan(r.kode)
+                      return (
+                        <li key={r.id}>
+                          <button
+                            type="button"
+                            onClick={() => onPilihRuangan(r)}
+                            className="min-h-[44px] flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm hover:bg-emerald-50 active:bg-emerald-100"
+                          >
+                            <span className="text-slate-900">{r.nama}</span>
+                            {(adaFoto || r.kodeTampil) && (
+                              <span className="flex flex-none items-center gap-1.5 text-xs text-slate-600">
+                                {adaFoto && (
+                                  <span title="Foto ruangan tersedia" className="text-[#047857]">
+                                    <IkonKamera ukuran={14} />
+                                  </span>
+                                )}
+                                {r.kodeTampil && <span>{r.kodeTampil}</span>}
+                              </span>
+                            )}
+                          </button>
+                        </li>
+                      )
+                    })}
                   </ul>
                 </details>
               ))}

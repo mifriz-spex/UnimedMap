@@ -1,5 +1,6 @@
-import { IkonGedung, IkonRuang } from './Ikon'
+import { IkonGedung, IkonKamera, IkonRuang } from './Ikon'
 import { formatJarak, teksLantai } from '../lib/format'
+import { hasFotoRuangan } from '../lib/fotoRuangan'
 import { KELOMPOK } from '../lib/peta'
 
 function geserFokus(e) {
@@ -90,6 +91,7 @@ export default function HasilPencarian({ hasil, kueri, namaTempat, onPilihTempat
           <ul className="space-y-1.5">
             {hasil.ruangan.map((r) => {
               const namaGedung = namaTempat.get(r.tempatId) || r.namaGedung || 'Gedung belum dipetakan'
+              const adaFoto = r.jumlah === 1 && hasFotoRuangan(r.kode)
               return (
                 <li key={r.id}>
                   <button type="button" data-hasil className={kelas} onClick={() => onPilihRuangan(r)} disabled={!r.tempatId}>
@@ -97,7 +99,14 @@ export default function HasilPencarian({ hasil, kueri, namaTempat, onPilihTempat
                     <span className="min-w-0 flex-1">
                       <span className="flex items-start justify-between gap-1">
                         <span className="font-semibold text-slate-900">{r.nama}</span>
-                        <BadgeFakultas fakultas={r.fakultas} />
+                        <span className="flex flex-none items-center gap-1">
+                          {adaFoto && (
+                            <span title="Foto ruangan tersedia" className="text-[#047857]">
+                              <IkonKamera ukuran={13} />
+                            </span>
+                          )}
+                          <BadgeFakultas fakultas={r.fakultas} />
+                        </span>
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-600">
                         {namaGedung} · {teksLantai(r.lantai)}
